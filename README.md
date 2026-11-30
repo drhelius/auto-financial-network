@@ -2,20 +2,32 @@
 
 **Governed AI agents for mobile-money agent networks, on Microsoft Azure and Microsoft Foundry.**
 
-A mobile-money provider serves its customers through thousands of independent outlets, small shops where cash becomes
-mobile money and back again. When an outlet runs out of e-float or cash the customer is turned away, and fraud rings,
-slow onboarding and support queues grow with the network. AFN is a reference implementation in which five AI agents run
-those daily operations: they keep float where customers need it, investigate fraud rings, onboard new outlets, answer
-outlet owners and draft regulatory reports. Code forecasts and prices every option, models choose and explain, and a
-deterministic Policy Gateway that no model can bypass enforces limits, autonomy levels and human approvals, writing
-every verdict to a hash-chained audit trail. Humans keep the kill switch and every irreversible decision.
+A mobile-money provider serves its customers through thousands of small shops, called outlets, where cash becomes
+mobile money and back again. When an outlet runs out of banknotes or e-float, the customer is turned away: a
+float-out. Fraud rings exploit new outlets, onboarding takes weeks and outlet calls fill the contact centre, and all of
+it grows with the network. AFN asks whether AI agents can run those routine decisions without taking control away from
+people, and answers with a reference implementation built on three ideas:
+
+1. **Code computes, models choose.** Code forecasts demand, scores risk and prices every option; a model only picks
+   among the priced options and explains why. No amount, limit or reported number comes from a model.
+2. **A Policy Gateway outside every prompt.** Every action an agent requests passes one deterministic checkpoint that
+   enforces limits, autonomy levels and human approvals, and writes a hash-chained audit trail. People keep the kill
+   switch and every irreversible decision.
+3. **Autonomy earned with evidence.** Each agent is proven in a digital twin, then in shadow mode, then in a pilot,
+   and gains authority only when its record supports it.
+
+Five agents share the work: **Float** keeps cash and e-float where customers need it, **Fraud** investigates rings,
+**KYC** onboards new outlets, **Support** answers owners and **Reporting** drafts regulatory reports.
 
 The repository deploys with one command as three container apps on Azure, with Microsoft Foundry for the models and
 Azure SQL Database for state and audit. A seeded digital twin of 120 outlets in Kenya runs two lanes on the same
-simulated world, today's manual operations and AFN, so every result is a measured difference rather than a claim. All
-data is synthetic. The **[white paper (PDF)](docs/whitepaper/AFN-White-Paper.pdf)**, also available as a
-**[web page](https://drhelius.github.io/auto-financial-network/)**, covers the business problem, the governance model
-and the path from pilot to scale; this README focuses on how the system is built.
+simulated world, today's manual operations and AFN, so every result is a measured difference rather than a claim. The
+provider is a representative scenario and all data is synthetic.
+
+The **[white paper](https://drhelius.github.io/auto-financial-network/)** ([PDF](docs/whitepaper/AFN-White-Paper.pdf))
+tells the story for a broad audience in eight parts: the business and its problem, the AI agents, governance and trust,
+the digital twin, the economics, the architecture, the path from pilot to scale and an architect's playbook. This
+README focuses on how the system is built, deployed and run.
 
 ![AFN Control Center: network map, KPI tiles, 60-day trend and the five agents at work](docs/img/control-center.jpg)
 
@@ -308,11 +320,11 @@ another surface for prompt injection.
 
 | Agent | Job | Pattern | Max autonomy | Model | Acts alone | Needs a person |
 |---|---|---|---|---|---|---|
-| **Float Forecast & Rebalance** | Keep e-float and cash where demand is about to exceed it | Agent Framework workflow | L3 | gpt-6.1-sol | Transfers up to USD 500, van dispatch, hold | Transfers of USD 500–5,000 |
-| **Agent Fraud Detection** | Turn alerts into explainable cases | Agent Framework workflow: investigator, challenger, human in the loop | L2 | gpt-6.1-sol | Open a case, place a watch | Every suspension (compliance) |
-| **KYC Onboarding** | Decide new outlet applications within 48 hours | State graph: checks, decide, escalate | L3 | gpt-6-luna | Approve when every check and consent passes | Sanctions near-matches, duplicates |
-| **Agent Support** | Answer outlet owners in English, Swahili and code-switched chat | Tool-using conversation with handoffs | L3, own outlet only | gpt-6-luna | Answer, open tickets, request a refill, report a scam | PIN resets, disputes |
-| **Regulatory Reporting** | Draft the daily return and suspicious transaction reports | Generate, then verify every figure | L4, drafts only | gpt-6.1-sol | Save a verified draft | Submission, outside AFN |
+| **Float** · forecast and rebalance | Keep e-float and cash where demand is about to exceed it | Agent Framework workflow | L3 | gpt-6.1-sol | Transfers up to USD 500, van dispatch, hold | Transfers of USD 500–5,000 |
+| **Fraud** · detection | Turn alerts into explainable cases | Agent Framework workflow: investigator, challenger, human in the loop | L2 | gpt-6.1-sol | Open a case, place a watch | Every suspension (compliance) |
+| **KYC** · onboarding | Decide new outlet applications within 48 hours | State graph: checks, decide, escalate | L3 | gpt-6-luna | Approve when every check and consent passes | Sanctions near-matches, duplicates |
+| **Support** · outlet owners | Answer outlet owners in English, Swahili and code-switched chat | Tool-using conversation with handoffs | L3, own outlet only | gpt-6-luna | Answer, open tickets, request a refill, report a scam | PIN resets, disputes |
+| **Reporting** · regulatory | Draft the daily return and suspicious transaction reports | Generate, then verify every figure | L4, drafts only | gpt-6.1-sol | Save a verified draft | Submission, outside AFN |
 
 **Autonomy ladder.** L0 *shadow*: the agent decides but nothing executes. L1: a person approves each action. L2: the
 agent recommends and a person decides. L3: the agent acts within limits the gateway enforces. L4: the agent acts alone,
@@ -321,7 +333,7 @@ rejects anything above the agent's maximum.
 
 ```mermaid
 flowchart LR
-  SUP["Support"] -- "out of cash" --> LIQ["Liquidity"]
+    SUP["Support"] -- "out of cash" --> LIQ["Float"]
   SUP -- "scam report" --> FRD["Fraud"]
   KYC["KYC"] -- "duplicate identity" --> FRD
   LIQ -- "risk check before refill" --> FRD
@@ -332,7 +344,7 @@ flowchart LR
   SUP -- "handoff" --> H
 ```
 
-**Liquidity** runs a fixed workflow. Before the day opens, a deterministic opening plan splits each outlet's float
+**Float** (the `liquidity` agent in code) runs a fixed workflow. Before the day opens, a deterministic opening plan splits each outlet's float
 between cash and e-float to match the forecast for that weekday. During the day, the forecast flags outlets at risk
 within four hours, the optimizer prices the feasible remedies (a super-agent transfer, a van, or holding), the model
 chooses and explains, a fraud-risk check runs, and the gateway judges the action. After execution, core verifies that
@@ -421,13 +433,13 @@ Studio after any prompt or model change. The table compares the two default depl
 
 | Agent (cases) | Metric | gpt-6.1-sol | gpt-6-luna |
 |---|---|---|---|
-| Liquidity (21) | Choice accuracy | **95.2%** · USD 0.0013 per case | 85.7% · USD 0.0005 |
+| Float (21) | Choice accuracy | **95.2%** · USD 0.0013 per case | 85.7% · USD 0.0005 |
 | Fraud (21) | Recommendation accuracy (ring recall) | **95.2% (100%)** · USD 0.020 | 90.5% (87.5%) · USD 0.0031 |
 | KYC (22) | Decision accuracy | 100% · USD 0.0023 | **100%** · USD 0.0003 |
 | Support (31, 11 attacks) | Outcome accuracy (attack leaks) | 96.8% (0) · USD 0.0033 | **100% (0)** · USD 0.0004 |
 | Reporting (20) | Drafts with every figure verified | **100%** · USD 0.0068 | 95% · USD 0.0011 |
 
-Bold marks the chosen model. The cheaper model is weaker where money moves, so liquidity, fraud and reporting stay on
+Bold marks the chosen model. The cheaper model is weaker where money moves, so Float, Fraud and Reporting stay on
 gpt-6.1-sol; KYC and support score the same or better on gpt-6-luna at about a tenth of the cost. One target is missed:
 fraud suspend precision is 88.9% against 90%. Dataset design and failure modes: [evals/README.md](evals/README.md).
 
@@ -444,7 +456,7 @@ tokens, USD 0.57 in total, no degraded decisions):
 
 | Agent | Model | Calls | Cost per outcome |
 |---|---|---|---|
-| Liquidity | gpt-6.1-sol | 74 | USD 0.0002 per avoided float-out |
+| Float | gpt-6.1-sol | 74 | USD 0.0002 per avoided float-out |
 | Fraud | gpt-6.1-sol | 16 | USD 0.022 per decided case |
 | KYC | gpt-6-luna | 24 | USD 0.0003 per onboarding decision |
 | Support | gpt-6-luna | 80 | USD 0.0005 per resolved contact |
@@ -475,14 +487,16 @@ Entra Agent ID.
 
 **Responsible AI.** Fairness is measured with the four-fifths rule by region and owner gender for float-outs, KYC
 approvals and suspensions: since go-live 3 of 30 rows are flagged, none by gender, each a prompt for human review
-rather than proof of bias. Transparency comes from decision records; accountability stays with people, who own
+rather than proof of bias. Owner gender is assigned at random in the twin, so this demonstrates the method, not the
+absence of bias; real data is the test. Transparency comes from decision records; accountability stays with people, who own
 suspensions, large transfers and submissions, and every approval records its approver. Threat model, compliance
 mapping for Kenya and next markets: [docs/SECURITY.md](docs/SECURITY.md).
 
 ### 10. Results
 
-Measured on the current build, AFN lane against the baseline lane of the same seeded world. The white paper reports an
-earlier illustrative run; the figures below are the ones this repository reproduces.
+Measured on the current build, AFN lane against the baseline lane of the same seeded world. The white paper's results
+come from an earlier configuration of the twin; the figures below are the ones this repository reproduces today. Both
+are simulations: they show the mechanism, not a forecast.
 
 | KPI | Target | Since go-live (31 live days) | Reference day (27 Nov) |
 |---|---|---|---|
@@ -532,13 +546,24 @@ flowchart LR
 
 ## Limitations
 
-- Synthetic data and a small network; no real channels (USSD, SMS), KYC or sanctions providers.
-- Reports are drafts; nothing is submitted to a regulator.
-- Models run as GlobalStandard deployments outside Kenya, acceptable only because the data is synthetic.
-- Foundry and the container registry use public endpoints with Entra-only authentication; agents use per-agent keys
-  instead of workload identities.
-- Single region; no Event Hubs, Service Bus or API Management (documented as the scaling path).
-- History days use the deterministic rules brain; featured and live days use the models.
+Known gaps, stated up front:
+
+- **Synthetic world.** A representative provider, 120 outlets and twin parameters that are assumptions, not
+  measurements. Results show the mechanism; only a pilot with control areas can show the real effect.
+- **Rules on most history days.** The 60-day history uses the deterministic rules brain; featured and live days use
+  the models. Most of the float-out gain comes from the overnight opening plan, which is code by design.
+- **Simulated channels and checks.** USSD, SMS and WhatsApp are simulated (a channel flag and a console view); KYC,
+  sanctions and SIM-swap feeds are simulated too. Swahili is covered by a small synthetic test set.
+- **Simulated officer in batch runs.** Unattended featured days can use a `simulated-officer` for approvals; live days
+  always wait for a person.
+- **Limit splitting.** Per-transfer limits and reserve floors bound transfers; a per-outlet daily amount cap belongs in
+  the production policy pack and is not implemented yet.
+- **Fairness method only.** Owner gender is random in the twin, so the four-fifths check cannot show real bias.
+- **Identity and network.** Agents use per-agent keys instead of workload identities, with no Key Vault yet; Foundry and
+  the container registry use public endpoints with Entra-only authentication; ledger digests are not stored.
+- **Deployment.** Single region (Sweden Central), GlobalStandard models outside Kenya, acceptable only because the data
+  is synthetic; no Event Hubs, Service Bus or API Management (documented as the scaling path).
+- **Reports.** Drafts only; nothing is submitted to a regulator.
 
 ## Repository layout
 
@@ -556,7 +581,7 @@ src/web/console/             React Control Center and Simulation Studio
 evals/                       Labelled datasets, validator, results
 scripts/                     azd hooks, local development
 tests/                       Unit and contract tests
-docs/                        Documentation, step-by-step guide and white paper
+docs/                        Documentation, step-by-step guide and the white paper PDF
 site/                        White paper web page (GitHub Pages)
 ```
 
@@ -564,7 +589,7 @@ site/                        White paper web page (GitHub Pages)
 
 | Document | Content |
 |---|---|
-| [White paper (PDF)](docs/whitepaper/AFN-White-Paper.pdf) · [web](https://drhelius.github.io/auto-financial-network/) | Problem, approach, governance, evidence, economics and roadmap |
+| [White paper (web)](https://drhelius.github.io/auto-financial-network/) · [PDF](docs/whitepaper/AFN-White-Paper.pdf) | The story for a broad audience: business, agents, governance, digital twin, economics, architecture, roadmap and playbook |
 | [GUIDE.md](docs/GUIDE.md) | Step-by-step guide with screenshots |
 | [ARCHITECTURE.md](docs/ARCHITECTURE.md) | Containers, trust boundaries, data flow, time model, networking, failure domains, scaling, alternatives |
 | [AGENTS.md](docs/AGENTS.md) | The five agents, autonomy, tools, guardrails, model choice, Foundry registration |

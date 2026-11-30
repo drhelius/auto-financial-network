@@ -24,7 +24,7 @@ owners and applicants, regulatory drafts, the audit trail.
 | Limit bypass by a manipulated model | — | Hard limits apply after the model (`LIMIT_TRANSFER_MAX`); a human cannot approve above them | Red denial plus audit entry |
 | Unauthorised access | — | Entra sign-in; operator role; internal ingress for `core` and `agents`; SQL private and Entra-only | Sign-in |
 | Tampering with the record | — | SQL ledger table plus application hash chain; verify endpoint | Trust page "audit verified" |
-| Unfair outcomes | — | Four-fifths ratio by region and owner gender | Trust page |
+| Unfair outcomes | — | Four-fifths ratio by region and owner gender (gender is random in the twin, so this shows the method) | Trust page |
 | Model outage | — | Rules fallback; `degraded` flag | Banner; Studio "simulate model outage" |
 
 ## 2. Policy Gateway

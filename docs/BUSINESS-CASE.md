@@ -92,12 +92,16 @@ in months 7-9 and 100% from month 10.
 
 | Scenario | Share of targets achieved | Benefit a year at full run-rate | Payback from programme start | 3-year net benefit | 3-year ROI |
 |---|---|---|---|---|---|
-| Conservative | 25% | USD 7.1M | About 22 months | USD 4.1M | 0.3× |
-| **Base** | **60%** | **USD 17.1M** | **About 12 months** | **USD 27.9M** | **2.2×** |
-| Target | 100% | USD 28.4M | About 10 months | USD 55.2M | 4.2× |
+| Conservative | 25% | USD 7.1M | About 22 months | USD 4.0M | 0.3× |
+| **Base** | **60%** | **USD 17.0M** | **About 11 months** | **USD 27.9M** | **2.1×** |
+| Target | 100% | USD 28.4M | About 9 months | USD 55.2M | 4.2× |
 
 - Break-even over three years at about 19% of the targets.
-- Base-case NPV at 12% a year over 36 months: about USD 22M.
+- Base-case NPV at 12% a year over 36 months: about USD 23M.
+- If displacement, commissions, logistics and wrongful suspensions halved the base-case benefit, payback would stretch
+  to about 18 months.
+- Figures match the white paper and are computed by the same model (monthly cash flow, payback interpolated within the
+  month).
 - Float-outs carry the case; fraud is risk reduction; support and onboarding are upside.
 
 ### Unit economics
@@ -125,9 +129,10 @@ The twin already mirrors steps 0-2 in its history: AFN off (days 1-20), shadow (
 
 - The network grows about 20% a year, so float-out losses grow with volume.
 - Slow onboarding blocks the Ethiopia expansion.
-- Oversight is tightening: the Central Bank of Kenya published a draft AI guidance note (Aug 2026) and a draft National
-  Payment System Bill (Sep 2026). Building authority limits, human intervention, audit logs and a kill switch now is
-  cheaper than retrofitting them.
+- Oversight is tightening: Safaricom dismissed 113 staff over fraud-related violations in 2024 (CASE), Kenya has been on
+  the FATF list of jurisdictions under increased monitoring since February 2024, and the Central Bank of Kenya
+  published a draft AI guidance note (Aug 2026) and a draft National Payment System Bill (Sep 2026). Building authority
+  limits, human intervention, audit logs and a kill switch now is cheaper than retrofitting them.
 
 ## 10. Risks and sensitivities
 
@@ -146,5 +151,6 @@ The twin already mirrors steps 0-2 in its history: AFN off (days 1-20), shadow (
 - Case scenario (figures marked CASE).
 - [Central Bank of Kenya: draft National Payment System Policy and NPS Bill 2026](https://www.centralbank.go.ke/2026/09/21/draft-national-payment-system-policy-and-national-payment-system-bill-2026/)
 - [ZMS Advocates: CBK draft AI guidance](https://zmslegal.com/insights/cbk-draft-ai-guidance-banking-sector)
+- [FATF: jurisdictions under increased monitoring](https://www.fatf-gafi.org/en/countries/black-and-grey-lists.html)
 - Exchange rate: Central Bank of Kenya website, 27 Nov 2026.
 - Azure list prices: [Azure Retail Prices API](https://learn.microsoft.com/rest/api/cost-management/retail-prices/azure-retail-prices), retrieved 30 Nov 2026.
