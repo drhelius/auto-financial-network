@@ -1,0 +1,15 @@
+{
+  "currency": "USD",
+  "unit": "per 1M tokens",
+  "region": "swedencentral",
+  "sku": "GlobalStandard",
+  "source": "Azure Retail Prices API (https://prices.azure.com/api/retail/prices), serviceName 'Foundry Models'",
+  "retrieved": "2026-11-30",
+  "status": "short-context (<272K) Standard Global meters; gpt-6.1-sol checked 2026-11-30, others indicative",
+  "models": {
+    "gpt-6.1-sol": { "input": 2.0, "cached_input": 0.1, "output": 10.0 },
+    "gpt-6-luna": { "input": 0.2, "cached_input": 0.02, "output": 1.2 },
+    "gpt-5.4-mini": { "input": 0.75, "cached_input": 0.075, "output": 4.5 },
+    "gpt-6.2-sol": { "input": 2.0, "cached_input": 0.2, "output": 10.0 }
+  }
+}

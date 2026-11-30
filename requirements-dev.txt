@@ -1,0 +1,6 @@
+-r src/core/requirements.txt
+-r src/agents/requirements.txt
+-r src/web/requirements.txt
+pytest>=8.3
+pytest-asyncio>=0.25
+ruff>=0.8

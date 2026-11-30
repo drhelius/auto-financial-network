@@ -1,0 +1,11 @@
+.git
+.azure
+.venv
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+.ruff_cache
+src/web/console/dist
+docs
+tests
+instructions

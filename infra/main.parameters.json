@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "environmentName": { "value": "${AZURE_ENV_NAME}" },
+    "resourceGroupName": { "value": "${AZURE_RESOURCE_GROUP=rg-auto-financial-network}" },
+    "location": { "value": "${AZURE_LOCATION=swedencentral}" },
+    "principalId": { "value": "${AZURE_PRINCIPAL_ID=}" },
+    "principalType": { "value": "${AZURE_PRINCIPAL_TYPE=User}" },
+    "authClientId": { "value": "${AUTH_CLIENT_ID=}" },
+    "authClientSecret": { "value": "${AUTH_CLIENT_SECRET=}" },
+    "operators": { "value": "${AFN_OPERATORS=}" },
+    "coreImageName": { "value": "${SERVICE_CORE_IMAGE_NAME=}" },
+    "agentsImageName": { "value": "${SERVICE_AGENTS_IMAGE_NAME=}" },
+    "webImageName": { "value": "${SERVICE_WEB_IMAGE_NAME=}" },
+    "reasoningCapacity": { "value": "${AFN_REASONING_CAPACITY=200}" },
+    "volumeCapacity": { "value": "${AFN_VOLUME_CAPACITY=300}" },
+    "deployBakeoffModels": { "value": "${AFN_DEPLOY_BAKEOFF_MODELS=false}" },
+    "sqlSkuName": { "value": "${AFN_SQL_SKU=S1}" }
+  }
+}
