@@ -49,21 +49,23 @@ for Float, KYC's `refer_to_fraud` raises a fraud signal, so every handoff passes
 
 ## 3. Follow one decision
 
+The 09:45 Float decision on the recorded payday (`evidence/featured.json.gz`), also told in the white paper.
+
 ```mermaid
 sequenceDiagram
   participant T as core · twin
   participant G as core · gateway
   participant O as agents · Float workflow
   participant F as Foundry · afn-float
-  T->>T: forecast: OUT-086 runs out of e-float in 2 h 40
+  T->>T: forecast: OUT-080 runs out of cash in 3 h 50
   T-->>O: work item float_risk (GET /work)
   O->>T: GET /observe → balances, forecast, 3 priced options
   O->>F: choose (Responses API, agent_reference, structured output)
-  F-->>O: option T, reason, SMS in Swahili
+  F-->>O: option V (van), reason, SMS in Sheng
   O->>G: check_fraud_risk → no hold
-  O->>G: transfer_efloat (agent key, idempotency key)
+  O->>G: dispatch_van (agent key, idempotency key)
   G->>G: kill switch → scope → schema → limits → autonomy → approvals → idempotency
-  G->>T: execute: transfer lands in 12 min
+  G->>T: execute: VAN-8 arrives at 10:55
   G-->>O: executed + checks + audit #
   O->>G: notify_owner (SMS)
   O->>T: POST /work/done (decision record)
@@ -105,7 +107,7 @@ The calendar mirrors the path to production: agents off for 20 days, shadow for 
 | `afn.docs` | Decisions, approvals, cases, conversations, applications and reports, by run |
 | `afn.frames` | One frame per tick of each live run (for the screens and replays) |
 | `afn.runs` | Run summaries |
-| `evidence/` (repo) | `evidence.json` (61 days × lanes), `featured.json.gz` (the payday, for replay), `evals.json` |
+| `evidence/` (repo) | `evidence.json` (61 days × lanes), `featured.json.gz` (the payday, for replay), `evals.json`, `first-run.json` and `second-run.json` (earlier runs) |
 
 On a laptop core uses SQLite with the same tables. The twin's state lives in core's memory during a run.
 

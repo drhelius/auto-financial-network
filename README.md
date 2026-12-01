@@ -179,7 +179,7 @@ src/agents     orchestrator, five workflows, Foundry client, prompts (FastAPI, A
 src/web        sign-in and API proxy (FastAPI) + the Control Center and Studio (React)
 src/shared     contracts: tool catalogue, autonomy levels, messages
 knowledge      policy clauses the agents cite
-evidence       evidence.json, featured.json.gz (the recorded payday), evals.json
+evidence       evidence.json, featured.json.gz (the recorded payday), evals.json, the two earlier runs
 evals          evaluation cases, generated from the twin
 infra          Bicep for azd
 scripts        dev.sh, evidence.py, evals.py, azd hooks
