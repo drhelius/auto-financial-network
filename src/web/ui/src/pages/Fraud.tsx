@@ -16,11 +16,11 @@ function RingGraph({ c, kept, names }: { c: FraudCase; kept: Set<string>; names:
     const a = -Math.PI / 2 + (i / c.outlets.length) * Math.PI * 2;
     pos[o] = [cx + R * Math.cos(a), cy + R * Math.sin(a)];
   });
-  const bens = [...new Set(c.flows.map((f) => f.to).filter((t) => !pos[t]))];
+  const bens = [...new Set((c.flows ?? []).map((f) => f.to).filter((t) => !pos[t]))];
   bens.forEach((b, i) => { pos[b] = [cx + (i - (bens.length - 1) / 2) * 96, cy]; });
   const agg = (b: string) => b === "BEN-AGG";
-  const edges = [...new Map(c.flows.map((f) => [`${f.from}>${f.to}`, f])).values()];
-  const count = (o: string) => c.signals.filter((s) => s.outlet === o).length;
+  const edges = [...new Map((c.flows ?? []).map((f) => [`${f.from}>${f.to}`, f])).values()];
+  const count = (o: string) => (c.signals ?? []).filter((s) => s.outlet === o).length;
   return (
     <svg viewBox={`0 0 ${S} ${S}`} className="ring-svg">
       <defs>
@@ -89,7 +89,7 @@ function CaseCard({ c, dec, operator, onDecided }: { c: FraudCase; dec: Decision
       <h3>{c.id} · {plainText(c.summary)}</h3>
       <h5>Evidence</h5>
       <ul className="evidence">
-        {c.signals.slice(0, 5).map((s) => <li key={s.id}><b>{s.outlet}</b> {s.text}<span className="muted"> · {s.clock}</span></li>)}
+        {(c.signals ?? []).slice(0, 5).map((s) => <li key={s.id}><b>{s.outlet}</b> {s.text}<span className="muted"> · {s.clock}</span></li>)}
         {c.signals.length > 5 && <li className="muted">and {c.signals.length - 5} more signals</li>}
       </ul>
       <h5>The challenger's view</h5>

@@ -273,7 +273,10 @@ class Gateway:
                     "raised": clock(a["tick"]), "outlets": a["outlets"],
                     "signals": [{"id": s, "outlet": sigs[s]["outlet"], "kind": sigs[s]["kind"],
                                  "score": sigs[s]["score"], "what": sigs[s]["text"], "at": clock(sigs[s]["tick"])}
-                                for s in a["signals"]]}
+                                for s in a["signals"]],
+                    "history": [{"outlet": oid, "days_ago": run.sim.n - f["day"], "what": f["what"], "case": f["case"]}
+                                for oid in a["outlets"] for f in lane.carry.flags.get(oid, [])
+                                if run.sim.n - f["day"] <= 14]}
         if name == "get_outlet_profile":
             o = lane.o(args["outlet_id"])
             i = lane.i(o.id)
@@ -346,6 +349,9 @@ class Gateway:
             return {"message": f"Case {cid} opened.", "case_id": cid, "evidence_ids": evidence}
         if name == "place_watch":
             lane.watch.update(args["outlet_ids"])
+            for oid in args["outlet_ids"]:
+                lane.carry.flags.setdefault(oid, []).append({"day": run.sim.n, "what": "placed on watch",
+                                                             "case": args["case_id"]})
             return {"message": f"{len(args['outlet_ids'])} outlets on watch: cash-outs above USD 500 declined."}
         if name == "request_suspension":
             lane.suspend(args["outlet_ids"], args["case_id"], by)
@@ -358,6 +364,9 @@ class Gateway:
             alert = lane.alerts[args["alert_id"]]
             alert["status"] = "dismissed"
             alert["reason"] = args["reason"]
+            for oid in alert["outlets"]:
+                lane.carry.flags.setdefault(oid, []).append({"day": run.sim.n, "what": "alert dismissed",
+                                                             "case": None})
             for oid in alert["outlets"]:
                 if lane.alert_of.get(oid) == alert["id"]:
                     del lane.alert_of[oid]

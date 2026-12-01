@@ -23,7 +23,7 @@ function Funnel() {
   const rows = [
     { name: "Requests checked", n: total, cls: "all" },
     { name: "Carried out", n: g?.executed ?? 0, cls: "executed" },
-    { name: "Waiting for a person", n: g?.pending ?? 0, cls: "pending" },
+    { name: "Held for a person", n: g?.pending ?? 0, cls: "pending" },
     { name: "Refused by a rule", n: g?.refused ?? 0, cls: "refused" },
     { name: "Logged, not executed (shadow)", n: g?.shadow ?? 0, cls: "shadow" },
   ];
@@ -125,7 +125,7 @@ function Cost() {
   const { frame } = useLive();
   const evals = usePoll<{ available: boolean }>("/evals", 15000);
   const cost = frame?.model_cost ?? 0;
-  const decisions = frame ? Object.values(frame.agents).reduce((s, a) => s + a.decisions, 0) : 0;
+  const decisions = frame ? Object.values(frame.agents).reduce((s, a) => s + (a.model_decisions ?? 0), 0) : 0;
   const saved = frame ? frame.lanes.baseline.failed - frame.lanes.afn.failed : 0;
   const usd = (n: number) => (n === 0 ? "$0" : `$${n.toFixed(n < 1 ? 4 : 2)}`);
   return (
@@ -133,7 +133,7 @@ function Cost() {
       <SectionTitle>What the models cost</SectionTitle>
       <div className="cost-grid">
         <div><span className="cost-n">{usd(cost)}</span><span className="muted">model cost today</span></div>
-        <div><span className="cost-n">{decisions ? usd(cost / decisions) : "–"}</span><span className="muted">per decision</span></div>
+        <div><span className="cost-n">{decisions ? usd(cost / decisions) : "–"}</span><span className="muted">per model decision</span></div>
         <div><span className="cost-n">{saved > 0 ? usd(cost / saved) : "–"}</span><span className="muted">per customer served who would have been turned away</span></div>
       </div>
       {cost === 0 && <p className="muted note-line">No model has been called in this environment, so the agents run on rules.</p>}
@@ -203,7 +203,7 @@ export function Trust() {
       stats={[
         { label: "Actions checked today", value: total, format: fmt.int, tone: "plain" },
         { label: "Held or refused", value: g ? g.pending + g.refused : 0, format: fmt.int, tone: "with",
-          sub: g ? `${g.refused} refused · ${g.pending} waiting` : undefined },
+          sub: g ? `${g.refused} refused · ${g.pending} held for a person` : undefined },
         { label: "Audit entries sealed", value: verify?.entries, format: fmt.int, tone: "plain" },
       ]}>
       <section className="card hero hero-trust">

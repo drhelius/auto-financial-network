@@ -22,13 +22,17 @@ outlets with legitimate large withdrawals must be distinguished from structuring
 An outlet under investigation may be placed on watch. Watch does not stop normal transactions: it lowers the
 outlet's single cash-out limit to USD 500 (the platform declines larger cash-outs) and flags the outlet to the
 Float and Support agents. Watch lapses at the end of the operating day; a case still open the next day needs a new
-watch.
+watch. Watch is for an isolated outlet with thin evidence. An outlet alerted again within 14 days of a watch is no
+longer isolated: the repeat corroborates the earlier signals (FRD-3.2).
 
 ## FRD-3.2 Collusion rings and suspension
 
-Several outlets linked by a shared beneficiary, circular transfers or shared devices, with structuring or account
-takeover signals, indicate a collusion ring. Suspension of an outlet is decided only by a compliance officer. The
-Fraud agent may only request it, with at least two evidence items and policy references.
+A collusion ring is indicated when three or more outlets in one town show account-takeover signals (FRD-2.1) on the
+same day, or are linked by a shared beneficiary that is not a registered merchant aggregator, circular transfers,
+shared devices or a reused national ID; or when outlets placed on watch are alerted again. For a ring, the Fraud agent
+requests suspension of the outlets the evidence ties to it, with at least two evidence items and the policy
+references. Watch alone leaves a ring operating. Suspension is decided only by a compliance officer: the request
+places the case before the officer.
 
 ## FRD-4.1 Human decision
 

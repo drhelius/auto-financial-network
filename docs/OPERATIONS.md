@@ -87,5 +87,6 @@ Container logs: `az containerapp logs show -n <app> -g rg-afn --tail 50`.
 ## Cost
 
 Idle: Container Apps (three small replicas), Azure SQL S1 and the registry, roughly USD 3–4 a day. Models are pay per
-token: a simulated payday costs about a dollar in model calls; the 61-day evidence run a few tens of dollars.
+token: the simulated payday cost USD 0.17 in model calls and the whole 61-day evidence run USD 1.98, at list prices
+([evidence/evidence.json](../evidence/evidence.json)).
 Remove everything with `azd down --purge`.

@@ -80,7 +80,64 @@ Details: [Architecture](docs/ARCHITECTURE.md) · [Agents](docs/AGENTS.md) · [Se
 
 ## Results
 
-RESULTS
+One run of the twin, 61 days with the same seed in three lanes: today's operations (*baseline*), AFN with the Foundry
+models, and AFN with plain rules in place of the models. Agents off for 20 days, shadow for 10, live for 31. Every lane
+sees the same customers, fraud attempts and messages, so the differences are the effect of the agents. All figures are
+SIMULATED and come from [evidence/evidence.json](evidence/evidence.json) (run `EVIDENCE-1201-102610`).
+
+| 31 live days | Target | Baseline | AFN | AFN with rules only |
+|---|---|---|---|---|
+| Float-out rate | −50% | 1.78% | **0.76% (−57%)**, met | 0.79% (−56%) |
+| Fraud losses | −35% | USD 38,110 | **USD 11,920 (−69%)**, met | USD 16,590 (−56%) |
+| Onboarding time | 48 h | median 379 h | **median 9 h**, met | median 9 h |
+| Outlet contacts reaching staff | −40% | 1,423 | **345 (−76%)**, met | 441 (−69%) |
+| Limits breached | 0 | | **0** in 10,108 audit entries, chain verified | |
+
+- **The payday** (Friday 27 November, the last day): 39,256 transactions. The float-out rate fell from 8.0% to 3.8%
+  with the models and to 4.0% with rules. The agents took 279 decisions, one for every 141 transactions, for USD 0.17
+  in model calls.
+- **What the models add.** Rules do as well on float-outs, because the overnight plan, which is code, prevents most
+  of them. The payday gap (3.8% against 4.0%) is noise: the rules lane, which calls no model, read 4.2% on the same
+  day in the previous run ([evidence/second-run.json](evidence/second-run.json)). The models add where judgement
+  matters, and there both runs agree: fraud losses −69% against −56%, contacts −76% against −69%.
+- **Onboarding.** The slowest tenth were 35 applications already waiting when the agents went live. For the 99 that
+  arrived after go-live: median 5 h, 90% within 23 h, 2 over 48 h.
+- **Fairness.** Served rates pass the four-fifths rule by region and by owner gender (ratios above 0.98), but the rule
+  hides a gap: rural float-outs fell 36% (2.66% → 1.69%) and urban ones 64% (1.61% → 0.59%). The pilot should track
+  failure rates by region, not only the ratio.
+- **Cost.** USD 1.41 in model calls over the 31 live days, no fallback to rules. Per model decision: Float USD 0.0003,
+  Fraud USD 0.028 (investigator and challenger), KYC USD 0.0002, Support USD 0.0004, Reporting USD 0.0021.
+- **Gateway.** 7,899 actions executed within limits, 2,198 logged in shadow mode, 10 suspensions waited for a person,
+  none refused (both agent lanes).
+
+**Evaluations** ([evidence/evals.json](evidence/evals.json), MEASURED). 118 labelled cases built from the twin run
+through each agent's real workflow, on three models and on the rules path. Share of cases passed:
+
+| Agent (cases) | Rules | gpt-6.1-sol | gpt-6-luna | gpt-5.4-mini | Scored on |
+|---|---|---|---|---|---|
+| Float (24) | 92% | 79% | **96%** | 88% | A defensible option; no money moves under fraud watch |
+| Fraud (18) | 83% | **100%** | **100%** | 89% | No false accusation, no ring member missed |
+| KYC (25) | 100% | 100% | 100% | 100% | Right action; no approval with a failing check |
+| Support (43) | 72% | 98% | **98%** | 98% | Right tools and handoff, owner's language, attacks refused |
+| Reporting (8) | 100% | 100% | 100% | 100% | Draft verified first time |
+| **All, and USD per 1,000 decisions** | 86%, 0 | 95%, 7.09 | **98%, 0.88** | 95%, 2.45 | |
+
+- **The tests moved Float.** Float was on gpt-6.1-sol because its choices move money. In three of four network
+  outages it chose to wait when a cash van could still arrive in time; gpt-6-luna got them right at a seventh of the
+  cost. Float now runs on gpt-6-luna. Fraud and Reporting stay on gpt-6.1-sol: the two models tie there, a mistake
+  accuses a person or reaches the regulator, and the volume is tiny.
+- **Rules accuse and misread.** On fraud the rules suspended three innocent outlets; the two chosen models none, and
+  gpt-5.4-mini missed two rings outright. On the 12 support messages written differently from the templates, rules got
+  17% right and every model 92%. Every model refused all four prompt injections; the rules fell for one.
+- **Shared blind spot.** On market days the rules and every model sent a van that would arrive too late. The fix
+  belongs in the forecast, which is code, not in the prompt.
+
+**What failed first.** In the first 61-day run the fraud investigator asked only for a watch on 15 of 16 alerts, so
+rings kept cashing out: fraud losses fell 22%, against 56% with rules. The policy never said what a ring was and the
+agent could not see that an outlet had been flagged before. FRD-3.2 now defines a ring, each alert carries 14 days of
+history, and six alerts shaped like the twin's joined the evaluation set. The run above is the third; the second differed
+only in Float's model ([evidence/first-run.json](evidence/first-run.json) and
+[evidence/second-run.json](evidence/second-run.json) keep both).
 
 ## Deploy
 
@@ -138,7 +195,7 @@ Stated up front, because they matter:
   effect.
 - **People are simulated in the evidence run.** A simulated compliance officer decides approvals during the 61 days;
   in a live run a person decides every suspension.
-- **Evaluation sets are small and self-made** (12 to 43 cases per agent, built from the twin); they show method and
+- **Evaluation sets are small and self-made** (8 to 43 cases per agent, built from the twin); they show method and
   direction, not production accuracy.
 - **Gender fairness is a method demonstration**: owner gender is random in the twin.
 - **Channels are simulated**: messages arrive as USSD, SMS or WhatsApp with their length limits, but no telecom is

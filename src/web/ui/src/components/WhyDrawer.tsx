@@ -32,6 +32,7 @@ function Saw({ d }: { d: Decision }) {
   const saw = d.saw;
   const scalars = Object.entries(saw).filter(([k, v]) => !SKIP.has(k) && v != null && typeof v !== "object");
   const signals: { outlet: string; what: string; at: string }[] = Array.isArray(saw.signals) ? saw.signals : [];
+  const history: { outlet: string; what: string; days_ago: number }[] = Array.isArray(saw.history) ? saw.history : [];
   const checks: Record<string, string> | null = saw.checks && typeof saw.checks === "object" ? saw.checks : null;
   const notes: Record<string, string> = saw.notes ?? {};
   const figures = saw.figures ? Object.keys(saw.figures).length : 0;
@@ -47,6 +48,11 @@ function Saw({ d }: { d: Decision }) {
           {signals.slice(0, 6).map((s, i) => <li key={i}><b>{s.outlet}</b> {plainText(s.what)} <span className="muted">{s.at}</span></li>)}
           {signals.length > 6 && <li className="muted">and {signals.length - 6} more signals</li>}
         </ul>
+      )}
+      {history.length > 0 && (
+        <p className="note">Flagged before: {history.slice(0, 4).map((h) => `${h.outlet} ${h.what} ${h.days_ago === 0 ?
+          "earlier today" : h.days_ago === 1 ? "yesterday" : `${h.days_ago} days ago`}`).join("; ")}
+          {history.length > 4 ? `; and ${history.length - 4} more` : ""}</p>
       )}
       {checks && (
         <div className="check-chips">

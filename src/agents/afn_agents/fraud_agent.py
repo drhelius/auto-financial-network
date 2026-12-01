@@ -23,7 +23,9 @@ def rules_investigate(alert: dict) -> dict:
         return {"recommendation": "dismiss", "outlets": [], "evidence_ids": [], "policy_refs": ["FRD-1.1"],
                 "summary": "Only weak signals without corroboration.", "confidence": 0.4}
     refs = ["FRD-3.2"] + (["FRD-2.1"] if "sim_swap" in kinds else []) + (["FRD-2.2"] if "structuring" in kinds else [])
-    rec = "suspend" if len(evidence) >= 2 and kinds & {"sim_swap", "shared_beneficiary", "circular"} else "watch"
+    ring = len(outlets) >= 3 or any(h["outlet"] in outlets for h in alert.get("history", []))
+    rec = "suspend" if ring and len(evidence) >= 2 and kinds & {"sim_swap", "shared_beneficiary", "circular"} \
+        else "watch"
     return {"recommendation": rec, "outlets": outlets, "evidence_ids": evidence, "policy_refs": refs,
             "summary": f"{len(outlets)} outlets linked by {', '.join(sorted(kinds))}.", "confidence": 0.7}
 
@@ -51,9 +53,10 @@ async def handle(ctx: Ctx, llm) -> None:
     alert = await ctx.core.observe(ctx.work.id)
     ctx.view = alert
     d.rec.saw = {"alert": alert["alert_id"], "town": alert["town"], "score": alert["score"],
-                 "outlets": alert["outlets"], "signals": alert["signals"]}
+                 "outlets": alert["outlets"], "signals": alert["signals"], "history": alert.get("history", [])}
+    seen = len({h["outlet"] for h in alert.get("history", [])})
     d.step("observe", f"Alert {alert['alert_id']} in {alert['town']}: {len(alert['outlets'])} outlets, "
-           f"{len(alert['signals'])} signals")
+           f"{len(alert['signals'])} signals" + (f", {seen} flagged in the last 14 days" if seen else ""))
 
     async def investigate(s: dict) -> None:
         case = None

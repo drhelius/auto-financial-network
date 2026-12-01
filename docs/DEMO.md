@@ -9,8 +9,8 @@ Keep "Replay recorded day" as the fallback if models are slow.
 | Min | Deck part | Screen | What to show, in one sentence |
 |---|---|---|---|
 | 0–2 | 01 The business | Overview | Two copies of the same payday, same customers: the counters drift apart as the agents act. Press Resume. |
-| 2–4 | 02 The AI agents | Float, then Why? | 09:58: the forecast flags an outlet; code priced three options; the model chose the transfer and wrote the owner an SMS in Swahili; the gateway checked seven things. Only one step used a model. |
-| 4–6 | 02 · Fraud | Fraud | 10:00 a ring starts. The investigator built the case; the challenger cleared the busy supermarkets; the agent can only recommend. |
+| 2–4 | 02 The AI agents | Float, then Why? | 09:45: a Nakuru petrol station will run out of cash in about four hours; code priced three options (a transfer cannot bring cash); the model chose the van that lands in 70 minutes and texted the owner in Sheng; the gateway checked seven things. Only one step used a model. Same minute, Garissa: no van arrives in time, so the model waits. |
+| 4–6 | 02 · Fraud | Fraud | 10:40 the alert: six Nairobi outlets. The investigator kept the three kiosks whose SIM swaps led to cash-outs and left out three busy shops; the challenger argued the innocent side; the agent can only recommend. |
 | 6–7 | 03 Governance | Fraud → Approve | You approve as the compliance officer. The suspension executes, the audit entry is written, the STR draft appears in Reports. |
 | 7–8 | 02 · Support | Studio cue "Swahili message", then Support | An owner writes in Swahili on WhatsApp; the agent answers from that outlet's data and hands the refill to Float. Cue "injection": refused, nothing moved. |
 | 8–9 | 03 · Resilience | Studio: model outage, then kill switch | Decisions continue on rules and say so; the kill switch stops every agent while the network keeps running. Turn both off. |
@@ -21,9 +21,13 @@ Keep "Replay recorded day" as the fallback if models are slow.
 
 ## Lines worth having ready
 
-- **What does the model add?** Support: 98% of evaluation cases right against 72% for keyword rules, and 92% against
-  17% on messages written differently. Float: the rules are as good, because the gain comes from code; the model
-  earns its place on the edge cases and the explanations. That is why money decisions go through options code priced.
+- **What does the model add?** Fraud: in the tests the rules suspended three innocent outlets, the models none.
+  Support: 98% of evaluation cases right against 72% for keyword rules, and 92% against 17% on messages written
+  differently. Float: on ordinary days rules do as well, because the gain comes from code; the model earns its place
+  on the exceptions and the explanations. That is why money decisions go through options code priced.
+- **Why the cheaper model for Float?** The tests. gpt-6.1-sol waited during network outages when a van could still
+  arrive in time; gpt-6-luna passed 96% of the Float cases against 79%, at a seventh of the cost. The larger model
+  stays where a mistake accuses a person or reaches the regulator: Fraud and Reporting.
 - **What if the model is wrong?** It can only choose among options code priced, through a gateway it cannot bypass,
   at an autonomy level a person sets.
 - **What is real?** The agents, the models, the gateway, the audit and the evaluations are real; the network and its

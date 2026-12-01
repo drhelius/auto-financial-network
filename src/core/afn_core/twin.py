@@ -69,6 +69,7 @@ class Carry:
     kyc_queue: list[str] = field(default_factory=list)
     apps: dict[str, dict] = field(default_factory=dict)
     waiting_info: dict[str, float] = field(default_factory=dict)
+    flags: dict[str, list[dict]] = field(default_factory=dict)
 
 
 # ---------------------------------------------------------------- scenario

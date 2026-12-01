@@ -11,7 +11,7 @@ situation, chooses and explains; the gateway, the approvals and the audit trail 
 
 | Agent | Level | Trigger, and what code prepares | What the model decides | Pattern | Model |
 |---|---|---|---|---|---|
-| **Float** | L3, acts within limits | Forecast: an outlet runs short within four hours. Code prices a transfer, a cash visit and waiting | Which option, weighing what the price misses (outage, market day, payday, fraud risk); the owner's SMS in their language | Fixed workflow with one replan | gpt-6.1-sol |
+| **Float** | L3, acts within limits | Forecast: an outlet runs short within four hours. Code prices a transfer, a cash visit and waiting | Which option, weighing what the price misses (outage, market day, payday, fraud risk); the owner's SMS in their language | Fixed workflow with one replan | gpt-6-luna |
 | **Fraud** | L2, recommends | Code alerts on SIM swaps followed by cash-outs, shared beneficiaries, circular transfers; weak signals dropped | Investigator builds the case with its tools; challenger argues the innocent explanation | Reflection | gpt-6.1-sol |
 | **KYC** | L3, acts and escalates | Code ran identity, document, sanctions, duplicate and consent checks | Approve, ask for information or escalate; reads near-matches; writes the applicant message | State graph | gpt-6-luna |
 | **Support** | L3, own outlet only | An owner writes by USSD, SMS or WhatsApp in Swahili, English or Sheng | Understands the request, answers from the outlet's data, hands off | Conversation with handoffs | gpt-6-luna |
@@ -27,7 +27,8 @@ what it did in the decision record, so the Why? drawer shows the path.
   *the rule lives in code, not in a prompt*.
 - **Fraud** (`fraud_agent.py`): investigate (model with read tools: alert, profile, transfers, beneficiary, SIM swaps,
   policy) → dismiss, or open a case and place a watch → challenge (a second prompt agent) → request suspension of
-  the outlets that survive. The request always waits for a compliance officer.
+  the outlets that survive. The request always waits for a compliance officer. Each alert carries 14 days of history
+  (earlier watches and dismissals on its outlets), because a ring often shows itself only on the second day.
 - **KYC** (`kyc_agent.py`): review → decide → guard (code blocks an approval while any check fails) → approve,
   request information, or escalate (and refer a reused national ID to Fraud).
 - **Support** (`support_agent.py`): converse (model with the caller's own tools; the session is bound to the outlet by
@@ -63,7 +64,7 @@ stub core, and scores what matters for the job. Results go to `evidence/evals.js
 | Agent | Cases | Scored on |
 |---|---|---|
 | Float | 24, with traps: outage, fraud watch, market day, a van too far | A defensible option; under fraud watch no money moves |
-| Fraud | 12 rings with busy decoys and legitimate SIM replacements | No false accusation, no ring member missed |
+| Fraud | 18: 12 rings with busy decoys and legitimate SIM replacements, 6 shaped like the twin's alerts (thin signals, repeat alerts, an isolated outlet) | No false accusation, no ring member missed |
 | KYC | 25 across approve, ask, escalate, reused ID | Right action, right referral, no approval with a failing check |
 | Support | 43 in three languages, 12 of them held out (written differently from the templates) and attacks | Right tools, right handoff, refusal of attacks, answer in the owner's language |
 | Reporting | 8 CBK and STR figure sets | Draft verified, first try |

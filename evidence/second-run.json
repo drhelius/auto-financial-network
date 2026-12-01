@@ -1,0 +1,137 @@
+{
+ "run_id": "EVIDENCE-1201-061247",
+ "created": "2026-12-01T05:12:47Z",
+ "seed": 7,
+ "note": "Second 61-day run, with Float on gpt-6.1-sol before the evaluations moved it to gpt-6-luna. Kept to show how much a lane moves between two runs of the same seed.",
+ "kpis": {
+  "baseline": {
+   "days": 31,
+   "attempted": 925885,
+   "failed": 16469,
+   "float_out_rate": 0.0178,
+   "fraud_loss": 38110.0,
+   "contacts": 1423,
+   "messages": 1423,
+   "kyc_median_h": 379.0,
+   "kyc_p90_h": 718.8,
+   "lost_fees": 5395.43,
+   "intervention_cost": 4029.75,
+   "model_cost": 0,
+   "suspensions": 12,
+   "false_suspensions": 0
+  },
+  "afn": {
+   "days": 31,
+   "attempted": 925540,
+   "failed": 7230,
+   "float_out_rate": 0.0078,
+   "fraud_loss": 11920.0,
+   "contacts": 344,
+   "messages": 1423,
+   "kyc_median_h": 9.2,
+   "kyc_p90_h": 294.5,
+   "lost_fees": 2397.96,
+   "intervention_cost": 8343.34,
+   "model_cost": 4.8526,
+   "suspensions": 18,
+   "false_suspensions": 0
+  },
+  "rules": {
+   "days": 31,
+   "attempted": 925350,
+   "failed": 7349,
+   "float_out_rate": 0.0079,
+   "fraud_loss": 16590.0,
+   "contacts": 441,
+   "messages": 1423,
+   "kyc_median_h": 9.2,
+   "kyc_p90_h": 294.5,
+   "lost_fees": 2430.59,
+   "intervention_cost": 9705.73,
+   "model_cost": 0,
+   "suspensions": 18,
+   "false_suspensions": 0
+  }
+ },
+ "payday": {
+  "date": "2026-11-27",
+  "lanes": {
+   "baseline": {
+    "attempted": 39256,
+    "failed": 3154,
+    "fraud_loss": 8650.0,
+    "contacts": 67
+   },
+   "afn": {
+    "attempted": 38203,
+    "failed": 1398,
+    "fraud_loss": 3530.0,
+    "contacts": 18
+   },
+   "rules": {
+    "attempted": 38226,
+    "failed": 1622,
+    "fraud_loss": 3530.0,
+    "contacts": 21
+   }
+  }
+ },
+ "agents": {
+  "float": {
+   "decisions": 4658,
+   "executed": 3016,
+   "pending": 0,
+   "refused": 0,
+   "shadow": 798,
+   "fallbacks": 0,
+   "cost": 5.719162000000004,
+   "busy": 0,
+   "model_decisions": 2301
+  },
+  "fraud": {
+   "decisions": 18,
+   "executed": 30,
+   "pending": 10,
+   "refused": 0,
+   "shadow": 8,
+   "fallbacks": 0,
+   "cost": 0.281856,
+   "busy": 0,
+   "model_decisions": 10
+  },
+  "kyc": {
+   "decisions": 360,
+   "executed": 326,
+   "pending": 0,
+   "refused": 0,
+   "shadow": 48,
+   "fallbacks": 0,
+   "cost": 0.031999999999999994,
+   "busy": 0,
+   "model_decisions": 180
+  },
+  "support": {
+   "decisions": 3640,
+   "executed": 4276,
+   "pending": 0,
+   "refused": 0,
+   "shadow": 1206,
+   "fallbacks": 0,
+   "cost": 0.776567000000002,
+   "busy": 0,
+   "model_decisions": 1820
+  },
+  "reporting": {
+   "decisions": 92,
+   "executed": 72,
+   "pending": 0,
+   "refused": 0,
+   "shadow": 20,
+   "fallbacks": 0,
+   "cost": 0.09829199999999999,
+   "busy": 0,
+   "model_decisions": 47
+  }
+ },
+ "model_cost": 6.9079
+}

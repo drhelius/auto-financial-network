@@ -18,7 +18,7 @@ from fastapi import Body, Depends, FastAPI, Header, HTTPException
 from pydantic import BaseModel
 
 from afn_core import cues
-from afn_core.audit import Audit
+from afn_core.audit import GENESIS, Audit, entry_hash
 from afn_core.gateway import POLICIES, Gateway
 from afn_core.runner import SPEEDS, Run, evidence_lanes, kpis, live_lanes, steady_carries
 from afn_core.store import open_store
@@ -235,7 +235,11 @@ def frames(_: Annotated[Caller, Depends(web)], after: int = -1) -> dict:
 
 def _docs(kind: str) -> list[dict]:
     if S.replay:
-        return [d for d in S.replay["docs"].get(kind, []) if d.get("tick", 0) <= replay_tick()]
+        t = replay_tick()
+        out = [d for d in S.replay["docs"].get(kind, []) if d.get("tick", 0) <= t]
+        if kind == "decision":
+            out = [d | {"actions": [a for a in d.get("actions", []) if a.get("tick", 0) <= t]} for d in out]
+        return out
     run = S.run
     if run is None or run.sim is None:
         return []
@@ -243,7 +247,7 @@ def _docs(kind: str) -> list[dict]:
     if kind == "decision":
         return [d for d in run.decisions.values() if not d.get("stub") and d.get("lane") == "afn"]
     if kind == "approval":
-        return list(run.approvals.values())
+        return [a for a in run.approvals.values() if a.get("lane") == "afn"]
     if lane is None:
         return []
     if kind == "case":
@@ -284,14 +288,11 @@ def cases(_: Annotated[Caller, Depends(web)]) -> list[dict]:
     for c in _docs("case"):
         c = dict(c)
         if run and run.sim and not S.replay:
-            lane = run.sim.lanes["afn"]
-            sig = {s["id"]: s for s in lane.signals}
-            c["signals"] = [sig[s] | {"clock": clock(sig[s]["tick"])} for s in c["evidence"] + c["new_signals"]
-                            if s in sig]
-            c["flows"] = [{"from": a, "to": b, "clock": clock(t)} for a, b, t in lane.flows
-                          if a in c["outlets"] or b in c["outlets"]]
-            c["approval"] = next((a for a in run.approvals.values() if a["tool"] == "request_suspension"
-                                  and a["args"]["case_id"] == c["id"]), None)
+            c = run.case_view(run.sim.lanes["afn"], c)
+        ap = c.get("approval")
+        if S.replay and ap and (ap.get("decided_tick") or 0) > replay_tick():
+            c["approval"] = ap | {"status": "pending", "decided_by": None, "outcome": None}
+            c["suspended"] = []
         out.append(c)
     return out
 
@@ -343,8 +344,16 @@ def evals(_: Annotated[Caller, Depends(web)]) -> dict:
     return {"available": False} if not data else {"available": True} | data
 
 
+def _replay_audit() -> list[dict]:
+    rp = S.replay
+    now = rp["frames"][rp["cursor"]]["clock"] if rp["frames"] and rp["cursor"] >= 0 else ""
+    return [e for e in rp["audit"] if (e.get("clock") or "") <= now]
+
+
 @app.get("/audit")
 def audit(_: Annotated[Caller, Depends(web)], limit: int = 30) -> list[dict]:
+    if S.replay and S.replay["audit"]:
+        return list(reversed([e for e in _replay_audit() if e.get("lane") == "afn"][-limit:]))
     S.audit.flush()
     tail = S.audit.seq
     return list(reversed(S.store.audit(max(0, tail - limit), limit)))
@@ -352,6 +361,15 @@ def audit(_: Annotated[Caller, Depends(web)], limit: int = 30) -> list[dict]:
 
 @app.get("/audit/verify")
 def audit_verify(_: Annotated[Caller, Depends(web)]) -> dict:
+    if S.replay and S.replay["audit"]:
+        entries = _replay_audit()
+        prev, broken = (entries[0]["prev"] if entries else GENESIS), None
+        for e in entries:
+            if e["prev"] != prev or entry_hash(prev, e) != e["hash"]:
+                broken = e["seq"]
+                break
+            prev = e["hash"]
+        return {"entries": len(entries), "ok": broken is None, "broken_at": broken, "head": prev, "recorded": True}
     return S.audit.verify() | {"ledger": S.store.ledger()}
 
 
@@ -516,7 +534,7 @@ async def replay(c: Annotated[Caller, Depends(operator)], body: dict = Body(defa
         if not f.exists():
             raise HTTPException(404, "no recorded day")
         with gzip.open(f, "rt", encoding="utf-8") as fh:
-            data = json.load(fh)
+            data = _one_day(json.load(fh))
     else:
         run = S.store.run(src)
         if run is None:
@@ -524,10 +542,42 @@ async def replay(c: Annotated[Caller, Depends(operator)], body: dict = Body(defa
         data = {"run": run, "frames": S.store.frames(src),
                 "docs": {k: S.store.docs(src, k) for k in ("decision", "approval", "case", "conversation",
                                                             "report", "application")}}
-    S.replay = {"run": data["run"], "frames": data["frames"], "docs": data["docs"], "cursor": -1,
-                "speed": body.get("speed", "1x"), "paused": False}
+    S.replay = {"run": data["run"], "frames": data["frames"], "docs": data["docs"], "audit": data.get("audit", []),
+                "cursor": -1, "speed": body.get("speed", "1x"), "paused": False}
     S.task = asyncio.create_task(_play())
     return {"ok": True, "frames": len(data["frames"])}
+
+
+def _one_day(data: dict) -> dict:
+    docs = data["docs"]
+    day = data["frames"][-1]["day"] if data["frames"] else None
+    docs["approval"] = [a for a in docs.get("approval", []) if a.get("lane", "afn") == "afn" and a.get("day", day) == day]
+    mine = {a["id"] for a in docs["approval"]}
+    decisions = sorted((d for d in docs.get("decision", []) if d.get("lane", "afn") == "afn"),
+                       key=lambda d: d.get("done_tick", d["tick"]))
+    reads = data["frames"][0]["gateway"].get("reads", 0) if data["frames"] else 0
+    for f in data["frames"]:
+        done = [d for d in decisions if d.get("done_tick", d["tick"]) <= f["tick"]]
+        for agent, st in f["agents"].items():
+            own = [d for d in done if d["agent"] == agent]
+            st.update(decisions=len(own), model_decisions=sum(1 for d in own if d.get("brain") == "foundry"),
+                      fallbacks=sum(1 for d in own if d.get("fallback_reason")),
+                      cost=round(sum(d.get("cost_usd", 0) for d in own), 4))
+        verdicts = [a["verdict"] for d in done for a in d.get("actions", []) if a.get("tick", 0) <= f["tick"]]
+        f["gateway"] = {**{v: verdicts.count(v) for v in ("executed", "pending", "refused", "shadow")},
+                        "reads": f["gateway"].get("reads", 0) - reads}
+        f["model_cost"] = round(sum(d.get("cost_usd", 0) for d in done), 4)
+        f["approvals"] = [a for a in f.get("approvals", []) if a["id"] in mine]
+    seen = {s["id"]: s for d in decisions if d["agent"] == "fraud" for s in d["saw"].get("signals", [])}
+    for c in docs.get("case", []):
+        sigs = c.get("signals") or [{"id": i, "outlet": seen[i]["outlet"], "kind": seen[i].get("kind"),
+                                     "text": seen[i]["what"], "clock": seen[i]["at"]}
+                                    for i in c["evidence"] + c["new_signals"] if i in seen]
+        c["signals"] = [x for x in sigs if x["outlet"] in c["outlets"]]
+        c.setdefault("flows", [])
+        c["approval"] = next((a for a in docs["approval"] if a["tool"] == "request_suspension"
+                              and a["args"].get("case_id") == c["id"]), None)
+    return data
 
 
 async def _play() -> None:
@@ -566,6 +616,8 @@ def export_evidence(run: Run) -> dict:
             "docs": {k: S.store.docs(run.id, k) for k in ("decision", "approval", "case", "conversation", "report")}}
     feat["docs"]["decision"] = [d for d in feat["docs"]["decision"] if d.get("lane") == "afn" and
                                 d.get("payload_day", d.get("day")) in (None, days[-1]["date"] if days else None)]
+    feat["audit"] = [e for e in S.store.audit(0, 10 ** 7) if e.get("run_id") == run.id and
+                     e.get("day") == (days[-1]["date"] if days else None)]
     with gzip.open(EVIDENCE_DIR / "featured.json.gz", "wt", encoding="utf-8") as f:
         json.dump(feat, f, default=str, separators=(",", ":"))
     return out

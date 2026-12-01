@@ -51,8 +51,8 @@ class Run:
         self._seq = 0
         self._dirty: dict[str, dict[str, dict]] = {}
         self.model_cost = 0.0
-        self.agent_stats = {a: {"decisions": 0, "executed": 0, "pending": 0, "refused": 0, "shadow": 0,
-                                "fallbacks": 0, "cost": 0.0, "busy": 0} for a in AGENTS}
+        self.agent_stats = {a: {"decisions": 0, "model_decisions": 0, "executed": 0, "pending": 0, "refused": 0,
+                                "shadow": 0, "fallbacks": 0, "cost": 0.0, "busy": 0} for a in AGENTS}
 
     # ------------------------------------------------------------ helpers used by the gateway
     def work_by_decision(self, decision_id: str) -> WorkItem | None:
@@ -187,6 +187,7 @@ class Run:
             d["cost_usd"] = round(cost, 5)
             self.model_cost += cost
             st["decisions"] += 1
+            st["model_decisions"] += rec.brain == "foundry"
             st["cost"] += cost
             if rec.brain == "rules" and item.brain == "foundry":
                 st["fallbacks"] += 1
@@ -318,6 +319,15 @@ class Run:
         self.days.append(summary)
         return summary
 
+    def case_view(self, lane, c: dict) -> dict:
+        sig = {s["id"]: s for s in lane.signals}
+        return c | {"signals": [sig[s] | {"clock": clock(sig[s]["tick"])} for s in c["evidence"] + c["new_signals"]
+                                if s in sig and sig[s]["outlet"] in c["outlets"]],
+                    "flows": [{"from": a, "to": b, "clock": clock(t)} for a, b, t in lane.flows
+                              if a in c["outlets"] or b in c["outlets"]],
+                    "approval": next((a for a in self.approvals.values() if a["lane"] == lane.id
+                                      and a["tool"] == "request_suspension" and a["args"]["case_id"] == c["id"]), None)}
+
     def keep_frames(self, n: int) -> bool:
         return self.kind == "evidence" and n == DAYS
 
@@ -355,7 +365,7 @@ class Run:
                 if lane.id != self.primary_lane() and self.kind == "evidence":
                     continue
                 for c in lane.cases.values():
-                    dirty.setdefault("case", {})[f"{c['id']}"] = c | {"tick": c["tick"]}
+                    dirty.setdefault("case", {})[f"{c['id']}"] = self.case_view(lane, c)
                 for c in lane.conversations.values():
                     if c["status"] != "open" or frame is not None:
                         dirty.setdefault("conversation", {})[c["id"]] = {**c, "lane": lane.id}

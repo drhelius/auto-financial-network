@@ -13,8 +13,9 @@ export function dayLabel(iso: string | undefined): string {
     .replace(",", "");
 }
 
-export function verdictOf(actions: { verdict: string }[] | undefined): Verdict | null {
-  const v = (actions ?? []).map((a) => a.verdict);
+export function verdictOf(actions: { verdict: string; tool?: string; by?: string | null }[] | undefined): Verdict | null {
+  const decided = new Set((actions ?? []).filter((a) => a.by).map((a) => a.tool));
+  const v = (actions ?? []).filter((a) => a.verdict !== "pending" || !decided.has(a.tool)).map((a) => a.verdict);
   if (v.includes("pending")) return "pending";
   if (v.includes("refused")) return "refused";
   if (v.includes("shadow")) return "shadow";

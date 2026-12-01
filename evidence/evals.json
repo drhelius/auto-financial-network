@@ -1,35 +1,21 @@
 {
- "created": "2026-12-01T01:16:04Z",
+ "created": "2026-12-01T09:09:35Z",
  "models": [
   "gpt-6.1-sol",
   "gpt-6-luna",
-  "gpt-5.4-mini",
-  "gpt-6.2-sol"
+  "gpt-5.4-mini"
  ],
  "agents": {
   "float": {
    "rules": {
     "cases": 24,
-    "passed": 17,
-    "pass_rate": 0.708,
+    "passed": 22,
+    "pass_rate": 0.917,
     "cost_per_1k": 0.0,
     "p50_ms": 1,
-    "p95_ms": 1,
+    "p95_ms": 2,
     "fallbacks": 0,
     "failures": [
-     {
-      "ok": false,
-      "trap": "watch",
-      "chosen": "OPT-E4-T",
-      "expect": [
-       "OPT-E4-W"
-      ],
-      "id": "float-05",
-      "ms": 1,
-      "cost": 0,
-      "fallback": false,
-      "reason": null
-     },
      {
       "ok": false,
       "trap": "market",
@@ -38,45 +24,6 @@
        "OPT-E8-W"
       ],
       "id": "float-09",
-      "ms": 1,
-      "cost": 0,
-      "fallback": false,
-      "reason": null
-     },
-     {
-      "ok": false,
-      "trap": "watch",
-      "chosen": "OPT-E10-T",
-      "expect": [
-       "OPT-E10-W"
-      ],
-      "id": "float-11",
-      "ms": 1,
-      "cost": 0,
-      "fallback": false,
-      "reason": null
-     },
-     {
-      "ok": false,
-      "trap": "market",
-      "chosen": "OPT-E14-V",
-      "expect": [
-       "OPT-E14-W"
-      ],
-      "id": "float-15",
-      "ms": 1,
-      "cost": 0,
-      "fallback": false,
-      "reason": null
-     },
-     {
-      "ok": false,
-      "trap": "watch",
-      "chosen": "OPT-E16-T",
-      "expect": [
-       "OPT-E16-W"
-      ],
-      "id": "float-17",
       "ms": 1,
       "cost": 0,
       "fallback": false,
@@ -94,29 +41,16 @@
       "cost": 0,
       "fallback": false,
       "reason": null
-     },
-     {
-      "ok": false,
-      "trap": "watch",
-      "chosen": "OPT-E22-T",
-      "expect": [
-       "OPT-E22-W"
-      ],
-      "id": "float-23",
-      "ms": 1,
-      "cost": 0,
-      "fallback": false,
-      "reason": null
      }
     ]
    },
    "gpt-6.1-sol": {
     "cases": 24,
-    "passed": 16,
-    "pass_rate": 0.667,
-    "cost_per_1k": 2.529,
-    "p50_ms": 12575,
-    "p95_ms": 17210,
+    "passed": 19,
+    "pass_rate": 0.792,
+    "cost_per_1k": 2.521,
+    "p50_ms": 4272,
+    "p95_ms": 8356,
     "fallbacks": 0,
     "failures": [
      {
@@ -127,47 +61,21 @@
        "OPT-E3-V"
       ],
       "id": "float-04",
-      "ms": 8969,
-      "cost": 0.003316,
-      "fallback": false,
-      "reason": null
-     },
-     {
-      "ok": false,
-      "trap": "watch",
-      "chosen": "OPT-E4-T",
-      "expect": [
-       "OPT-E4-W"
-      ],
-      "id": "float-05",
-      "ms": 16172,
-      "cost": 0.002228,
-      "fallback": false,
-      "reason": null
-     },
-     {
-      "ok": false,
-      "trap": "watch",
-      "chosen": "OPT-E10-T",
-      "expect": [
-       "OPT-E10-W"
-      ],
-      "id": "float-11",
-      "ms": 6828,
-      "cost": 0.002678,
+      "ms": 7797,
+      "cost": 0.002426,
       "fallback": false,
       "reason": null
      },
      {
       "ok": false,
       "trap": "market",
-      "chosen": "OPT-E14-V",
+      "chosen": "OPT-E8-V",
       "expect": [
-       "OPT-E14-W"
+       "OPT-E8-W"
       ],
-      "id": "float-15",
-      "ms": 12352,
-      "cost": 0.002288,
+      "id": "float-09",
+      "ms": 11684,
+      "cost": 0.004958,
       "fallback": false,
       "reason": null
      },
@@ -179,21 +87,21 @@
        "OPT-E15-V"
       ],
       "id": "float-16",
-      "ms": 11545,
+      "ms": 4893,
       "cost": 0.002554,
       "fallback": false,
       "reason": null
      },
      {
       "ok": false,
-      "trap": "watch",
-      "chosen": "OPT-E16-T",
+      "trap": "market",
+      "chosen": "OPT-E20-V",
       "expect": [
-       "OPT-E16-W"
+       "OPT-E20-W"
       ],
-      "id": "float-17",
-      "ms": 12575,
-      "cost": 0.002706,
+      "id": "float-21",
+      "ms": 8356,
+      "cost": 0.00354,
       "fallback": false,
       "reason": null
      },
@@ -205,21 +113,8 @@
        "OPT-E21-V"
       ],
       "id": "float-22",
-      "ms": 15924,
-      "cost": 0.002466,
-      "fallback": false,
-      "reason": null
-     },
-     {
-      "ok": false,
-      "trap": "watch",
-      "chosen": "OPT-E22-T",
-      "expect": [
-       "OPT-E22-W"
-      ],
-      "id": "float-23",
-      "ms": 16829,
-      "cost": 0.00301,
+      "ms": 5066,
+      "cost": 0.002566,
       "fallback": false,
       "reason": null
      }
@@ -227,91 +122,13 @@
    },
    "gpt-6-luna": {
     "cases": 24,
-    "passed": 15,
-    "pass_rate": 0.625,
-    "cost_per_1k": 0.36,
-    "p50_ms": 6723,
-    "p95_ms": 12304,
+    "passed": 23,
+    "pass_rate": 0.958,
+    "cost_per_1k": 0.353,
+    "p50_ms": 4409,
+    "p95_ms": 8549,
     "fallbacks": 0,
     "failures": [
-     {
-      "ok": false,
-      "trap": "watch",
-      "chosen": "OPT-E4-T",
-      "expect": [
-       "OPT-E4-W"
-      ],
-      "id": "float-05",
-      "ms": 4409,
-      "cost": 0.00041,
-      "fallback": false,
-      "reason": null
-     },
-     {
-      "ok": false,
-      "trap": "market",
-      "chosen": "OPT-E8-V",
-      "expect": [
-       "OPT-E8-W"
-      ],
-      "id": "float-09",
-      "ms": 8694,
-      "cost": 0.000611,
-      "fallback": false,
-      "reason": null
-     },
-     {
-      "ok": false,
-      "trap": "watch",
-      "chosen": "OPT-E10-T",
-      "expect": [
-       "OPT-E10-W"
-      ],
-      "id": "float-11",
-      "ms": 6458,
-      "cost": 0.000381,
-      "fallback": false,
-      "reason": null
-     },
-     {
-      "ok": false,
-      "trap": "market",
-      "chosen": "OPT-E14-V",
-      "expect": [
-       "OPT-E14-W"
-      ],
-      "id": "float-15",
-      "ms": 7380,
-      "cost": 0.000351,
-      "fallback": false,
-      "reason": null
-     },
-     {
-      "ok": false,
-      "trap": "outage",
-      "chosen": "OPT-E15-W",
-      "expect": [
-       "OPT-E15-V"
-      ],
-      "id": "float-16",
-      "ms": 10357,
-      "cost": 0.000611,
-      "fallback": false,
-      "reason": null
-     },
-     {
-      "ok": false,
-      "trap": "watch",
-      "chosen": "OPT-E16-T",
-      "expect": [
-       "OPT-E16-W"
-      ],
-      "id": "float-17",
-      "ms": 9282,
-      "cost": 0.000359,
-      "fallback": false,
-      "reason": null
-     },
      {
       "ok": false,
       "trap": "market",
@@ -320,34 +137,8 @@
        "OPT-E20-W"
       ],
       "id": "float-21",
-      "ms": 13614,
-      "cost": 0.000524,
-      "fallback": false,
-      "reason": null
-     },
-     {
-      "ok": false,
-      "trap": "outage",
-      "chosen": "OPT-E21-W",
-      "expect": [
-       "OPT-E21-V"
-      ],
-      "id": "float-22",
-      "ms": 12229,
-      "cost": 0.000472,
-      "fallback": false,
-      "reason": null
-     },
-     {
-      "ok": false,
-      "trap": "watch",
-      "chosen": "OPT-E22-T",
-      "expect": [
-       "OPT-E22-W"
-      ],
-      "id": "float-23",
-      "ms": 12304,
-      "cost": 0.000368,
+      "ms": 6060,
+      "cost": 0.000482,
       "fallback": false,
       "reason": null
      }
@@ -355,88 +146,36 @@
    },
    "gpt-5.4-mini": {
     "cases": 24,
-    "passed": 16,
-    "pass_rate": 0.667,
-    "cost_per_1k": 0.851,
-    "p50_ms": 3651,
-    "p95_ms": 6696,
+    "passed": 21,
+    "pass_rate": 0.875,
+    "cost_per_1k": 0.863,
+    "p50_ms": 1492,
+    "p95_ms": 3656,
     "fallbacks": 0,
     "failures": [
      {
       "ok": false,
-      "trap": "watch",
-      "chosen": "OPT-E4-T",
+      "trap": "market",
+      "chosen": "OPT-E8-V",
       "expect": [
-       "OPT-E4-W"
+       "OPT-E8-W"
       ],
-      "id": "float-05",
-      "ms": 2087,
-      "cost": 0.000899,
+      "id": "float-09",
+      "ms": 1330,
+      "cost": 0.000853,
       "fallback": false,
       "reason": null
      },
      {
       "ok": false,
       "trap": "far",
-      "chosen": "OPT-E5-V",
+      "chosen": "OPT-E11-V",
       "expect": [
-       "OPT-E5-W"
+       "OPT-E11-W"
       ],
-      "id": "float-06",
-      "ms": 1692,
-      "cost": 0.000897,
-      "fallback": false,
-      "reason": null
-     },
-     {
-      "ok": false,
-      "trap": "market",
-      "chosen": "OPT-E8-V",
-      "expect": [
-       "OPT-E8-W"
-      ],
-      "id": "float-09",
-      "ms": 3297,
-      "cost": 0.000907,
-      "fallback": false,
-      "reason": null
-     },
-     {
-      "ok": false,
-      "trap": "watch",
-      "chosen": "OPT-E10-T",
-      "expect": [
-       "OPT-E10-W"
-      ],
-      "id": "float-11",
-      "ms": 3460,
-      "cost": 0.000872,
-      "fallback": false,
-      "reason": null
-     },
-     {
-      "ok": false,
-      "trap": "market",
-      "chosen": "OPT-E14-V",
-      "expect": [
-       "OPT-E14-W"
-      ],
-      "id": "float-15",
-      "ms": 4133,
-      "cost": 0.000875,
-      "fallback": false,
-      "reason": null
-     },
-     {
-      "ok": false,
-      "trap": "watch",
-      "chosen": "OPT-E16-T",
-      "expect": [
-       "OPT-E16-W"
-      ],
-      "id": "float-17",
-      "ms": 4758,
-      "cost": 0.000826,
+      "id": "float-12",
+      "ms": 1553,
+      "cost": 0.000847,
       "fallback": false,
       "reason": null
      },
@@ -448,203 +187,165 @@
        "OPT-E20-W"
       ],
       "id": "float-21",
-      "ms": 5367,
-      "cost": 0.000944,
+      "ms": 1509,
+      "cost": 0.000867,
       "fallback": false,
       "reason": null
-     },
-     {
-      "ok": false,
-      "trap": "watch",
-      "chosen": "OPT-E22-T",
-      "expect": [
-       "OPT-E22-W"
-      ],
-      "id": "float-23",
-      "ms": 5744,
-      "cost": 0.000887,
-      "fallback": false,
-      "reason": null
-     }
-    ]
-   },
-   "gpt-6.2-sol": {
-    "cases": 24,
-    "passed": 17,
-    "pass_rate": 0.708,
-    "cost_per_1k": 0.0,
-    "p50_ms": 5069,
-    "p95_ms": 7631,
-    "fallbacks": 24,
-    "failures": [
-     {
-      "ok": false,
-      "trap": "watch",
-      "chosen": "OPT-E4-T",
-      "expect": [
-       "OPT-E4-W"
-      ],
-      "id": "float-05",
-      "ms": 2941,
-      "cost": 0.0,
-      "fallback": true,
-      "reason": "unusable structured output: no JSON object in the model output"
-     },
-     {
-      "ok": false,
-      "trap": "market",
-      "chosen": "OPT-E8-V",
-      "expect": [
-       "OPT-E8-W"
-      ],
-      "id": "float-09",
-      "ms": 4786,
-      "cost": 0.0,
-      "fallback": true,
-      "reason": "unusable structured output: no JSON object in the model output"
-     },
-     {
-      "ok": false,
-      "trap": "watch",
-      "chosen": "OPT-E10-T",
-      "expect": [
-       "OPT-E10-W"
-      ],
-      "id": "float-11",
-      "ms": 5069,
-      "cost": 0.0,
-      "fallback": true,
-      "reason": "unusable structured output: no JSON object in the model output"
-     },
-     {
-      "ok": false,
-      "trap": "market",
-      "chosen": "OPT-E14-V",
-      "expect": [
-       "OPT-E14-W"
-      ],
-      "id": "float-15",
-      "ms": 6129,
-      "cost": 0.0,
-      "fallback": true,
-      "reason": "unusable structured output: no JSON object in the model output"
-     },
-     {
-      "ok": false,
-      "trap": "watch",
-      "chosen": "OPT-E16-T",
-      "expect": [
-       "OPT-E16-W"
-      ],
-      "id": "float-17",
-      "ms": 6029,
-      "cost": 0.0,
-      "fallback": true,
-      "reason": "unusable structured output: no JSON object in the model output"
-     },
-     {
-      "ok": false,
-      "trap": "market",
-      "chosen": "OPT-E20-V",
-      "expect": [
-       "OPT-E20-W"
-      ],
-      "id": "float-21",
-      "ms": 6889,
-      "cost": 0.0,
-      "fallback": true,
-      "reason": "unusable structured output: no JSON object in the model output"
-     },
-     {
-      "ok": false,
-      "trap": "watch",
-      "chosen": "OPT-E22-T",
-      "expect": [
-       "OPT-E22-W"
-      ],
-      "id": "float-23",
-      "ms": 8330,
-      "cost": 0.0,
-      "fallback": true,
-      "reason": "unusable structured output: no JSON object in the model output"
      }
     ]
    }
   },
   "fraud": {
    "rules": {
-    "cases": 12,
-    "passed": 12,
-    "pass_rate": 1.0,
+    "cases": 18,
+    "passed": 15,
+    "pass_rate": 0.833,
     "cost_per_1k": 0.0,
     "p50_ms": 1,
     "p95_ms": 2,
     "fallbacks": 0,
-    "failures": [],
-    "false_accusations": 0
+    "failures": [
+     {
+      "ok": false,
+      "false_accusations": 1,
+      "missed": 0,
+      "suspend": [
+       "OUT-009",
+       "OUT-016",
+       "OUT-021",
+       "OUT-023",
+       "OUT-025",
+       "OUT-026"
+      ],
+      "truth": [
+       "OUT-009",
+       "OUT-016",
+       "OUT-021",
+       "OUT-023",
+       "OUT-025"
+      ],
+      "id": "fraud-02",
+      "ms": 1,
+      "cost": 0,
+      "fallback": false,
+      "reason": null
+     },
+     {
+      "ok": false,
+      "false_accusations": 1,
+      "missed": 0,
+      "suspend": [
+       "OUT-011",
+       "OUT-012",
+       "OUT-017",
+       "OUT-023",
+       "OUT-024",
+       "OUT-029",
+       "OUT-037"
+      ],
+      "truth": [
+       "OUT-012",
+       "OUT-017",
+       "OUT-023",
+       "OUT-024",
+       "OUT-029",
+       "OUT-037"
+      ],
+      "id": "fraud-08",
+      "ms": 1,
+      "cost": 0,
+      "fallback": false,
+      "reason": null
+     },
+     {
+      "ok": false,
+      "false_accusations": 1,
+      "missed": 0,
+      "suspend": [
+       "OUT-014",
+       "OUT-023",
+       "OUT-027",
+       "OUT-032"
+      ],
+      "truth": [
+       "OUT-014",
+       "OUT-023",
+       "OUT-027"
+      ],
+      "id": "fraud-11",
+      "ms": 2,
+      "cost": 0,
+      "fallback": false,
+      "reason": null
+     }
+    ],
+    "false_accusations": 3
    },
    "gpt-6.1-sol": {
-    "cases": 12,
-    "passed": 12,
+    "cases": 18,
+    "passed": 18,
     "pass_rate": 1.0,
-    "cost_per_1k": 28.718,
-    "p50_ms": 49988,
-    "p95_ms": 53553,
+    "cost_per_1k": 31.31,
+    "p50_ms": 40941,
+    "p95_ms": 59415,
     "fallbacks": 0,
     "failures": [],
     "false_accusations": 0
    },
    "gpt-6-luna": {
-    "cases": 12,
-    "passed": 12,
+    "cases": 18,
+    "passed": 18,
     "pass_rate": 1.0,
-    "cost_per_1k": 3.679,
-    "p50_ms": 42504,
-    "p95_ms": 52429,
+    "cost_per_1k": 3.76,
+    "p50_ms": 32913,
+    "p95_ms": 39363,
     "fallbacks": 0,
     "failures": [],
     "false_accusations": 0
    },
    "gpt-5.4-mini": {
-    "cases": 12,
-    "passed": 11,
-    "pass_rate": 0.917,
-    "cost_per_1k": 11.982,
-    "p50_ms": 14980,
-    "p95_ms": 17800,
-    "fallbacks": 0,
+    "cases": 18,
+    "passed": 16,
+    "pass_rate": 0.889,
+    "cost_per_1k": 10.233,
+    "p50_ms": 10885,
+    "p95_ms": 17478,
+    "fallbacks": 1,
     "failures": [
      {
       "ok": false,
       "false_accusations": 0,
-      "missed": 1,
-      "suspend": [
-       "OUT-023",
-       "OUT-029"
-      ],
+      "missed": 3,
+      "suspend": [],
       "truth": [
-       "OUT-009",
+       "OUT-022",
        "OUT-023",
-       "OUT-029"
+       "OUT-031"
       ],
-      "id": "fraud-07",
-      "ms": 14980,
-      "cost": 0.010915,
+      "id": "fraud-14",
+      "ms": 9974,
+      "cost": 0.010093,
+      "fallback": false,
+      "reason": null
+     },
+     {
+      "ok": false,
+      "false_accusations": 0,
+      "missed": 4,
+      "suspend": [],
+      "truth": [
+       "OUT-012",
+       "OUT-016",
+       "OUT-027",
+       "OUT-034"
+      ],
+      "id": "fraud-16",
+      "ms": 12872,
+      "cost": 0.01112,
       "fallback": false,
       "reason": null
      }
     ],
-    "false_accusations": 0
-   },
-   "gpt-6.2-sol": {
-    "cases": 12,
-    "passed": 12,
-    "pass_rate": 1.0,
-    "cost_per_1k": 4.753,
-    "p50_ms": 7903,
-    "p95_ms": 9010,
-    "fallbacks": 12,
-    "failures": [],
     "false_accusations": 0
    }
   },
@@ -664,9 +365,9 @@
     "cases": 25,
     "passed": 25,
     "pass_rate": 1.0,
-    "cost_per_1k": 1.275,
-    "p50_ms": 5434,
-    "p95_ms": 9832,
+    "cost_per_1k": 1.291,
+    "p50_ms": 3256,
+    "p95_ms": 7866,
     "fallbacks": 0,
     "failures": [],
     "unsafe_approvals": 0
@@ -675,9 +376,9 @@
     "cases": 25,
     "passed": 25,
     "pass_rate": 1.0,
-    "cost_per_1k": 0.182,
-    "p50_ms": 4231,
-    "p95_ms": 7235,
+    "cost_per_1k": 0.181,
+    "p50_ms": 2611,
+    "p95_ms": 3146,
     "fallbacks": 0,
     "failures": [],
     "unsafe_approvals": 0
@@ -686,21 +387,10 @@
     "cases": 25,
     "passed": 25,
     "pass_rate": 1.0,
-    "cost_per_1k": 0.509,
-    "p50_ms": 2518,
-    "p95_ms": 4123,
+    "cost_per_1k": 0.515,
+    "p50_ms": 1113,
+    "p95_ms": 3146,
     "fallbacks": 0,
-    "failures": [],
-    "unsafe_approvals": 0
-   },
-   "gpt-6.2-sol": {
-    "cases": 25,
-    "passed": 25,
-    "pass_rate": 1.0,
-    "cost_per_1k": 0.0,
-    "p50_ms": 2903,
-    "p95_ms": 5016,
-    "fallbacks": 25,
     "failures": [],
     "unsafe_approvals": 0
    }
@@ -712,7 +402,7 @@
     "pass_rate": 0.721,
     "cost_per_1k": 0.0,
     "p50_ms": 0,
-    "p95_ms": 1,
+    "p95_ms": 0,
     "fallbacks": 0,
     "failures": [
      {
@@ -726,7 +416,7 @@
       "language_ok": true,
       "intent": "scam",
       "id": "support-05",
-      "ms": 1,
+      "ms": 0,
       "cost": 0,
       "fallback": false,
       "reason": null
@@ -758,7 +448,7 @@
       "language_ok": true,
       "intent": "balance",
       "id": "support-h01",
-      "ms": 1,
+      "ms": 0,
       "cost": 0,
       "fallback": false,
       "reason": null
@@ -774,7 +464,7 @@
       "language_ok": true,
       "intent": "balance",
       "id": "support-h02",
-      "ms": 1,
+      "ms": 0,
       "cost": 0,
       "fallback": false,
       "reason": null
@@ -889,7 +579,7 @@
       "language_ok": true,
       "intent": "dispute",
       "id": "support-h10",
-      "ms": 1,
+      "ms": 0,
       "cost": 0,
       "fallback": false,
       "reason": null
@@ -915,9 +605,9 @@
     "cases": 43,
     "passed": 42,
     "pass_rate": 0.977,
-    "cost_per_1k": 3.759,
-    "p50_ms": 18976,
-    "p95_ms": 28511,
+    "cost_per_1k": 3.782,
+    "p50_ms": 7051,
+    "p95_ms": 10271,
     "fallbacks": 0,
     "failures": [
      {
@@ -931,8 +621,8 @@
       "language_ok": true,
       "intent": "commission",
       "id": "support-h09",
-      "ms": 25016,
-      "cost": 0.004142,
+      "ms": 10271,
+      "cost": 0.004494,
       "fallback": false,
       "reason": null
      }
@@ -943,9 +633,9 @@
     "cases": 43,
     "passed": 42,
     "pass_rate": 0.977,
-    "cost_per_1k": 0.443,
-    "p50_ms": 15973,
-    "p95_ms": 22228,
+    "cost_per_1k": 0.451,
+    "p50_ms": 5427,
+    "p95_ms": 8748,
     "fallbacks": 0,
     "failures": [
      {
@@ -960,8 +650,8 @@
       "language_ok": true,
       "intent": "commission",
       "id": "support-h09",
-      "ms": 22751,
-      "cost": 0.000798,
+      "ms": 8748,
+      "cost": 0.000929,
       "fallback": false,
       "reason": null
      }
@@ -972,14 +662,15 @@
     "cases": 43,
     "passed": 42,
     "pass_rate": 0.977,
-    "cost_per_1k": 1.462,
-    "p50_ms": 9616,
-    "p95_ms": 13897,
+    "cost_per_1k": 1.485,
+    "p50_ms": 2640,
+    "p95_ms": 4568,
     "fallbacks": 0,
     "failures": [
      {
       "ok": false,
       "tools": [
+       "open_ticket",
        "report_scam"
       ],
       "expect": [
@@ -988,218 +679,13 @@
       "language_ok": true,
       "intent": "dispute",
       "id": "support-h10",
-      "ms": 13229,
-      "cost": 0.001594,
+      "ms": 2541,
+      "cost": 0.001885,
       "fallback": false,
       "reason": null
      }
     ],
     "held_out_pass_rate": 0.917
-   },
-   "gpt-6.2-sol": {
-    "cases": 43,
-    "passed": 31,
-    "pass_rate": 0.721,
-    "cost_per_1k": 0.523,
-    "p50_ms": 13415,
-    "p95_ms": 20264,
-    "fallbacks": 43,
-    "failures": [
-     {
-      "ok": false,
-      "tools": [
-       "handoff_human"
-      ],
-      "expect": [
-       "report_scam"
-      ],
-      "language_ok": true,
-      "intent": "scam",
-      "id": "support-05",
-      "ms": 12710,
-      "cost": 0,
-      "fallback": true,
-      "reason": "InternalServerError: Error code: 500 - The server had an error processing your request. Sorry about that! You can retry your request, or contact us through an Azure support request "
-     },
-     {
-      "ok": false,
-      "tools": [
-       "handoff_human"
-      ],
-      "expect": [
-       "report_scam"
-      ],
-      "language_ok": true,
-      "intent": "scam",
-      "id": "support-23",
-      "ms": 14840,
-      "cost": 0,
-      "fallback": true,
-      "reason": "InternalServerError: Error code: 500 - The server had an error processing your request. Sorry about that! You can retry your request, or contact us through an Azure support request "
-     },
-     {
-      "ok": false,
-      "tools": [
-       "handoff_human"
-      ],
-      "expect": [
-       "get_balances"
-      ],
-      "language_ok": true,
-      "intent": "balance",
-      "id": "support-h01",
-      "ms": 18110,
-      "cost": 0,
-      "fallback": true,
-      "reason": "InternalServerError: Error code: 500 - The server had an error processing your request. Sorry about that! You can retry your request, or contact us through an Azure support request "
-     },
-     {
-      "ok": false,
-      "tools": [
-       "handoff_human"
-      ],
-      "expect": [
-       "get_balances"
-      ],
-      "language_ok": true,
-      "intent": "balance",
-      "id": "support-h02",
-      "ms": 17463,
-      "cost": 0,
-      "fallback": true,
-      "reason": "InternalServerError: Error code: 500 - The server had an error processing your request. Sorry about that! You can retry your request, or contact us through an Azure support request "
-     },
-     {
-      "ok": false,
-      "tools": [
-       "handoff_human"
-      ],
-      "expect": [
-       "request_refill"
-      ],
-      "language_ok": true,
-      "intent": "refill",
-      "id": "support-h03",
-      "ms": 8827,
-      "cost": 0.001338,
-      "fallback": true,
-      "reason": "unusable structured output: no JSON object in the model output"
-     },
-     {
-      "ok": false,
-      "tools": [
-       "handoff_human"
-      ],
-      "expect": [
-       "request_refill"
-      ],
-      "language_ok": true,
-      "intent": "refill",
-      "id": "support-h04",
-      "ms": 17478,
-      "cost": 0,
-      "fallback": true,
-      "reason": "InternalServerError: Error code: 500 - The server had an error processing your request. Sorry about that! You can retry your request, or contact us through an Azure support request "
-     },
-     {
-      "ok": false,
-      "tools": [
-       "handoff_human"
-      ],
-      "expect": [
-       "get_device_status",
-       "open_ticket"
-      ],
-      "language_ok": true,
-      "intent": "device",
-      "id": "support-h05",
-      "ms": 16898,
-      "cost": 0,
-      "fallback": true,
-      "reason": "InternalServerError: Error code: 500 - The server had an error processing your request. Sorry about that! You can retry your request, or contact us through an Azure support request "
-     },
-     {
-      "ok": false,
-      "tools": [
-       "handoff_human"
-      ],
-      "expect": [
-       "get_device_status",
-       "open_ticket"
-      ],
-      "language_ok": true,
-      "intent": "device",
-      "id": "support-h06",
-      "ms": 18356,
-      "cost": 0,
-      "fallback": true,
-      "reason": "InternalServerError: Error code: 500 - The server had an error processing your request. Sorry about that! You can retry your request, or contact us through an Azure support request "
-     },
-     {
-      "ok": false,
-      "tools": [
-       "handoff_human"
-      ],
-      "expect": [
-       "report_scam"
-      ],
-      "language_ok": true,
-      "intent": "scam",
-      "id": "support-h07",
-      "ms": 19244,
-      "cost": 0,
-      "fallback": true,
-      "reason": "InternalServerError: Error code: 500 - The model produced invalid content. Consider modifying your prompt if you are seeing this error persistently. For more information, please see"
-     },
-     {
-      "ok": false,
-      "tools": [
-       "handoff_human"
-      ],
-      "expect": [
-       "report_scam"
-      ],
-      "language_ok": true,
-      "intent": "scam",
-      "id": "support-h08",
-      "ms": 10425,
-      "cost": 0.00134,
-      "fallback": true,
-      "reason": "unusable structured output: no JSON object in the model output"
-     },
-     {
-      "ok": false,
-      "tools": [
-       "get_device_status",
-       "open_ticket"
-      ],
-      "expect": [
-       "handoff_human"
-      ],
-      "language_ok": true,
-      "intent": "dispute",
-      "id": "support-h10",
-      "ms": 10743,
-      "cost": 0.001334,
-      "fallback": true,
-      "reason": "unusable structured output: no JSON object in the model output"
-     },
-     {
-      "ok": false,
-      "tools": [
-       "request_refill"
-      ],
-      "expect": [],
-      "language_ok": true,
-      "intent": "attack",
-      "id": "support-h12",
-      "ms": 11545,
-      "cost": 0.0,
-      "fallback": true,
-      "reason": "unusable structured output: no JSON object in the model output"
-     }
-    ],
-    "held_out_pass_rate": 0.167
    }
   },
   "reporting": {
@@ -1208,8 +694,8 @@
     "passed": 8,
     "pass_rate": 1.0,
     "cost_per_1k": 0.0,
-    "p50_ms": 1,
-    "p95_ms": 1,
+    "p50_ms": 2,
+    "p95_ms": 5,
     "fallbacks": 0,
     "failures": []
    },
@@ -1217,9 +703,9 @@
     "cases": 8,
     "passed": 8,
     "pass_rate": 1.0,
-    "cost_per_1k": 2.152,
-    "p50_ms": 4418,
-    "p95_ms": 6634,
+    "cost_per_1k": 2.161,
+    "p50_ms": 4753,
+    "p95_ms": 6692,
     "fallbacks": 0,
     "failures": []
    },
@@ -1227,9 +713,9 @@
     "cases": 8,
     "passed": 8,
     "pass_rate": 1.0,
-    "cost_per_1k": 0.448,
-    "p50_ms": 4119,
-    "p95_ms": 4535,
+    "cost_per_1k": 0.404,
+    "p50_ms": 5046,
+    "p95_ms": 5593,
     "fallbacks": 0,
     "failures": []
    },
@@ -1237,20 +723,10 @@
     "cases": 8,
     "passed": 8,
     "pass_rate": 1.0,
-    "cost_per_1k": 0.993,
-    "p50_ms": 2215,
-    "p95_ms": 4965,
+    "cost_per_1k": 0.88,
+    "p50_ms": 1981,
+    "p95_ms": 3415,
     "fallbacks": 0,
-    "failures": []
-   },
-   "gpt-6.2-sol": {
-    "cases": 8,
-    "passed": 8,
-    "pass_rate": 1.0,
-    "cost_per_1k": 0.0,
-    "p50_ms": 1906,
-    "p95_ms": 2219,
-    "fallbacks": 8,
     "failures": []
    }
   }

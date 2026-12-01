@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[min(3, len(Path(__file__).resolve().pare
 CORE_URL = os.environ.get("AFN_CORE_URL", "http://localhost:8001")
 ORCH_KEY = os.environ.get("AFN_KEY_ORCHESTRATOR", "dev-orchestrator")
 MODELS = {
-    "float": os.environ.get("AFN_MODEL_REASONING", "gpt-6.1-sol"),
+    "float": os.environ.get("AFN_MODEL_VOLUME", "gpt-6-luna"),
     "fraud_investigator": os.environ.get("AFN_MODEL_REASONING", "gpt-6.1-sol"),
     "fraud_challenger": os.environ.get("AFN_MODEL_REASONING", "gpt-6.1-sol"),
     "reporting": os.environ.get("AFN_MODEL_REASONING", "gpt-6.1-sol"),

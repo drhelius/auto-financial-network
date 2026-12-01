@@ -29,8 +29,8 @@ export interface FeedItem {
 }
 
 export interface AgentStat {
-  decisions: number; executed: number; pending: number; refused: number; shadow: number; fallbacks: number;
-  cost: number; busy: number; level: number; ceiling: number; level_name: string;
+  decisions: number; model_decisions?: number; executed: number; pending: number; refused: number; shadow: number;
+  fallbacks: number; cost: number; busy: number; level: number; ceiling: number; level_name: string;
 }
 
 export interface Frame {

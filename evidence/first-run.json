@@ -1,0 +1,191 @@
+{
+ "run_id": "EVIDENCE-1201-022953",
+ "created": "2026-12-01T01:29:53Z",
+ "seed": 7,
+ "note": "First 61-day run with models, before FRD-3.2 defined a ring and alerts carried their history. Kept to reproduce the failure the white paper reports.",
+ "kpis": {
+  "baseline": {
+   "days": 31,
+   "attempted": 925885,
+   "failed": 16469,
+   "float_out_rate": 0.0178,
+   "fraud_loss": 38110.0,
+   "contacts": 1423,
+   "messages": 1423,
+   "kyc_median_h": 379.0,
+   "kyc_p90_h": 718.8,
+   "lost_fees": 5395.43,
+   "intervention_cost": 4029.75,
+   "model_cost": 0,
+   "suspensions": 12,
+   "false_suspensions": 0
+  },
+  "afn": {
+   "days": 31,
+   "attempted": 925938,
+   "failed": 7242,
+   "float_out_rate": 0.0078,
+   "fraud_loss": 29590.0,
+   "contacts": 345,
+   "messages": 1423,
+   "kyc_median_h": 9.2,
+   "kyc_p90_h": 294.5,
+   "lost_fees": 2397.31,
+   "intervention_cost": 8114.79,
+   "model_cost": 5.0248,
+   "suspensions": 12,
+   "false_suspensions": 0
+  },
+  "rules": {
+   "days": 31,
+   "attempted": 925325,
+   "failed": 7350,
+   "float_out_rate": 0.0079,
+   "fraud_loss": 16590.0,
+   "contacts": 441,
+   "messages": 1423,
+   "kyc_median_h": 9.2,
+   "kyc_p90_h": 294.5,
+   "lost_fees": 2438.16,
+   "intervention_cost": 9693.33,
+   "model_cost": 0,
+   "suspensions": 18,
+   "false_suspensions": 0
+  }
+ },
+ "agents": {
+  "float": {
+   "decisions": 4659,
+   "executed": 2976,
+   "pending": 0,
+   "refused": 0,
+   "shadow": 811,
+   "fallbacks": 0,
+   "cost": 5.693116000000005,
+   "busy": 0
+  },
+  "fraud": {
+   "decisions": 24,
+   "executed": 37,
+   "pending": 5,
+   "refused": 0,
+   "shadow": 8,
+   "fallbacks": 0,
+   "cost": 0.501045,
+   "busy": 0
+  },
+  "kyc": {
+   "decisions": 360,
+   "executed": 326,
+   "pending": 0,
+   "refused": 0,
+   "shadow": 48,
+   "fallbacks": 0,
+   "cost": 0.032034999999999994,
+   "busy": 0
+  },
+  "support": {
+   "decisions": 3640,
+   "executed": 4277,
+   "pending": 0,
+   "refused": 0,
+   "shadow": 1204,
+   "fallbacks": 0,
+   "cost": 0.7778269999999997,
+   "busy": 0
+  },
+  "reporting": {
+   "decisions": 87,
+   "executed": 67,
+   "pending": 0,
+   "refused": 0,
+   "shadow": 20,
+   "fallbacks": 0,
+   "cost": 0.08973600000000001,
+   "busy": 0
+  }
+ },
+ "model_cost": 7.0938,
+ "fraud_investigator": [
+  {
+   "date": "2026-10-23",
+   "recommendation": "watch",
+   "outlets_kept": 2
+  },
+  {
+   "date": "2026-10-23",
+   "recommendation": "watch",
+   "outlets_kept": 3
+  },
+  {
+   "date": "2026-10-24",
+   "recommendation": "watch",
+   "outlets_kept": 4
+  },
+  {
+   "date": "2026-10-25",
+   "recommendation": "watch",
+   "outlets_kept": 3
+  },
+  {
+   "date": "2026-11-04",
+   "recommendation": "watch",
+   "outlets_kept": 3
+  },
+  {
+   "date": "2026-11-05",
+   "recommendation": "watch",
+   "outlets_kept": 3
+  },
+  {
+   "date": "2026-11-06",
+   "recommendation": "watch",
+   "outlets_kept": 6
+  },
+  {
+   "date": "2026-11-08",
+   "recommendation": "watch",
+   "outlets_kept": 6
+  },
+  {
+   "date": "2026-11-09",
+   "recommendation": "watch",
+   "outlets_kept": 3
+  },
+  {
+   "date": "2026-11-13",
+   "recommendation": "watch",
+   "outlets_kept": 3
+  },
+  {
+   "date": "2026-11-13",
+   "recommendation": "watch",
+   "outlets_kept": 3
+  },
+  {
+   "date": "2026-11-14",
+   "recommendation": "watch",
+   "outlets_kept": 1
+  },
+  {
+   "date": "2026-11-15",
+   "recommendation": "suspend",
+   "outlets_kept": 2
+  },
+  {
+   "date": "2026-11-16",
+   "recommendation": "watch",
+   "outlets_kept": 2
+  },
+  {
+   "date": "2026-11-27",
+   "recommendation": "watch",
+   "outlets_kept": 3
+  },
+  {
+   "date": "2026-11-27",
+   "recommendation": "watch",
+   "outlets_kept": 3
+  }
+ ]
+}

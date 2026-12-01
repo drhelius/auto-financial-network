@@ -144,6 +144,58 @@ def fraud_cases(w, n=12) -> list[dict]:
             o for o, t in transfers.items() if t and t[0]["to"] == "BEN-AGG")}
         out.append({"id": f"fraud-{k + 1:02d}", "alert": alert, "profiles": profiles, "swaps": swaps,
                     "transfers": transfers, "payers": payers, "truth": truth})
+    return out + twin_shaped_fraud(w, r)
+
+
+def twin_shaped_fraud(w, r) -> list[dict]:
+    """Alerts as the twin raises them: thin signals per outlet, a ring visible only across outlets or days."""
+    nbo = [o for o in w.outlets if o.town == "NBO"]
+    shapes = [("takeover", 4, 2, False), ("repeat", 3, 0, True), ("isolated", 1, 2, False), ("beneficiary", 4, 1, False),
+              ("takeover", 3, 3, False), ("repeat", 4, 1, True)]
+    out = []
+    for j, (shape, n, n_decoys, seen) in enumerate(shapes):
+        k = 20 + j
+        ring = r.sample([o for o in nbo if o.ring_candidate], n)
+        decoys = r.sample([o for o in nbo if o.busy_payer], n_decoys)
+        ben = f"BEN-{60 + j}"
+        sigs, profiles, swaps, transfers, history = [], {}, {}, {}, []
+        for i, o in enumerate(ring):
+            if shape in ("takeover", "isolated"):
+                amt = r.choice([330, 360, 580, 720, 820])
+                sigs.append({"id": f"SIG-E{k}-{len(sigs) + 1}", "outlet": o.id, "kind": "sim_swap", "score": 0.7,
+                             "what": f"SIM swap {r.randint(10, 40)} min before a USD {amt} cash-out",
+                             "at": f"10:{5 + i * 10:02d}"})
+                swaps[o.id] = [{"cash_out_at": f"10:{5 + i * 10:02d}", "amount_usd": amt,
+                                "sim_swap_minutes_before": r.randint(10, 40)}]
+                transfers[o.id] = []
+                if shape == "isolated":
+                    sigs.append({"id": f"SIG-E{k}-{len(sigs) + 1}", "outlet": o.id, "kind": "structuring",
+                                 "score": 0.45, "what": "Cash-out of USD 910, just under the USD 1,000 threshold",
+                                 "at": "10:30"})
+            else:
+                sigs.append({"id": f"SIG-E{k}-{len(sigs) + 1}", "outlet": o.id, "kind": "shared_beneficiary",
+                             "score": 0.55, "what": f"{n} outlets sent e-float to {ben} today", "at": "19:20"})
+                transfers[o.id] = [{"to": ben, "count": 1, "first": "18:50"}]
+                swaps[o.id] = []
+            if seen:
+                history.append({"outlet": o.id, "days_ago": 1, "what": "placed on watch", "case": f"CASE-P{k}"})
+            profiles[o.id] = {"outlet": o.id, "type": "kiosk", "town": "Nairobi", "days_since_onboarding": 14 + i * 6,
+                              "normal_daily_transactions": 130 + i * 10, "transactions_today": 110 + i * 8}
+        for o in decoys:
+            sigs.append({"id": f"SIG-E{k}-{len(sigs) + 1}", "outlet": o.id, "kind": "structuring", "score": 0.45,
+                         "what": f"Cash-out of USD {r.choice([860, 900, 950])}, just under the USD 1,000 threshold",
+                         "at": "10:45"})
+            profiles[o.id] = {"outlet": o.id, "type": r.choice(["supermarket", "petrol station"]), "town": "Nairobi",
+                              "days_since_onboarding": 600 + r.randint(0, 900), "normal_daily_transactions": 480,
+                              "transactions_today": 650}
+            transfers[o.id] = [{"to": "BEN-AGG", "count": 1, "first": "09:30"}]
+            swaps[o.id] = []
+        truth = [] if shape == "isolated" else sorted(o.id for o in ring)
+        alert = {"alert_id": f"ALR-E{k}", "town": "Nairobi", "score": round(sum(s["score"] for s in sigs), 2),
+                 "raised": "11:00", "outlets": sorted(profiles), "signals": sigs, "history": history}
+        payers = {ben: sorted(o.id for o in ring if transfers.get(o.id)), "BEN-AGG": sorted(o.id for o in decoys)}
+        out.append({"id": f"fraud-{len(out) + 13:02d}", "shape": shape, "alert": alert, "profiles": profiles,
+                    "swaps": swaps, "transfers": transfers, "payers": payers, "truth": truth})
     return out
 
 
@@ -355,7 +407,7 @@ async def run_case(agent: str, case: dict, brain: str, llm, model: str | None) -
         await HANDLERS[agent](ctx, llm)
     except Exception as exc:
         err = f"{type(exc).__name__}: {str(exc)[:160]}"
-    ms = int((time.perf_counter() - t0) * 1000)
+    ms = sum(u.latency_ms for u in dec.rec.usage) if dec.rec.usage else int((time.perf_counter() - t0) * 1000)
     s = score(agent, case, core, dec.rec) if err is None else {"ok": False, "error": err}
     s.update({"id": case["id"], "ms": ms, "cost": round(sum(u.cost_usd for u in dec.rec.usage), 6),
               "fallback": dec.rec.brain == "rules" and brain == "foundry", "reason": dec.rec.fallback_reason})

@@ -36,16 +36,18 @@ Not counted in the ROI, because the case gives no basis to quantify them:
 
 | KPI | Target (CASE) | Demo result (31 live days) | Provenance |
 |---|---|---|---|
-| Float-out rate | -50% vs baseline | 4.92% → 2.19%, -55.5% (met) | SIMULATED (paired lanes, same world) |
-| Fraud losses | -35% vs baseline | USD 36,158 → 2,966, -91.8% (met) | SIMULATED |
-| Onboarding time | 48 h | Median 0.25 h (met); escalations add the 24 h SLA | MEASURED agent decision time + ASSUMED 24 h human SLA for escalations |
-| Agent-originated contacts reaching humans | -40% | 1,737 → 1,137, -34.5% (missed) | MEASURED (handoffs + unresolved) |
-| Cost per outcome | Report | Reference day: USD 0.57 in model cost for 1,851 avoided float-outs, 7 fraud cases, 21 onboarding decisions, 65 resolved contacts and 3 verified reports | MEASURED (tokens and list prices) |
+| Float-out rate | -50% vs baseline | 1.78% → 0.76%, -57% (met); payday 8.0% → 3.8% | SIMULATED (paired lanes, same world) |
+| Fraud losses | -35% vs baseline | USD 38,110 → 11,920, -69% (met) | SIMULATED |
+| Onboarding time | 48 h | Median 379 h → 9 h (met); for applications after go-live, 90% within 23 h | SIMULATED (agent decisions, simulated reviewer) |
+| Agent-originated contacts reaching humans | -40% | 1,423 → 345, -76% (met) | SIMULATED |
+| Cost per outcome | Report | USD 1.41 in model calls for all five agents; 9,398 float-outs avoided, so about USD 0.00015 per avoided float-out | MEASURED (tokens and list prices) |
 
-The fraud figure beats its target by a wide margin because, once a watch or a suspension is in place, a simulated ring
-cannot keep cashing out; real fraud adapts, so the pilot should expect less. On the payday stress day the float-out
-reduction is only 27%: most payday float-outs are physical cash, and four vans cannot reach every outlet in time. The
-contact target is missed because PIN resets and reversals still go to a person (SUP-2.1).
+Rules alone, on the same days, also meet the float-out target: the overnight plan, which is code, prevents most
+float-outs. The models add where judgement matters: fraud losses -69% against -56% with rules, contacts -76% against
+-69%. The payday gap on float-outs (3.8% against 4.0%) is within what the rules lane moved between two runs, so it is
+not claimed. The fraud figure is generous because a suspended ring in the twin stops cashing out; real fraud adapts,
+so the pilot should expect less. The first run missed the fraud target (-22%) until the policy defined a ring; the
+README tells that story.
 
 The baseline lane is calibrated only to the case's peak float-out rate (about 8%). The AFN lane is never tuned towards
 the targets; a missed target is shown as missed.
@@ -106,12 +108,12 @@ in months 7-9 and 100% from month 10.
 
 ### Unit economics
 
-| Outcome | With AFN (ASSUMED, production) | Today (ASSUMED) | Demo, reference day (MEASURED model cost) |
+| Outcome | With AFN (ASSUMED, production) | Today (ASSUMED) | Demo, 61-day run (MEASURED model cost) |
 |---|---|---|---|
-| Support contact | About USD 0.006 (text) | About USD 1.15 per human-handled contact | USD 0.0005 per resolved contact (gpt-6-luna) |
-| Fraud case ready for review | About USD 0.055 + officer minutes | Hours of manual analysis | USD 0.022 per decided case (gpt-6.1-sol, investigator + challenger) |
-| Float intervention | About USD 0.006 + logistics | A float-out and a lost customer | USD 0.0002 per avoided float-out (gpt-6.1-sol, only for exceptions) |
-| Onboarding decision | Cents + reviewer time for escalations | Weeks of manual checks | USD 0.0003 per decision (gpt-6-luna) |
+| Support contact | About USD 0.006 (text) | About USD 1.15 per human-handled contact | USD 0.0004 per answer (gpt-6-luna) |
+| Fraud case ready for review | About USD 0.055 + officer minutes | Hours of manual analysis | USD 0.028 per case (gpt-6.1-sol, investigator + challenger) |
+| Float intervention | About USD 0.006 + logistics | A float-out and a lost customer | USD 0.0003 per decision (gpt-6-luna, only for exceptions) |
+| Onboarding decision | Cents + reviewer time for escalations | Weeks of manual checks | USD 0.0002 per decision (gpt-6-luna) |
 
 ## 8. Adoption roadmap
 

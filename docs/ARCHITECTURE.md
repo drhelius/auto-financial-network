@@ -143,7 +143,7 @@ plumbing. Production changes how work arrives and how far it scales, not the rul
 | Agent Framework workflows per agent (fixed workflow, reflection, state graph, conversation with handoffs, generate-then-verify) | One generic tool-calling loop | The pattern follows the risk of the job; graphs are explicit and testable |
 | Azure SQL ledger table + hash chain | Plain logs; Cosmos DB; Azure Confidential Ledger | Tampering detectable by the database; no extra service for the same guarantee |
 | Models only on events | A model on every transaction | Slower and dearer, adds nothing; a payday has ~40,000 transactions and a few hundred decisions |
-| Two model tiers chosen by tests | One model for everything | The stronger model where money moves (Float, Fraud, Reporting); the faster, cheaper one for volume (KYC, Support) |
+| Two model tiers chosen by tests | One model for everything; the stronger model wherever money moves | gpt-6.1-sol where a mistake accuses a person or reaches the regulator and volume is tiny (Fraud, Reporting); gpt-6-luna for Float, KYC and Support. Float started on gpt-6.1-sol, and the evaluation moved it: gpt-6-luna passed 96% of the Float cases against 79%, at a seventh of the cost |
 | Pull-based work queue in core | Push from core to agents | Back-pressure for free; agents can restart without losing work |
 
 ## 10. Observability
