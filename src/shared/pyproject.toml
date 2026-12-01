@@ -1,19 +1,12 @@
 [project]
 name = "afn-shared"
-version = "1.0.0"
+version = "2.0.0"
 requires-python = ">=3.12"
-dependencies = [
-  "fastapi==0.142.*",
-  "pydantic==2.13.*",
-  "httpx==0.28.*",
-  "azure-identity==1.26.*",
-  "aiohttp==3.*",
-  "azure-monitor-opentelemetry==1.8.*",
-]
+dependencies = ["pydantic>=2.8"]
 
 [build-system]
-requires = ["setuptools>=75"]
+requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
-[tool.setuptools.packages.find]
-include = ["afn_shared*"]
+[tool.setuptools]
+packages = ["afn_shared"]

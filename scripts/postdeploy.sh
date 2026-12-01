@@ -15,6 +15,5 @@ until curl -fsS --max-time 10 "$URL/healthz" >/tmp/afn-health.json 2>/dev/null; 
 done
 echo "Health: $(cat /tmp/afn-health.json)"
 echo ""
-echo "Control Center:     $URL/"
-echo "Simulation Studio:  $URL/studio"
-echo "First start generates the history in the background; the Studio shows its progress."
+echo "Control Center:  $URL/"
+echo "Studio:          $URL/studio"

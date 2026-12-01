@@ -1,361 +1,571 @@
-"""core API (DESIGN 14.1 and 14.5): the only state owner and the Policy Gateway.
+"""core: the digital twin, the Policy Gateway, approvals and the audit trail. It never calls a model.
 
-The X-AFN-Key header decides the caller. Agent keys: day lifecycle (as actor "system"), observe, tools, decisions and
-contacts. Web key: reads, and for the operator role, approvals, control, admin and inject.
+Callers prove who they are with a key: the agents app's orchestrator, each agent (for its own tools) and web. Web
+passes the signed-in person and their role; only operators change anything.
 """
 
+import asyncio
 import gzip
-import hashlib
 import json
 import logging
 import os
-import threading
 import time
-from contextlib import asynccontextmanager
-from datetime import date as Date
 from pathlib import Path
-from typing import Annotated, Literal
+from typing import Annotated, Any
 
-from afn_shared.auth import Caller, require_caller, require_web
-from afn_shared.models import (
-    ApprovalDecision,
-    BackfillRequest,
-    ControlUpdate,
-    DecisionRecord,
-    OpenDayRequest,
-    ScenarioSpec,
-    SelfTestCheck,
-    SelfTestResult,
-    ToolRequest,
-)
-from afn_shared.telemetry import setup_telemetry
-from afn_shared.tools import TOOLS
-from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
-from fastapi import Path as PathParam
-from fastapi.responses import JSONResponse
-from pydantic import BaseModel, Field
+from afn_shared.contracts import AGENTS, CEILING, DecisionRecord, ToolRequest
+from fastapi import Body, Depends, FastAPI, Header, HTTPException
+from pydantic import BaseModel
 
-from afn_core.service import Service, ServiceError
+from afn_core import cues
+from afn_core.audit import Audit
+from afn_core.gateway import POLICIES, Gateway
+from afn_core.runner import SPEEDS, Run, evidence_lanes, kpis, live_lanes, steady_carries
 from afn_core.store import open_store
+from afn_core.twin import initial_carry
+from afn_core.world import DAYS, LIVE_FROM, SHADOW_FROM, TICKS, build_world, clock, day_date, tick_of
 
-setup_telemetry("core")
+logging.basicConfig(level=os.environ.get("LOG_LEVEL", "INFO"))
+logging.getLogger("azure").setLevel(logging.WARNING)
 log = logging.getLogger("afn.core")
 
-# Repo root in local development (src/core/afn_core); containers set the env vars.
-_PARENTS = Path(__file__).resolve().parents
-ROOT = _PARENTS[min(3, len(_PARENTS) - 1)]
-KNOWLEDGE_DIR = Path(os.environ.get("AFN_KNOWLEDGE_DIR") or ROOT / "knowledge")
-RUNS_DIR = Path(os.environ.get("AFN_RUNS_DIR") or ROOT / "runs")
-state: dict = {"svc": None, "store_kind": os.environ.get("AFN_STORE", "sqlite"), "error": None}
+REPO = Path(__file__).resolve().parents[min(3, len(Path(__file__).resolve().parents) - 1)]
+EVIDENCE_DIR = Path(os.environ.get("AFN_EVIDENCE") or REPO / "evidence")
 
 
-def _tracer():
-    if not os.environ.get("APPLICATIONINSIGHTS_CONNECTION_STRING"):
-        return None
-    from opentelemetry import trace
-
-    return trace.get_tracer("afn.core")
-
-
-def _init() -> None:
-    """Open the store and start the service; retry with backoff so a slow database never crashes the app."""
-    delay = 2.0
-    while True:
-        store = None
-        try:
-            store = open_store()
-            svc = Service(store, KNOWLEDGE_DIR, RUNS_DIR, tracer=_tracer())
-            svc.startup(auto_seed=os.environ.get("AFN_AUTO_SEED", "1") != "0", background=True)
-            state.update(svc=svc, store_kind=store.kind, error=None)
-            log.info("core ready: store %s", store.kind)
-            return
-        except Exception as exc:
-            state["error"] = f"{type(exc).__name__}: {exc}"[:300]
-            log.exception("core init failed; retrying in %.0f s", delay)
-            if store is not None:
-                try:
-                    store.close()
-                except Exception:  # noqa: S110 - best effort before retrying
-                    pass
-            time.sleep(delay)
-            delay = min(delay * 2, 30)
+def _keys() -> dict[str, str]:
+    keys = {"orchestrator": os.environ.get("AFN_KEY_ORCHESTRATOR", "dev-orchestrator"),
+            "web": os.environ.get("AFN_KEY_WEB", "dev-web")}
+    for a in AGENTS:
+        keys[a] = os.environ.get(f"AFN_KEY_{a.upper()}", f"dev-{a}")
+    return {v: k for k, v in keys.items()}
 
 
-@asynccontextmanager
-async def lifespan(_: FastAPI):
-    threading.Thread(target=_init, daemon=True, name="afn-core-init").start()
-    yield
-    svc: Service | None = state["svc"]
-    if svc is not None:
-        with svc.lock:
-            svc.audit.flush()
-        svc.store.close()
+class State:
+    def __init__(self) -> None:
+        self.w = build_world()
+        self.store = open_store()
+        self.audit = Audit(self.store)
+        self.controls: dict[str, Any] = {"kill_switch": False, "model_outage": False,
+                                         "levels": dict(CEILING)}
+        self.gateway = Gateway(self.audit, self.controls)
+        self.run: Run | None = None
+        self.task: asyncio.Task | None = None
+        self.replay: dict | None = None
+        self.changes: list[dict] = []
+        self._files: dict[str, tuple[float, Any]] = {}
+
+    def file(self, name: str) -> Any:
+        f = EVIDENCE_DIR / name
+        if not f.exists():
+            return None
+        m = f.stat().st_mtime
+        cached = self._files.get(name)
+        if cached is None or cached[0] != m:
+            cached = (m, json.loads(f.read_text()))
+            self._files[name] = cached
+        return cached[1]
+
+    @property
+    def evidence(self) -> dict | None:
+        return self.file("evidence.json")
+
+    @evidence.setter
+    def evidence(self, value) -> None:
+        self._files.pop("evidence.json", None)
 
 
-app = FastAPI(title="AFN core", lifespan=lifespan)
+S = State()
+KEYS = _keys()
+app = FastAPI(title="AFN core", docs_url=None, redoc_url=None)
 
 
-@app.exception_handler(ServiceError)
-async def _service_error(_: Request, exc: ServiceError) -> JSONResponse:
-    return JSONResponse(status_code=exc.status, content={"detail": exc.message, "code": exc.code,
-                                                         "rule_id": exc.code})
+# ---------------------------------------------------------------- identity
+
+class Caller(BaseModel):
+    who: str
+    user: str | None = None
+    role: str = "viewer"
 
 
-@app.exception_handler(Exception)
-async def _unexpected(request: Request, exc: Exception) -> JSONResponse:
-    log.exception("unhandled error on %s %s", request.method, request.url.path)
-    return JSONResponse(status_code=500, content={"detail": "internal error", "code": "INTERNAL"})
+def caller(x_afn_key: Annotated[str | None, Header()] = None, x_afn_user: Annotated[str | None, Header()] = None,
+           x_afn_role: Annotated[str | None, Header()] = None) -> Caller:
+    who = KEYS.get(x_afn_key or "")
+    if who is None:
+        raise HTTPException(401, "unknown caller")
+    return Caller(who=who, user=x_afn_user, role=x_afn_role or "viewer")
 
 
-# ---------------------------------------------------------------- dependencies
-def get_svc() -> Service:
-    svc: Service | None = state["svc"]
-    if svc is None or not svc.ready:
-        raise ServiceError(503, "NOT_READY", "Core is starting: the store is not ready yet.")
-    return svc
+def orchestrator(c: Annotated[Caller, Depends(caller)]) -> Caller:
+    if c.who != "orchestrator":
+        raise HTTPException(403, "orchestrator only")
+    return c
 
 
-def require_agent(caller: Annotated[Caller, Depends(require_caller)]) -> Caller:
-    if caller.kind != "agent":
-        raise HTTPException(status_code=403, detail="agent key required")
-    return caller
+def web(c: Annotated[Caller, Depends(caller)]) -> Caller:
+    if c.who != "web":
+        raise HTTPException(403, "web only")
+    return c
 
 
-def require_operator(caller: Annotated[Caller, Depends(require_web)]) -> Caller:
-    if caller.role != "operator":
-        raise HTTPException(status_code=403, detail="operator role required")
-    return caller
+def operator(c: Annotated[Caller, Depends(web)]) -> Caller:
+    if c.role != "operator":
+        raise HTTPException(403, "operators only")
+    return c
 
 
-Svc = Annotated[Service, Depends(get_svc)]
-AnyCaller = Annotated[Caller, Depends(require_caller)]
-Web = Annotated[Caller, Depends(require_web)]
-Agent = Annotated[Caller, Depends(require_agent)]
-Operator = Annotated[Caller, Depends(require_operator)]
-DayParam = Annotated[str, PathParam(max_length=10)]
-FromQ = Annotated[Date | None, Query(alias="from")]
+def current() -> Run:
+    if S.run is None or S.run.sim is None:
+        raise HTTPException(409, "no run")
+    return S.run
 
 
-def actor(caller: Caller) -> str:
-    return (caller.user or "officer")[:200]
+def change(c: Caller, what: str, detail: dict) -> None:
+    run = S.run
+    lane = "afn"
+    entry = S.audit.append(run.id if run else "none", lane, agent=None, tool="control", args=detail, verdict="executed",
+                           rule=None, message=what, actor=c.user or "operator", actor_kind="person",
+                           clock=clock(max(0, run.sim.tick)) if run and run.sim else None)
+    S.changes.append(entry)
+    if run and run.sim:
+        run.add_feed(lane, None, "control", f"{c.user or 'An operator'}: {what}", ref=str(entry["seq"]),
+                     severity="warn")
 
 
-class ContactRequest(BaseModel):
-    outlet_id: str = Field(max_length=40)
-    message: str = Field(min_length=1, max_length=2000)
+# ---------------------------------------------------------------- health
 
-
-def _iso(d: Date | None) -> str | None:
-    return d.isoformat() if d else None
-
-
-# ---------------------------------------------------------------- health and self-test
 @app.get("/healthz")
 def healthz() -> dict:
-    svc: Service | None = state["svc"]
-    store_ok = False
-    if svc is not None and svc.ready:
-        try:
-            store_ok = bool(svc.store.ping())
-        except Exception as exc:
-            state["error"] = f"{type(exc).__name__}: {exc}"[:300]
-    return {
-        "service": "core",
-        "status": "ok",
-        "store": state["store_kind"] if svc is not None else "initialising",
-        "store_ok": store_ok,
-        "store_error": None if store_ok else state["error"],
-        "ready": bool(svc is not None and svc.ready),
-        "seeding": dict(svc.seeding) if svc is not None else {},
-        "version": os.environ.get("AFN_VERSION", "dev"),
-    }
+    return {"ok": True, "store": S.store.kind, "run": S.run.id if S.run else None,
+            "evidence": bool(S.evidence), "policies": len(POLICIES)}
 
 
-@app.post("/selftest")
-def selftest(_: Web, s: Svc) -> dict:
-    checks: list[SelfTestCheck] = []
+# ---------------------------------------------------------------- agents app
 
-    def probe(name: str, fn) -> None:
-        try:
-            ok, detail = fn()
-        except Exception as exc:
-            ok, detail = False, f"{type(exc).__name__}: {exc}"[:300]
-        checks.append(SelfTestCheck(name=name, ok=ok, detail=detail))
-
-    probe("core store", lambda: (bool(s.store.ping()), f"{s.store.kind} reachable"))
-    probe("core calendar", lambda: (s.world is not None,
-                                    f"{len(s.store.days_list())} days stored; seeding {s.seeding.get('state')}"))
-
-    def audit():
-        v = s.audit_verify()
-        ledger = {True: ", ledger verified", False: ", LEDGER FAILED", None: ""}[v.get("ledger_ok")]
-        return v["ok"] and v.get("ledger_ok") is not False, f"{v['entries']} entries, hash chain " \
-            f"{'intact' if v['ok'] else 'broken at ' + str(v['first_bad_seq'])}{ledger}"
-
-    probe("audit chain", audit)
-
-    def gateway():
-        sections = len(s.knowledge.ids())
-        ctrl = s.get_control()
-        return bool(TOOLS) and sections > 0, (f"{len(TOOLS)} tools, {sections} policy sections, kill switch "
-                                              f"{'ON' if ctrl['kill_switch'] else 'off'}")
-
-    probe("policy gateway", gateway)
-    return SelfTestResult(ok=all(c.ok for c in checks), checks=checks).model_dump()
+@app.get("/work")
+async def get_work(_: Annotated[Caller, Depends(orchestrator)], wait: float = 20) -> list[dict]:
+    if S.run is None or S.run.sim is None:
+        await asyncio.sleep(min(wait, 5))
+        return []
+    items = await S.run.next_work(None, min(wait, 25))
+    return [i.model_dump() for i in items]
 
 
-# ---------------------------------------------------------------- reads (web; world, live and control for any key)
+@app.get("/observe/{work_id}")
+def observe(work_id: str, _: Annotated[Caller, Depends(orchestrator)]) -> dict:
+    run = current()
+    if work_id not in run.work:
+        raise HTTPException(404, "unknown work")
+    return run.observe(work_id)
+
+
+@app.post("/work/{work_id}/done")
+def done(work_id: str, _: Annotated[Caller, Depends(orchestrator)], body: dict = Body(...)) -> dict:
+    run = current()
+    rec = DecisionRecord.model_validate(body["decision"]) if body.get("decision") else None
+    run.complete(work_id, rec, body.get("error"))
+    return {"ok": True}
+
+
+@app.post("/tools/{name}")
+def tool(name: str, req: ToolRequest, c: Annotated[Caller, Depends(caller)]) -> dict:
+    if c.who not in AGENTS:
+        raise HTTPException(403, "agents only")
+    run = current()
+    if run.id != req.run_id:
+        raise HTTPException(409, "stale run")
+    return S.gateway.call(run, c.who, name, req).model_dump()
+
+
+@app.get("/controls/agents")
+def controls_for_agents(_: Annotated[Caller, Depends(caller)]) -> dict:
+    return {"kill_switch": S.controls["kill_switch"], "model_outage": S.controls["model_outage"]}
+
+
+# ---------------------------------------------------------------- what the screens read
+
+def replay_tick() -> int:
+    rp = S.replay
+    if rp is None:
+        return TICKS
+    return rp["cursor"]
+
+
 @app.get("/world")
-def world(_: AnyCaller, s: Svc) -> dict:
-    return s.world_view()
+def world(_: Annotated[Caller, Depends(web)]) -> dict:
+    w = S.w
+    return {"towns": [t.__dict__ for t in w.towns.values()],
+            "outlets": [{"id": o.id, "name": o.name, "owner": o.owner, "gender": o.gender, "town": o.town,
+                         "lon": round(o.lon, 4), "lat": round(o.lat, 4), "type": o.type, "capital": o.capital,
+                         "language": o.language} for o in w.outlets],
+            "supers": [s.__dict__ for s in w.supers.values()], "vans": [v.__dict__ for v in w.vans.values()],
+            "calendar": {"days": DAYS, "shadow_from": SHADOW_FROM, "live_from": LIVE_FROM,
+                         "first": day_date(1).isoformat(), "last": day_date(DAYS).isoformat()},
+            "levels": CEILING, "speeds": list(SPEEDS), "cues": cues.CUES}
 
 
-@app.get("/live")
-def live(_: AnyCaller, s: Svc) -> dict:
-    return s.live()
+@app.get("/state")
+def state(_: Annotated[Caller, Depends(web)]) -> dict:
+    if S.replay:
+        rp = S.replay
+        return {"mode": "replay", "run": rp["run"], "tick": rp["cursor"], "speed": rp["speed"],
+                "paused": rp["paused"], "controls": S.controls}
+    run = S.run
+    if run is None:
+        return {"mode": "idle", "controls": S.controls, "evidence": bool(S.evidence)}
+    return {"mode": run.kind, "run": run.summary(), "tick": run.sim.tick if run.sim else -1, "speed": run.speed,
+            "paused": not run.paused.is_set(), "pause_at": run.pause_at, "controls": S.controls,
+            "queue": run.queue.qsize(), "open_work": len(run.open_items)}
 
 
-@app.get("/control")
-def get_control(_: AnyCaller, s: Svc) -> dict:
-    return s.get_control()
+@app.get("/frames")
+def frames(_: Annotated[Caller, Depends(web)], after: int = -1) -> dict:
+    if S.replay:
+        rp = S.replay
+        fr = [f for f in rp["frames"] if after < f["tick"] <= rp["cursor"]]
+        return {"run_id": rp["run"]["id"], "mode": "replay", "frames": fr}
+    run = S.run
+    if run is None:
+        return {"run_id": None, "mode": "idle", "frames": []}
+    fr = [f for f in run.frames if f["tick"] > after and f["day"] == (run.sim.date.isoformat() if run.sim else "")]
+    if run.kind == "evidence":
+        fr = run.frames[-1:] if run.frames else []
+    return {"run_id": run.id, "mode": run.kind, "frames": fr}
 
 
-@app.get("/days")
-def days(_: Web, s: Svc, from_: FromQ = None, to: Date | None = None) -> list[dict]:
-    return s.days(_iso(from_), _iso(to))
+def _docs(kind: str) -> list[dict]:
+    if S.replay:
+        return [d for d in S.replay["docs"].get(kind, []) if d.get("tick", 0) <= replay_tick()]
+    run = S.run
+    if run is None or run.sim is None:
+        return []
+    lane = run.sim.lanes.get("afn")
+    if kind == "decision":
+        return [d for d in run.decisions.values() if not d.get("stub") and d.get("lane") == "afn"]
+    if kind == "approval":
+        return list(run.approvals.values())
+    if lane is None:
+        return []
+    if kind == "case":
+        return list(lane.cases.values())
+    if kind == "conversation":
+        return list(lane.conversations.values())
+    if kind == "report":
+        return list(lane.reports.values())
+    if kind == "application":
+        return [a for a in lane.carry.apps.values() if a.get("day") == run.sim.n or a["status"] in
+                ("received", "escalated", "waiting_info") or (a.get("decided_h") or -1e9) >=
+                (run.sim.n - 1) * 24]
+    return []
 
 
-@app.get("/days/{day}/bundle")
-def bundle(day: DayParam, request: Request, _: Web, s: Svc) -> Response:
-    body = json.dumps(s.bundle(s.resolve_date(day)), separators=(",", ":"), default=str).encode()
-    etag = f'W/"{hashlib.sha256(body).hexdigest()[:32]}"'
-    headers = {"ETag": etag, "Cache-Control": "no-cache", "Vary": "Accept-Encoding"}
-    if request.headers.get("if-none-match") == etag:
-        return Response(status_code=304, headers=headers)
-    if "gzip" in request.headers.get("accept-encoding", "").lower():
-        body = gzip.compress(body, compresslevel=6)
-        headers["Content-Encoding"] = "gzip"
-    return Response(content=body, media_type="application/json", headers=headers)
+@app.get("/decisions")
+def decisions(_: Annotated[Caller, Depends(web)], agent: str | None = None, limit: int = 40) -> list[dict]:
+    ds = [d for d in _docs("decision") if agent in (None, d["agent"])]
+    ds.sort(key=lambda d: (d.get("tick", 0), d["id"]), reverse=True)
+    return ds[:limit]
 
 
-@app.get("/days/{day}/events")
-def events(day: DayParam, _: Web, s: Svc, after_seq: Annotated[int, Query(ge=0)] = 0) -> dict:
-    return s.events_page(s.resolve_date(day), after_seq)
+@app.get("/decisions/{decision_id}")
+def decision(decision_id: str, _: Annotated[Caller, Depends(web)]) -> dict:
+    for d in _docs("decision"):
+        if d["id"] == decision_id:
+            return d
+    d = S.store.doc("decision", decision_id)
+    if d is None:
+        raise HTTPException(404, "unknown decision")
+    return d
+
+
+@app.get("/cases")
+def cases(_: Annotated[Caller, Depends(web)]) -> list[dict]:
+    run = S.run
+    out = []
+    for c in _docs("case"):
+        c = dict(c)
+        if run and run.sim and not S.replay:
+            lane = run.sim.lanes["afn"]
+            sig = {s["id"]: s for s in lane.signals}
+            c["signals"] = [sig[s] | {"clock": clock(sig[s]["tick"])} for s in c["evidence"] + c["new_signals"]
+                            if s in sig]
+            c["flows"] = [{"from": a, "to": b, "clock": clock(t)} for a, b, t in lane.flows
+                          if a in c["outlets"] or b in c["outlets"]]
+            c["approval"] = next((a for a in run.approvals.values() if a["tool"] == "request_suspension"
+                                  and a["args"]["case_id"] == c["id"]), None)
+        out.append(c)
+    return out
+
+
+@app.get("/conversations")
+def conversations(_: Annotated[Caller, Depends(web)]) -> list[dict]:
+    return sorted(_docs("conversation"), key=lambda c: c["tick"], reverse=True)
+
+
+@app.get("/applications")
+def applications(_: Annotated[Caller, Depends(web)]) -> list[dict]:
+    return sorted(_docs("application"), key=lambda a: a.get("arrived_h", 0), reverse=True)
+
+
+@app.get("/reports")
+def reports(_: Annotated[Caller, Depends(web)]) -> list[dict]:
+    return _docs("report")
 
 
 @app.get("/approvals")
-def approvals(_: Web, s: Svc,
-              status: Literal["pending", "approved", "rejected", "expired"] | None = None) -> list[dict]:
-    return s.list_approvals(status)
+def approvals(_: Annotated[Caller, Depends(web)], status: str | None = None) -> list[dict]:
+    return [a for a in _docs("approval") if status in (None, a["status"])]
+
+
+@app.post("/approvals/{approval_id}")
+def decide(approval_id: str, c: Annotated[Caller, Depends(operator)], body: dict = Body(...)) -> dict:
+    run = current()
+    a = run.approvals.get(approval_id)
+    if a is None or a["status"] != "pending":
+        raise HTTPException(409, "not pending")
+    decision = body.get("decision")
+    if decision not in ("approve", "reject"):
+        raise HTTPException(422, "approve or reject")
+    S.gateway.decide_approval(run, a, decision, c.user or "operator", "person", body.get("note", ""))
+    run._mark("approval", a)
+    return a
+
+
+@app.get("/evidence")
+def evidence(_: Annotated[Caller, Depends(web)]) -> dict:
+    if not S.evidence:
+        return {"available": False}
+    return {"available": True} | {k: v for k, v in S.evidence.items() if k != "featured"}
+
+
+@app.get("/evals")
+def evals(_: Annotated[Caller, Depends(web)]) -> dict:
+    data = S.file("evals.json")
+    return {"available": False} if not data else {"available": True} | data
 
 
 @app.get("/audit")
-def audit(_: Web, s: Svc, date_: Annotated[Date | None, Query(alias="date")] = None) -> list[dict]:
-    return s.audit_entries(_iso(date_))
+def audit(_: Annotated[Caller, Depends(web)], limit: int = 30) -> list[dict]:
+    S.audit.flush()
+    tail = S.audit.seq
+    return list(reversed(S.store.audit(max(0, tail - limit), limit)))
 
 
 @app.get("/audit/verify")
-def audit_verify(_: Web, s: Svc) -> dict:
-    return s.audit_verify()
+def audit_verify(_: Annotated[Caller, Depends(web)]) -> dict:
+    return S.audit.verify() | {"ledger": S.store.ledger()}
 
 
-@app.get("/invariants")
-def invariants(_: Web, s: Svc, from_: FromQ = None, to: Date | None = None) -> list[dict]:
-    return s.invariants(_iso(from_), _iso(to))
+@app.get("/trust")
+def trust(_: Annotated[Caller, Depends(web)]) -> dict:
+    run = S.run
+    out: dict[str, Any] = {"gateway": dict(S.gateway.stats), "rules": dict(S.gateway.rules),
+                           "controls": S.controls, "changes": S.changes[-10:]}
+    if run and run.sim:
+        out["agents"] = run.agent_stats
+        out["model_cost"] = round(run.model_cost, 4)
+        out["lanes"] = {lid: lane.metrics() | {"kyc_hours": None} for lid, lane in run.sim.lanes.items()}
+    return out
 
 
-@app.get("/forecast")
-def forecast(_: Web, s: Svc) -> dict:
-    return s.forecast_report()
+# ---------------------------------------------------------------- operator controls
+
+@app.get("/controls")
+def get_controls(_: Annotated[Caller, Depends(web)]) -> dict:
+    return S.controls
 
 
-# ---------------------------------------------------------------- operator mutations (web key, operator role)
-@app.post("/approvals/{approval_id}")
-def decide(approval_id: Annotated[str, PathParam(max_length=64)], body: ApprovalDecision, caller: Operator,
-           s: Svc) -> dict:
-    return s.decide_approval(approval_id, body.decision, body.note[:1000], actor(caller))
+@app.post("/controls")
+def set_controls(c: Annotated[Caller, Depends(operator)], body: dict = Body(...)) -> dict:
+    for k in ("kill_switch", "model_outage"):
+        if k in body and bool(body[k]) != S.controls[k]:
+            S.controls[k] = bool(body[k])
+            label = {"kill_switch": "kill switch", "model_outage": "model outage drill"}[k]
+            change(c, f"{label} {'on' if S.controls[k] else 'off'}", {k: S.controls[k]})
+    for a, lv in (body.get("levels") or {}).items():
+        if a in CEILING:
+            lv = max(0, min(CEILING[a], int(lv)))
+            if lv != S.controls["levels"][a]:
+                S.controls["levels"][a] = lv
+                change(c, f"{a} agent set to L{lv}", {"agent": a, "level": lv})
+    return S.controls
 
 
-@app.post("/control")
-def set_control(body: ControlUpdate, caller: Operator, s: Svc) -> dict:
-    return s.update_control(body.model_dump(exclude_none=True), actor(caller))
+async def _run_live(run: Run, n: int) -> None:
+    try:
+        run.status = "running"
+        await run.run_day(n, batch=False, phase_override="live")
+        run.status = "finished"
+    except Exception:
+        log.exception("live run failed")
+        run.status = "failed"
+    finally:
+        S.store.save_run(run.summary())
 
 
-@app.post("/days/{day}/inject")
-def inject(day: DayParam, spec: ScenarioSpec, caller: Operator, s: Svc) -> list[dict]:
-    return s.inject(s.resolve_date(day), spec.model_dump(mode="json"), actor(caller))
+async def _run_evidence(run: Run, first: int, last: int) -> None:
+    try:
+        run.status = "running"
+        for n in range(first, last + 1):
+            if run.stop_flag:
+                break
+            s = await run.run_day(n, batch=True)
+            log.info("evidence day %s %s %s", n, s["phase"],
+                     {k: (v["failed"], round(v["fraud_loss"]), v["contacts"]) for k, v in s["lanes"].items()})
+        run.status = "finished" if not run.stop_flag else "stopped"
+        S.evidence = export_evidence(run)
+    except Exception:
+        log.exception("evidence run failed")
+        run.status = "failed"
+    finally:
+        S.store.save_run(run.summary())
 
 
-@app.post("/admin/backfill")
-def backfill(body: BackfillRequest, caller: Operator, s: Svc) -> dict:
-    res = s.backfill(body.model_dump(mode="json"), background=True, actor=actor(caller))
-    return res | {"seeding": dict(s.seeding)}
+def _stop_current() -> None:
+    S.replay = None
+    S.gateway.stats = {k: 0 for k in S.gateway.stats}
+    S.gateway.rules = {}
+    if S.run is not None:
+        S.run.stop_flag = True
+        S.run.paused.set()
 
 
-@app.post("/admin/reset")
-def reset(caller: Operator, s: Svc) -> dict:
-    return s.reset(actor(caller))
+@app.post("/run/start")
+async def run_start(c: Annotated[Caller, Depends(operator)], body: dict = Body(default={})) -> dict:
+    _stop_current()
+    if S.task:
+        await asyncio.sleep(0.3)
+    n = int(body.get("day", DAYS))
+    rid = f"LIVE-{time.strftime('%m%d-%H%M%S')}"
+    run = Run(rid, "live", S.w, live_lanes(), S.gateway, S.audit, S.store, S.controls, seed=int(body.get("seed", 7)))
+    run.carries = steady_carries(S.w, n, run.lanes)
+    run.speed = body.get("speed", "1x")
+    if body.get("until"):
+        run.pause_at = tick_of(body["until"])
+        run.speed = "max"
+    S.run = run
+    S.task = asyncio.create_task(_run_live(run, n))
+    change(c, f"started a live run of {day_date(n).strftime('%a %d %b')}", {"run": rid, "day": n})
+    return run.summary()
 
 
-@app.post("/admin/import")
-def import_reference(caller: Operator, s: Svc) -> dict:
-    return s.import_reference(actor(caller))
+@app.post("/run/evidence")
+async def run_evidence(c: Annotated[Caller, Depends(operator)], body: dict = Body(default={})) -> dict:
+    _stop_current()
+    first, last = int(body.get("first", 1)), int(body.get("last", DAYS))
+    rid = f"EVIDENCE-{time.strftime('%m%d-%H%M%S')}"
+    run = Run(rid, "evidence", S.w, evidence_lanes(bool(body.get("rules_lane", True))), S.gateway, S.audit, S.store,
+              S.controls, seed=int(body.get("seed", 7)))
+    run.carries = {cfg.id: initial_carry(S.w, first) for cfg in run.lanes}
+    S.run = run
+    S.task = asyncio.create_task(_run_evidence(run, first, last))
+    change(c, f"started the evidence run, days {first}–{last}", {"run": rid})
+    return run.summary()
 
 
-@app.get("/admin/export/{day}")
-def export_day(day: DayParam, _: Operator, s: Svc) -> dict:
-    """Reference-day export (afn-reference-v1) used to record runs/reference/."""
-    return s.export_day(s.resolve_date(day))
+@app.post("/run/{action}")
+async def run_action(action: str, c: Annotated[Caller, Depends(operator)], body: dict = Body(default={})) -> dict:
+    if S.replay and action in ("pause", "resume", "speed", "stop"):
+        rp = S.replay
+        if action == "pause":
+            rp["paused"] = True
+        elif action == "resume":
+            rp["paused"] = False
+        elif action == "speed":
+            rp["speed"] = body.get("speed", "1x")
+        else:
+            S.replay = None
+        return {"ok": True}
+    run = current()
+    if action == "pause":
+        run.paused.clear()
+    elif action == "resume":
+        run.paused.set()
+    elif action == "speed":
+        run.speed = body.get("speed", "1x") if body.get("speed") in SPEEDS else "1x"
+    elif action == "until":
+        run.pause_at = tick_of(body["clock"])
+        run.speed = "max"
+        run.paused.set()
+    elif action == "stop":
+        run.stop_flag = True
+        run.paused.set()
+    else:
+        raise HTTPException(404, "unknown action")
+    return run.summary()
 
 
-# ---------------------------------------------------------------- agents: day lifecycle (actor "system")
-@app.post("/days")
-def open_day(body: OpenDayRequest, _: Agent, s: Svc) -> dict:
-    return s.open_day(body.model_dump(mode="json"))
+@app.post("/cue/{name}")
+def cue(name: str, c: Annotated[Caller, Depends(operator)], body: dict = Body(default={})) -> dict:
+    run = current()
+    if run.kind != "live":
+        raise HTTPException(409, "cues work in live runs")
+    try:
+        text = cues.apply(run, name, body)
+    except ValueError as exc:
+        raise HTTPException(404, str(exc)) from exc
+    run.add_feed("afn", None, "cue", text, severity="info")
+    return {"ok": True, "text": text}
 
 
-@app.post("/days/{day}/tick")
-def tick(day: DayParam, _: Agent, s: Svc) -> dict:
-    return s.tick(s.resolve_date(day))
+@app.post("/replay")
+async def replay(c: Annotated[Caller, Depends(operator)], body: dict = Body(default={})) -> dict:
+    _stop_current()
+    src = body.get("run_id", "evidence")
+    if src == "evidence":
+        f = EVIDENCE_DIR / "featured.json.gz"
+        if not f.exists():
+            raise HTTPException(404, "no recorded day")
+        with gzip.open(f, "rt", encoding="utf-8") as fh:
+            data = json.load(fh)
+    else:
+        run = S.store.run(src)
+        if run is None:
+            raise HTTPException(404, "unknown run")
+        data = {"run": run, "frames": S.store.frames(src),
+                "docs": {k: S.store.docs(src, k) for k in ("decision", "approval", "case", "conversation",
+                                                            "report", "application")}}
+    S.replay = {"run": data["run"], "frames": data["frames"], "docs": data["docs"], "cursor": -1,
+                "speed": body.get("speed", "1x"), "paused": False}
+    S.task = asyncio.create_task(_play())
+    return {"ok": True, "frames": len(data["frames"])}
 
 
-@app.post("/days/{day}/close")
-def close(day: DayParam, _: Agent, s: Svc, partial: bool = False) -> dict:
-    return s.close_day(s.resolve_date(day), partial)
+async def _play() -> None:
+    rp = S.replay
+    while S.replay is rp and rp["cursor"] < len(rp["frames"]) - 1:
+        if not rp["paused"]:
+            rp["cursor"] += 1
+        await asyncio.sleep(SPEEDS.get(rp["speed"], 2.0) or 0.05)
 
 
-# ---------------------------------------------------------------- agents: observe, act, record
-@app.get("/days/{day}/observe/{agent}/{view}", response_model=None)
-def observe(
-    day: DayParam,
-    agent: Annotated[str, PathParam(max_length=20)],
-    view: Annotated[str, PathParam(max_length=40)],
-    caller: Agent,
-    s: Svc,
-    horizon_ticks: Annotated[int | None, Query(ge=1, le=64)] = None,
-    limit: Annotated[int | None, Query(ge=1, le=200)] = None,
-) -> object:
-    if agent != caller.name:
-        raise ServiceError(403, "SCOPE_TOOL", "Agents can only read their own views.")
-    params = {k: v for k, v in (("horizon_ticks", horizon_ticks), ("limit", limit)) if v is not None}
-    return s.observe(s.resolve_date(day), agent, view, params)
+@app.get("/runs")
+def runs(_: Annotated[Caller, Depends(web)]) -> list[dict]:
+    return [{k: r.get(k) for k in ("id", "kind", "created", "status", "day", "tick")} for r in S.store.runs()][:20]
 
 
-@app.post("/days/{day}/tools/{tool}")
-def call_tool(day: DayParam, tool: Annotated[str, PathParam(max_length=64)], body: ToolRequest, caller: Agent,
-              s: Svc) -> dict:
-    return s.call_tool(caller.name, s.resolve_date(day), tool, body.model_dump(mode="json"))
+# ---------------------------------------------------------------- evidence export
 
-
-@app.post("/days/{day}/decisions")
-def record_decision(day: DayParam, body: DecisionRecord, caller: Agent, s: Svc) -> dict:
-    if body.date.isoformat() != s.resolve_date(day):
-        raise ServiceError(422, "SCHEMA_INVALID", "Decision date does not match the path date.")
-    return s.record_decision(caller.name, body.model_dump(mode="json"))
-
-
-@app.post("/contacts")
-def add_contact(body: ContactRequest, caller: Agent, s: Svc) -> dict:
-    if caller.name != "support":
-        raise ServiceError(403, "SCOPE_TOOL", "Only the support agent creates contacts.")
-    return s.add_contact(body.outlet_id, body.message)
+def export_evidence(run: Run) -> dict:
+    days = run.days
+    lanes = [c.id for c in run.lanes]
+    out = {"run_id": run.id, "created": run.created, "seed": run.seed, "lanes": lanes,
+           "calendar": {"days": DAYS, "shadow_from": SHADOW_FROM, "live_from": LIVE_FROM},
+           "days": [{"n": d["n"], "date": d["date"], "phase": d["phase"], "payday": d["payday"],
+                     "lanes": {lid: {k: v for k, v in m.items() if k not in ("kyc_hours",)} |
+                               {"kyc_hours": m.get("kyc_hours", [])} for lid, m in d["lanes"].items()}}
+                    for d in days],
+           "kpis": {lid: kpis(days, lid) for lid in lanes},
+           "gateway": dict(run.gateway.stats), "rules": dict(run.gateway.rules),
+           "agents": run.agent_stats, "model_cost": round(run.model_cost, 4),
+           "audit": run.audit.verify()}
+    EVIDENCE_DIR.mkdir(parents=True, exist_ok=True)
+    (EVIDENCE_DIR / "evidence.json").write_text(json.dumps(out, indent=1, default=str))
+    frames = [f | {"lanes": {k: v for k, v in f["lanes"].items() if k in ("baseline", "afn")}} for f in run.frames]
+    feat = {"run": {"id": run.id + "-featured", "kind": "replay", "day": days[-1]["date"] if days else None},
+            "frames": frames,
+            "docs": {k: S.store.docs(run.id, k) for k in ("decision", "approval", "case", "conversation", "report")}}
+    feat["docs"]["decision"] = [d for d in feat["docs"]["decision"] if d.get("lane") == "afn" and
+                                d.get("payload_day", d.get("day")) in (None, days[-1]["date"] if days else None)]
+    with gzip.open(EVIDENCE_DIR / "featured.json.gz", "wt", encoding="utf-8") as f:
+        json.dump(feat, f, default=str, separators=(",", ":"))
+    return out

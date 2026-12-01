@@ -1,210 +1,154 @@
 # Architecture
 
-AFN is a digital twin of an agent network (outlets, super-agents, cash vans) operated by five AI agents. Agents decide;
-code computes money; a Policy Gateway enforces limits; humans keep authority. This document describes how the demo is
-built and how it would grow into production. Design decisions and their IDs (D1-D16) are in [DESIGN.md](DESIGN.md).
-
-## 1. Context
+AFN runs as three small applications on Azure Container Apps, with Microsoft Foundry for the models, Azure SQL for
+the record and Application Insights for monitoring. The split carries the main security property:
+**the part that talks to models cannot change balances, and the part that changes balances never calls a model.**
 
 ```mermaid
 flowchart LR
-  U["Presenter / operator<br/>(Entra sign-in)"] --> AFN["AFN on Azure<br/>3 container apps"]
-  AFN --> F["Microsoft Foundry<br/>5 prompt agents, 2 model deployments"]
-  AFN --> S[("Azure SQL<br/>system of record")]
-  AFN -.-> O["Application Insights<br/>Log Analytics"]
-  F -.-> O
+  P([People<br/>Entra ID sign-in]) -->|1| W[web<br/>Control Center + Studio]
+  W -->|2| C[core<br/>twin · forecasts · pricing<br/>Policy Gateway · audit]
+  W -->|2| A[agents<br/>routing + five workflows]
+  A -->|3 work, views, tools| C
+  A -->|5 managed identity| F[(Microsoft Foundry<br/>6 prompt agents<br/>gpt-6.1-sol · gpt-6-luna)]
+  C -->|4 managed identity<br/>private endpoint| S[(Azure SQL<br/>ledger table)]
+  W & A & C -.-> M[(Application Insights)]
 ```
 
-| Actor | Uses | Authority |
+The numbers mark the five places where trust changes (section 4).
+
+## 1. Three applications, three jobs
+
+| App | Job | Never does |
 |---|---|---|
-| Viewer (any signed-in tenant user) | Control Center (`/`) | Read only |
-| Operator (UPN in `AFN_OPERATORS`, deployer by default) | Control Center and Simulation Studio (`/studio`) | Approve, reject, kill switch, autonomy, inject scenarios, start days |
-| AI agents | Scoped observations and gateway tools | Act within the action matrix; never approve, change controls or policy |
-| Simulated officer | Approvals during unattended batch generation | Same hard limits as a human; labelled `simulated-officer` |
+| **web** (`src/web`) | Front door: signs people in, serves the Control Center (what the panel sees) and the Studio (operators only), passes the person and role to core | Call a model; hold model credentials |
+| **agents** (`src/agents`) | Pulls work from core, routes each item to one of five agents, runs that agent's Agent Framework workflow, calls its Foundry prompt agent, executes the tools the model asks for through core, falls back to rules | Touch money, the database or another agent's tools |
+| **core** (`src/core`) | Runs the digital twin (the stand-in for the provider's systems), forecasts and prices options, raises events, enforces the Policy Gateway, keeps approvals and the hash-chained audit trail, records frames for the screens | Call a model |
 
-## 2. Containers
+Where the agents live: each agent's **mind** is a versioned prompt agent in Foundry (instructions, model, tool
+definitions, output schema), registered at start-up from `src/agents/afn_agents/prompts/`. Its **hands** are the
+tools, which run in the agents app and reach only core's gateway. Hosting the agents inside Foundry would move the tool
+calls, and so the gateway, out of our control.
 
-```mermaid
-flowchart LR
-  subgraph Users
-    P[Presenter / grader<br/>Entra sign-in]
-  end
-  subgraph VNET["VNet 10.40.0.0/16"]
-    subgraph CAE["Container Apps environment (snet-apps /23)"]
-      W["web (public, Easy Auth)<br/>Control Center + Studio + BFF"]
-      A["agents (internal)<br/>orchestrator + pacer, 5 agents,<br/>Agent Framework workflows, brain"]
-      C["core (internal)<br/>twin (baseline + AFN lanes), Policy Gateway,<br/>approvals, audit, invariants, calendar"]
-    end
-    PE[("Private endpoint<br/>snet-private-endpoints")]
-  end
-  S[("Azure SQL Database<br/>public access disabled<br/>ledger audit table")]
-  F[("Microsoft Foundry<br/>5 prompt agents<br/>gpt-6.1-sol, gpt-6-luna")]
-  O[("Application Insights<br/>Log Analytics")]
-  P --> W
-  W -- "web key + user identity" --> C
-  W -- "start day, live chat, scenarios" --> A
-  A -- "per-agent keys: observe, tools" --> C
-  C --> PE --> S
-  A -- "Responses API, managed identity" --> F
-  W & A & C -. OpenTelemetry .-> O
-```
+## 2. Contracts
 
-| Container | Size | Ingress | Owns | Never |
-|---|---|---|---|---|
-| `web` | 0.5 vCPU, 1 GiB | External, Easy Auth (Entra) | React Control Center and Studio; BFF forwarding user and role | Holds agent keys; calls tools |
-| `agents` | 1 vCPU, 2 GiB | Internal | Orchestrator and pacer; five agents; workflows; brain (`foundry` or `rules`); scenario builder; chat; telemetry and cost; eval runner | Writes except through gateway tools; holds state of record |
-| `core` | 1 vCPU, 2 GiB | Internal | World and calendar; simulation engine (both lanes); scoped observations; Policy Gateway; approvals; controls; audit; invariants; KPIs; fairness; SQL access | Calls models |
+All contracts are typed in `src/shared/afn_shared/contracts.py`.
 
-All three run with min replicas 1 on the Consumption workload profile, listen on port 8000 and are built remotely by azd
-into a Basic container registry.
-
-The model is called only when a decision is due (a forecast shortage, a fraud alert, an application, a contact, a
-report), never per transaction. The Trust page shows transactions per model call.
-
-## 3. Trust boundaries
-
-```mermaid
-flowchart LR
-  B[Browser] -- "1. Entra sign-in (Easy Auth)" --> W[web]
-  W -- "2. web key + X-AFN-User / X-AFN-Role" --> C[core]
-  W -- "2. web key" --> A[agents]
-  A -- "3. one key per agent" --> C
-  C -- "4. managed identity, private endpoint" --> S[(SQL)]
-  A -- "5. model output = untrusted input" --> C
-```
-
-| # | Boundary | Control |
+| Interface | Caller → callee | What |
 |---|---|---|
-| 1 | Browser to `web` | Entra sign-in; roles from `AFN_OPERATORS`; `/healthz` is the only anonymous path |
-| 2 | `web` to `core` and `agents` | Web key (`X-AFN-Key`) plus forwarded identity; only this key approves, changes controls, injects scenarios or starts days; mutations need `operator` |
-| 3 | `agents` to `core` | One key per agent; the key, not the request body, sets identity and scope |
-| 4 | `core` to SQL | User-assigned identity `id-core` is the SQL Entra admin; no passwords; private endpoint; public network access disabled |
-| 5 | Model to system of record | Output reaches `core` only as a typed tool call, schema-validated and judged by the gateway |
+| `GET /work` | orchestrator → core | Long-poll for work items: `{id, agent, kind, ref, lane, brain, tick, payload}` |
+| `GET /observe/{work_id}` | orchestrator → core | Read-only view for that one item (an outlet with priced options, an alert, an application, a conversation, report figures) |
+| `POST /tools/{name}` | agent → core | A typed tool call `{run_id, lane, args, decision_id, idempotency_key}`, signed with the agent's own key; returns a verdict and the checks |
+| `POST /work/{id}/done` | orchestrator → core | The decision record: what it saw, options, choice, reason, steps, usage and cost |
+| `/frames`, `/decisions`, `/cases`, … | web → core | One frame per simulated 5 minutes (both lanes' KPIs, outlet states, feed) plus detail views |
+| `/run/*`, `/cue/*`, `/controls`, `/approvals/{id}` | web → core | Operator actions; each one audited with the person's name |
 
-Details and threats: [SECURITY.md](SECURITY.md).
+The tool catalogue fixes, for every tool, its owner agent, whether it reads or acts, its argument schema and the
+autonomy level it needs to act alone. Handoffs use the same typed requests: Support's `request_refill` creates work
+for Float, KYC's `refer_to_fraud` raises a fraud signal, so every handoff passes the gateway.
 
-## 4. Data flow: one decision
+## 3. Follow one decision
 
 ```mermaid
 sequenceDiagram
-  participant O as agents (orchestrator)
-  participant C as core
-  participant F as Foundry
-  participant G as Policy Gateway (in core)
-  participant S as SQL
-  O->>C: POST /days/{date}/tick
-  C-->>O: TickResult (due work: risk outlets, alerts, applications, contacts, reports)
-  O->>C: GET /days/{date}/observe/{agent}/{view}
-  O->>F: Responses API (prompt agent, function tools)
-  F-->>O: tool call(s)
-  O->>G: POST /days/{date}/tools/{tool} {decision_id, idempotency_key, args, rationale}
-  G->>G: kill switch, scope, schema, hard rules, autonomy, approval, idempotency
-  G->>S: execute + append audit entry (hash chain)
-  G-->>O: verdict executed / denied / pending_approval / shadow + rule_id
-  O->>C: POST /days/{date}/decisions (DecisionRecord: tokens, cost, latency, spans)
+  participant T as core · twin
+  participant G as core · gateway
+  participant O as agents · Float workflow
+  participant F as Foundry · afn-float
+  T->>T: forecast: OUT-086 runs out of e-float in 2 h 40
+  T-->>O: work item float_risk (GET /work)
+  O->>T: GET /observe → balances, forecast, 3 priced options
+  O->>F: choose (Responses API, agent_reference, structured output)
+  F-->>O: option T, reason, SMS in Swahili
+  O->>G: check_fraud_risk → no hold
+  O->>G: transfer_efloat (agent key, idempotency key)
+  G->>G: kill switch → scope → schema → limits → autonomy → approvals → idempotency
+  G->>T: execute: transfer lands in 12 min
+  G-->>O: executed + checks + audit #
+  O->>G: notify_owner (SMS)
+  O->>T: POST /work/done (decision record)
 ```
 
-The web app polls `GET /days/{date}/events?after_seq=` every 1-2 s; there is no push channel (D8).
+Only the third step involves a model. If it is slow or down, the workflow decides with rules and flags the decision.
 
-## 5. Time model
+## 4. Where trust changes
 
-| Pacing | Used for | Brain | Speed |
-|---|---|---|---|
-| `instant` | 60-day history backfill | Rules (no model calls) | Target under 2 s per simulated day for 120 outlets |
-| `batch` | Featured days ("Payday Friday") | Live models; 30 s timeout then rules fallback (`degraded`) | Target under 10 minutes per day |
-| `paced` | Live day | Live models | One tick every N s (default 10 s: a day in about 11 minutes) |
+1. **People → web.** Microsoft Entra ID sign-in. Viewers look; operators named in `AFN_OPERATORS` approve, change
+   controls and use the Studio. Every change is audited with the person's name.
+2. **web → core and agents.** Internal ingress only. web adds its key and the person; core checks the role.
+3. **agents → core.** The orchestrator's key reads work and views; each agent's key calls only its own tools.
+4. **core → Azure SQL.** Managed identity, Entra-only authentication, private endpoint, no public access.
+5. **agents → Foundry.** Managed identity, no API keys, content filters with Prompt Shields. A model's answer is a
+   request to check, never a command.
 
-- Tick = 15 simulated minutes; operating day 06:00-22:00 = 64 ticks. Overnight settlement resets floats;
-  suspensions carry over until the seven-day compliance review reopens the outlet (FRD-4.2), watches lapse at day end.
-- Calendar: history days 1-20 AFN off, 21-30 shadow (L0, logged not executed), 31 onwards live; reference featured
-  day as day 61 (imported on first start); live day after the last stored day.
-- Common random numbers: demand, fraud, contacts and applications come from seeded streams independent of actions, so
-  the baseline and AFN lanes see the same world and the difference is attributable to the agents.
-- Only one open day at a time.
+## 5. The digital twin
 
-Measured: backfill of 60 days plus the reference day import about 40 s on Azure SQL (12-18 s on local SQLite); a
-featured day with live models about 7 minutes (197 model calls).
+`src/core/afn_core/world.py` and `twin.py`. 120 outlets in eight towns, three super-agents, eight cash vans; a day
+runs 06:00–22:00 in 5-minute ticks. Customers arrive by hour, weekday, market day and payday; fraud rings, SIM swaps,
+owner messages, applications and rural network outages are part of the world. Every random draw is made once per day
+and shared by all **lanes**:
 
-## 6. Private networking
+- **baseline**: today's operations — owners notice late and ask for help, vans follow a call-centre queue, fraud is
+  found by a weekly review, onboarding waits in an officer queue, every message reaches staff.
+- **afn**: the agents act through the gateway, plus the overnight plan code computes for each outlet's cash/e-float
+  split.
+- **rules** (evidence runs only): the same agents with rules instead of models, to measure what the models add.
 
-| Item | Value |
+The calendar mirrors the path to production: agents off for 20 days, shadow for 10, live for 31
+(28 Sep – 27 Nov 2026, ending on a payday Friday). `scripts/evidence.py` runs it and writes `evidence/`.
+
+## 6. Data
+
+| Store | Content |
 |---|---|
-| VNet | `10.40.0.0/16` |
-| `snet-apps` | `10.40.0.0/23`, delegated to `Microsoft.App/environments` |
-| `snet-private-endpoints` | `10.40.2.0/24` |
-| SQL | Private endpoint, private DNS zone `privatelink.database.windows.net` linked to the VNet; public access disabled; Entra-only |
-| Container Apps environment | VNet-integrated, external; only `web` has external ingress |
-| Foundry, ACR | Public endpoints, Entra-only (`disableLocalAuth`; ACR admin disabled) so the portal and azd remote builds work (D16) |
+| `afn.audit` | Hash-chained audit entries; append-only **ledger table** |
+| `afn.docs` | Decisions, approvals, cases, conversations, applications and reports, by run |
+| `afn.frames` | One frame per tick of each live run (for the screens and replays) |
+| `afn.runs` | Run summaries |
+| `evidence/` (repo) | `evidence.json` (61 days × lanes), `featured.json.gz` (the payday, for replay), `evals.json` |
 
-Production path: private endpoints for Foundry, ACR and Key Vault; Foundry managed VNet; API Management in front of the
-gateway; egress through a firewall.
+On a laptop core uses SQLite with the same tables. The twin's state lives in core's memory during a run.
 
-## 7. Data store
+## 7. Failure and recovery
 
-Azure SQL (Standard S1 by default) owned by `core`; schema created at startup.
+| Failure | Effect | Recovery |
+|---|---|---|
+| Model slow, failing or blocked | That decision uses rules and says so | Automatic retry once, then rules; outage drill in the Studio |
+| Prompt agent registration fails | Calls run with the same instructions inline | Re-registration every minute |
+| agents app down | No new decisions; the twin keeps running today's process; work waits in core's queue | Container restart; the clock waits up to 25 s for Float decisions in live runs |
+| Kill switch | No new work; every in-flight action refused | Operator turns it off |
+| Azure SQL unavailable | Writes retried with back-off; core refuses to act if it cannot record | Reconnect |
+| core restart | The current live run is lost; records already written stay | Start the run again from the Studio |
 
-| Table | Content |
+## 8. From POC to production
+
+The reference implementation keeps what matters (tool catalogue, gateway, audit, test sets) and simplifies the
+plumbing. Production changes how work arrives and how far it scales, not the rules:
+
+| POC | Production |
 |---|---|
-| `sim.world`, `sim.towns`, `sim.outlets`, `sim.super_agents` | World definition and slowly changing outlet state |
-| `sim.days`, `sim.day_frames`, `sim.events` | Calendar, KPIs per lane, compressed frames, event stream |
-| `ops.decisions` | DecisionRecords (rationale, tool calls, tokens, cost, latency, trace ID) |
-| `ops.cases`, `ops.applications`, `ops.contacts`, `ops.reports` | Agent work items |
-| `ops.approvals`, `ops.control` | Approval inbox; kill switch, autonomy, pace |
-| `ops.audit_log` | Append-only ledger table with hash chain |
-| `ops.invariants` | Deterministic checks per day |
+| Agents pull work from core over HTTP | Transactions stream into Event Hubs; detectors raise events; Service Bus queues work; agent workers scale with the queue |
+| Gateway inside core, one replica | Stateless gateway service in front of the provider's ledger, scaled out |
+| One key per agent | Microsoft Entra Agent ID per agent; secrets in Key Vault |
+| Twin as the provider's systems | Adapters to the provider's platform, USSD/SMS gateway and WhatsApp through API Management |
+| One region, synthetic data | One cell per country (Kenya, Tanzania, Uganda, Ethiopia); pseudonymised processing in South Africa North and an in-country serving copy |
 
-Local development and tests use the same store interface over SQLite.
+## 9. Choices, and what we rejected
 
-## 8. Failure domains
-
-| Failure | Effect | Behaviour |
+| Choice | Rejected | Why |
 |---|---|---|
-| Model call fails or times out | One decision missing | Retry once, then rules brain, marked `degraded` in UI and telemetry |
-| Foundry unavailable | Day degraded | Day completes rules-only with a banner; history and reference day unaffected |
-| `agents` restarts during a day | Open day interrupted | Day marked `interrupted`; Studio offers resume from the last completed tick |
-| `core` restarts | Brief unavailability | State reloads from SQL |
-| SQL unavailable | Writes fail | `core` returns 503; agents pause; UI banner |
-| Telemetry backend down | No traces | Best-effort exporter; no user impact |
+| Container Apps | AKS; Foundry hosted agents | Three small services do not justify a cluster; hosting agents in Foundry moves tool execution out of the gateway's reach |
+| Fixed routing, one event type per agent | A supervising model; free agent chat | Adds latency, cost and a new target for manipulation; harder to test |
+| Models choose among priced options | Models size amounts | Nobody could check an invented amount; the gateway refuses any amount code did not price |
+| Agent Framework workflows per agent (fixed workflow, reflection, state graph, conversation with handoffs, generate-then-verify) | One generic tool-calling loop | The pattern follows the risk of the job; graphs are explicit and testable |
+| Azure SQL ledger table + hash chain | Plain logs; Cosmos DB; Azure Confidential Ledger | Tampering detectable by the database; no extra service for the same guarantee |
+| Models only on events | A model on every transaction | Slower and dearer, adds nothing; a payday has ~40,000 transactions and a few hundred decisions |
+| Two model tiers chosen by tests | One model for everything | The stronger model where money moves (Float, Fraud, Reporting); the faster, cheaper one for volume (KYC, Support) |
+| Pull-based work queue in core | Push from core to agents | Back-pressure for free; agents can restart without losing work |
 
-## 9. Scaling path
+## 10. Observability
 
-The demo runs 120 outlets (Studio: 60-300). Engine throughput (rules brain, instant pacing, SQLite, one laptop core,
-`scripts/bench_engine.py`): 0.22 s per simulated day at 120 outlets, 1.4 s at 1,000 and 21 s at 10,000. The engine is
-single-process by design; the production path below partitions it.
-
-| Concern | Demo | Production (200,000 outlets, four countries) |
-|---|---|---|
-| Transaction ingest | In-process engine | Event Hubs, partitioned by region |
-| Commands and work | Orchestrator tick loop | Service Bus queues; agents as queue-driven workers |
-| Gateway | Inside `core` | Stateless service over a shared store, behind API Management |
-| Store | Azure SQL S1 | SQL Hyperscale or partitioned per country; ledger digests to immutable storage |
-| Identity | Per-agent keys | One Entra workload (agent) identity per agent; Key Vault |
-| Models | GlobalStandard | Data Zone or regional deployments as data residency requires; provisioned throughput for peaks |
-| Region | Sweden Central (synthetic data) | Country cells; South Africa North as candidate (no Azure region in Kenya) |
-
-## 10. Alternatives considered
-
-| Decision | Rejected | Why |
-|---|---|---|
-| 3 containers | 6 microservices; monolith | One meaningful trust boundary plus a UI without agent credentials |
-| Azure SQL (private) | Cosmos DB, PostgreSQL Flexible Server, Blob only, in-memory | Proven under private-endpoint and Entra-only policies; ledger tables give tamper-evident audit; relational KPIs and trends |
-| Polling | SSE, SignalR, Web PubSub | Near real time is enough |
-| One engine, three pacings | Separate history generator | One code path, consistent numbers |
-| Rules brain for history | Live models for history | Months of decisions would cost hours and money; labelled clearly |
-| Agent Framework for liquidity and fraud | Agent Framework everywhere; LLM supervisor | Explicit workflows where control and approvals matter; simple loops elsewhere |
-| Prompt agents run from Container Apps | Foundry hosted agents | Simpler deploy; gateway stays under our control |
-| GlobalStandard | DataZoneStandard, Standard | Throughput and availability; synthetic data only |
-| Sol + Luna | mini + nano | Quality first; bake-off validates |
-| SVG map | Azure Maps | No extra resource or key |
-| Policies in a tool | Azure AI Search | A few short documents; retrieval adds nothing at this size |
-| No API Management | APIM in front of the gateway | Adds deploy time and cost; production path |
-
-## 11. Well-Architected mapping
-
-| Pillar | In the demo | Production step |
-|---|---|---|
-| Reliability | Rules fallback per decision; degraded flag; state in SQL; resumable days; min replicas 1; health probes | Multi-zone environment; SQL zone redundancy; queue-based work; regional failover per country cell |
-| Security | Easy Auth; internal ingress; per-agent keys; gateway as the only write path; SQL private and Entra-only; managed identities; audit hash chain; content filters | Agent identities, Key Vault, private endpoints everywhere, APIM, Defender for Cloud, red-team gate in CI |
-| Cost optimization | Event-driven model calls; Luna for volume; rules brain for history; reference day avoids model cost on first start; small SKUs; `azd down --purge` | Cost per outcome as a release gate; provisioned throughput only where measured; autoscale to zero for non-critical apps |
-| Operational excellence | One-command deploy with hooks; self-test; OpenTelemetry; Foundry traces; evaluation datasets and bake-off | CI/CD with evaluation and invariant gates; workbook and alerts; runbooks |
-| Performance efficiency | Concurrent decisions within a tick; polling sized for operations views; GlobalStandard capacity | Partitioned twin, Event Hubs, worker scale rules on queue depth |
+OpenTelemetry to Application Insights: one span per decision (`agent.float`, …) with child spans per model call
+(`model.float`, tokens, attempt) and per tool call (`tool.transfer_efloat`, verdict). The decision record carries its
+trace id, latency and cost, so the Trust page shows cost per decision and per customer served, and the Why? drawer
+links a decision to its trace. Foundry shows the same traces through the project's Application Insights connection.

@@ -1,0 +1,56 @@
+@font-face { font-family: "Lato"; font-weight: 400; font-display: swap; src: url("/fonts/lato-400.woff2") format("woff2"); }
+@font-face { font-family: "Lato"; font-weight: 700; font-display: swap; src: url("/fonts/lato-700.woff2") format("woff2"); }
+@font-face { font-family: "Lato"; font-weight: 900; font-display: swap; src: url("/fonts/lato-900.woff2") format("woff2"); }
+
+:root {
+  --azure: #2f5bea;
+  --azure-2: #5f7cee;
+  --azure-soft: #e8eefe;
+  --violet: #7b5cf5;
+  --violet-soft: #efeafe;
+  --amber: #f7a83e;
+  --amber-soft: #fff3e0;
+  --pink: #e35ba8;
+  --pink-soft: #fde8f3;
+  --teal: #12a594;
+  --teal-soft: #e3f6f3;
+  --red: #e0464e;
+  --red-soft: #fdeaea;
+  --green: #1f9d63;
+  --green-soft: #e4f5ec;
+  --ink: #1b1f3b;
+  --ink-2: #4a5070;
+  --ink-3: #8a90a8;
+  --line: #e3e6f0;
+  --bg: #f5f7fc;
+  --card: #ffffff;
+  --navy: #252c5e;
+  --grad: linear-gradient(120deg, #2f5bea 0%, #7b5cf5 100%);
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(27, 31, 59, 0.06), 0 4px 16px rgba(27, 31, 59, 0.05);
+  --font: "Lato", "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--bg); font-size: 15px;
+  -webkit-font-smoothing: antialiased; }
+a { color: var(--azure); text-decoration: none; }
+button { font-family: inherit; }
+h1, h2, h3 { margin: 0; letter-spacing: -0.01em; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.muted { color: var(--ink-3); }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px;
+  font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
+.chip.executed, .chip.good { background: var(--green-soft); color: var(--green); }
+.chip.pending, .chip.warn { background: var(--amber-soft); color: #b56a00; }
+.chip.refused, .chip.bad, .chip.rejected { background: var(--red-soft); color: var(--red); }
+.chip.shadow, .chip.info { background: var(--violet-soft); color: var(--violet); }
+.btn { border: 0; border-radius: 10px; padding: 9px 16px; font-weight: 700; font-size: 14px; cursor: pointer;
+  background: var(--azure-soft); color: var(--azure); transition: transform .1s ease, background .2s ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn.primary { background: var(--grad); color: #fff; }
+.btn.danger { background: var(--red); color: #fff; }
+.btn.ghost { background: transparent; color: var(--ink-2); border: 1px solid var(--line); }
+.btn:disabled { opacity: .45; cursor: default; transform: none; }

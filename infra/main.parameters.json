@@ -3,7 +3,7 @@
   "contentVersion": "1.0.0.0",
   "parameters": {
     "environmentName": { "value": "${AZURE_ENV_NAME}" },
-    "resourceGroupName": { "value": "${AZURE_RESOURCE_GROUP=rg-auto-financial-network}" },
+    "resourceGroupName": { "value": "${AZURE_RESOURCE_GROUP=rg-afn}" },
     "location": { "value": "${AZURE_LOCATION=swedencentral}" },
     "principalId": { "value": "${AZURE_PRINCIPAL_ID=}" },
     "principalType": { "value": "${AZURE_PRINCIPAL_TYPE=User}" },
@@ -15,7 +15,7 @@
     "webImageName": { "value": "${SERVICE_WEB_IMAGE_NAME=}" },
     "reasoningCapacity": { "value": "${AFN_REASONING_CAPACITY=200}" },
     "volumeCapacity": { "value": "${AFN_VOLUME_CAPACITY=300}" },
-    "deployBakeoffModels": { "value": "${AFN_DEPLOY_BAKEOFF_MODELS=false}" },
+    "deployBakeoffModels": { "value": "${AFN_DEPLOY_BAKEOFF_MODELS=true}" },
     "sqlSkuName": { "value": "${AFN_SQL_SKU=S1}" }
   }
 }

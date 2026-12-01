@@ -1,0 +1,9457 @@
+{
+ "run_id": "EVIDENCE-1201-013601",
+ "created": "2026-12-01T00:36:01Z",
+ "seed": 7,
+ "lanes": [
+  "baseline",
+  "afn",
+  "rules"
+ ],
+ "calendar": {
+  "days": 61,
+  "shadow_from": 21,
+  "live_from": 31
+ },
+ "days": [
+  {
+   "n": 1,
+   "date": "2026-09-28",
+   "phase": "off",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 34833,
+     "failed": 669,
+     "value": 490059.72,
+     "lost_fees": 225.66,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 48,
+     "messages": 48,
+     "transfers": 0,
+     "vans": 20,
+     "self_help": 83,
+     "intervention_cost": 135.0,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 3,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0192,
+     "kyc_median_h": 311.2,
+     "fair": {
+      "gender:M": {
+       "attempted": 17246,
+       "failed": 229
+      },
+      "region:urban": {
+       "attempted": 29069,
+       "failed": 538
+      },
+      "gender:F": {
+       "attempted": 17587,
+       "failed": 440
+      },
+      "region:rural": {
+       "attempted": 5764,
+       "failed": 131
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      332.58,
+      322.45,
+      299.97,
+      289.69
+     ]
+    },
+    "afn": {
+     "attempted": 34833,
+     "failed": 669,
+     "value": 490059.72,
+     "lost_fees": 225.66,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 48,
+     "messages": 48,
+     "transfers": 0,
+     "vans": 20,
+     "self_help": 83,
+     "intervention_cost": 135.0,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 3,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0192,
+     "kyc_median_h": 311.2,
+     "fair": {
+      "gender:M": {
+       "attempted": 17246,
+       "failed": 229
+      },
+      "region:urban": {
+       "attempted": 29069,
+       "failed": 538
+      },
+      "gender:F": {
+       "attempted": 17587,
+       "failed": 440
+      },
+      "region:rural": {
+       "attempted": 5764,
+       "failed": 131
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      332.58,
+      322.45,
+      299.97,
+      289.69
+     ]
+    },
+    "rules": {
+     "attempted": 34833,
+     "failed": 669,
+     "value": 490059.72,
+     "lost_fees": 225.66,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 48,
+     "messages": 48,
+     "transfers": 0,
+     "vans": 20,
+     "self_help": 83,
+     "intervention_cost": 135.0,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 3,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0192,
+     "kyc_median_h": 311.2,
+     "fair": {
+      "gender:M": {
+       "attempted": 17246,
+       "failed": 229
+      },
+      "region:urban": {
+       "attempted": 29069,
+       "failed": 538
+      },
+      "gender:F": {
+       "attempted": 17587,
+       "failed": 440
+      },
+      "region:rural": {
+       "attempted": 5764,
+       "failed": 131
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      332.58,
+      322.45,
+      299.97,
+      289.69
+     ]
+    }
+   }
+  },
+  {
+   "n": 2,
+   "date": "2026-09-29",
+   "phase": "off",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 32997,
+     "failed": 1230,
+     "value": 453888.86,
+     "lost_fees": 398.35,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 46,
+     "messages": 46,
+     "transfers": 0,
+     "vans": 21,
+     "self_help": 106,
+     "intervention_cost": 141.75,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 2,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0373,
+     "kyc_median_h": 300.1,
+     "fair": {
+      "gender:M": {
+       "attempted": 16306,
+       "failed": 680
+      },
+      "region:urban": {
+       "attempted": 27750,
+       "failed": 980
+      },
+      "gender:F": {
+       "attempted": 16691,
+       "failed": 550
+      },
+      "region:rural": {
+       "attempted": 5247,
+       "failed": 250
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      300.06,
+      300.98,
+      300.16,
+      291.56
+     ]
+    },
+    "afn": {
+     "attempted": 32997,
+     "failed": 1230,
+     "value": 453888.86,
+     "lost_fees": 398.35,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 46,
+     "messages": 46,
+     "transfers": 0,
+     "vans": 21,
+     "self_help": 106,
+     "intervention_cost": 141.75,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 2,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0373,
+     "kyc_median_h": 300.1,
+     "fair": {
+      "gender:M": {
+       "attempted": 16306,
+       "failed": 680
+      },
+      "region:urban": {
+       "attempted": 27750,
+       "failed": 980
+      },
+      "gender:F": {
+       "attempted": 16691,
+       "failed": 550
+      },
+      "region:rural": {
+       "attempted": 5247,
+       "failed": 250
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      300.06,
+      300.98,
+      300.16,
+      291.56
+     ]
+    },
+    "rules": {
+     "attempted": 32997,
+     "failed": 1230,
+     "value": 453888.86,
+     "lost_fees": 398.35,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 46,
+     "messages": 46,
+     "transfers": 0,
+     "vans": 21,
+     "self_help": 106,
+     "intervention_cost": 141.75,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 2,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0373,
+     "kyc_median_h": 300.1,
+     "fair": {
+      "gender:M": {
+       "attempted": 16306,
+       "failed": 680
+      },
+      "region:urban": {
+       "attempted": 27750,
+       "failed": 980
+      },
+      "gender:F": {
+       "attempted": 16691,
+       "failed": 550
+      },
+      "region:rural": {
+       "attempted": 5247,
+       "failed": 250
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      300.06,
+      300.98,
+      300.16,
+      291.56
+     ]
+    }
+   }
+  },
+  {
+   "n": 3,
+   "date": "2026-09-30",
+   "phase": "off",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 33802,
+     "failed": 1415,
+     "value": 459950.53,
+     "lost_fees": 452.05,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 43,
+     "messages": 43,
+     "transfers": 0,
+     "vans": 21,
+     "self_help": 100,
+     "intervention_cost": 141.75,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 3,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0419,
+     "kyc_median_h": 282.1,
+     "fair": {
+      "gender:M": {
+       "attempted": 16516,
+       "failed": 666
+      },
+      "region:urban": {
+       "attempted": 28319,
+       "failed": 1088
+      },
+      "gender:F": {
+       "attempted": 17286,
+       "failed": 749
+      },
+      "region:rural": {
+       "attempted": 5483,
+       "failed": 327
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      290.65,
+      289.35,
+      274.81,
+      274.78
+     ]
+    },
+    "afn": {
+     "attempted": 33802,
+     "failed": 1415,
+     "value": 459950.53,
+     "lost_fees": 452.05,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 43,
+     "messages": 43,
+     "transfers": 0,
+     "vans": 21,
+     "self_help": 100,
+     "intervention_cost": 141.75,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 3,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0419,
+     "kyc_median_h": 282.1,
+     "fair": {
+      "gender:M": {
+       "attempted": 16516,
+       "failed": 666
+      },
+      "region:urban": {
+       "attempted": 28319,
+       "failed": 1088
+      },
+      "gender:F": {
+       "attempted": 17286,
+       "failed": 749
+      },
+      "region:rural": {
+       "attempted": 5483,
+       "failed": 327
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      290.65,
+      289.35,
+      274.81,
+      274.78
+     ]
+    },
+    "rules": {
+     "attempted": 33802,
+     "failed": 1415,
+     "value": 459950.53,
+     "lost_fees": 452.05,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 43,
+     "messages": 43,
+     "transfers": 0,
+     "vans": 21,
+     "self_help": 100,
+     "intervention_cost": 141.75,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 3,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0419,
+     "kyc_median_h": 282.1,
+     "fair": {
+      "gender:M": {
+       "attempted": 16516,
+       "failed": 666
+      },
+      "region:urban": {
+       "attempted": 28319,
+       "failed": 1088
+      },
+      "gender:F": {
+       "attempted": 17286,
+       "failed": 749
+      },
+      "region:rural": {
+       "attempted": 5483,
+       "failed": 327
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      290.65,
+      289.35,
+      274.81,
+      274.78
+     ]
+    }
+   }
+  },
+  {
+   "n": 4,
+   "date": "2026-10-01",
+   "phase": "off",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 33286,
+     "failed": 1036,
+     "value": 458658.67,
+     "lost_fees": 335.79,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 41,
+     "messages": 41,
+     "transfers": 0,
+     "vans": 20,
+     "self_help": 99,
+     "intervention_cost": 135.0,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 5,
+     "kyc_approved": 3,
+     "reports": 0,
+     "float_out_rate": 0.0311,
+     "kyc_median_h": 266.4,
+     "fair": {
+      "gender:M": {
+       "attempted": 16497,
+       "failed": 525
+      },
+      "region:urban": {
+       "attempted": 27888,
+       "failed": 799
+      },
+      "gender:F": {
+       "attempted": 16789,
+       "failed": 511
+      },
+      "region:rural": {
+       "attempted": 5398,
+       "failed": 237
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      270.01,
+      266.42,
+      254.99
+     ]
+    },
+    "afn": {
+     "attempted": 33286,
+     "failed": 1036,
+     "value": 458658.67,
+     "lost_fees": 335.79,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 41,
+     "messages": 41,
+     "transfers": 0,
+     "vans": 20,
+     "self_help": 99,
+     "intervention_cost": 135.0,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 5,
+     "kyc_approved": 3,
+     "reports": 0,
+     "float_out_rate": 0.0311,
+     "kyc_median_h": 266.4,
+     "fair": {
+      "gender:M": {
+       "attempted": 16497,
+       "failed": 525
+      },
+      "region:urban": {
+       "attempted": 27888,
+       "failed": 799
+      },
+      "gender:F": {
+       "attempted": 16789,
+       "failed": 511
+      },
+      "region:rural": {
+       "attempted": 5398,
+       "failed": 237
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      270.01,
+      266.42,
+      254.99
+     ]
+    },
+    "rules": {
+     "attempted": 33286,
+     "failed": 1036,
+     "value": 458658.67,
+     "lost_fees": 335.79,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 41,
+     "messages": 41,
+     "transfers": 0,
+     "vans": 20,
+     "self_help": 99,
+     "intervention_cost": 135.0,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 5,
+     "kyc_approved": 3,
+     "reports": 0,
+     "float_out_rate": 0.0311,
+     "kyc_median_h": 266.4,
+     "fair": {
+      "gender:M": {
+       "attempted": 16497,
+       "failed": 525
+      },
+      "region:urban": {
+       "attempted": 27888,
+       "failed": 799
+      },
+      "gender:F": {
+       "attempted": 16789,
+       "failed": 511
+      },
+      "region:rural": {
+       "attempted": 5398,
+       "failed": 237
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      270.01,
+      266.42,
+      254.99
+     ]
+    }
+   }
+  },
+  {
+   "n": 5,
+   "date": "2026-10-02",
+   "phase": "off",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 33407,
+     "failed": 1273,
+     "value": 462723.42,
+     "lost_fees": 404.73,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 37,
+     "messages": 37,
+     "transfers": 0,
+     "vans": 19,
+     "self_help": 91,
+     "intervention_cost": 128.25,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 4,
+     "kyc_approved": 2,
+     "reports": 0,
+     "float_out_rate": 0.0381,
+     "kyc_median_h": 253.8,
+     "fair": {
+      "gender:M": {
+       "attempted": 16352,
+       "failed": 546
+      },
+      "region:urban": {
+       "attempted": 27977,
+       "failed": 981
+      },
+      "gender:F": {
+       "attempted": 17055,
+       "failed": 727
+      },
+      "region:rural": {
+       "attempted": 5430,
+       "failed": 292
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      258.07,
+      249.53
+     ]
+    },
+    "afn": {
+     "attempted": 33407,
+     "failed": 1273,
+     "value": 462723.42,
+     "lost_fees": 404.73,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 37,
+     "messages": 37,
+     "transfers": 0,
+     "vans": 19,
+     "self_help": 91,
+     "intervention_cost": 128.25,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 4,
+     "kyc_approved": 2,
+     "reports": 0,
+     "float_out_rate": 0.0381,
+     "kyc_median_h": 253.8,
+     "fair": {
+      "gender:M": {
+       "attempted": 16352,
+       "failed": 546
+      },
+      "region:urban": {
+       "attempted": 27977,
+       "failed": 981
+      },
+      "gender:F": {
+       "attempted": 17055,
+       "failed": 727
+      },
+      "region:rural": {
+       "attempted": 5430,
+       "failed": 292
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      258.07,
+      249.53
+     ]
+    },
+    "rules": {
+     "attempted": 33407,
+     "failed": 1273,
+     "value": 462723.42,
+     "lost_fees": 404.73,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 37,
+     "messages": 37,
+     "transfers": 0,
+     "vans": 19,
+     "self_help": 91,
+     "intervention_cost": 128.25,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 4,
+     "kyc_approved": 2,
+     "reports": 0,
+     "float_out_rate": 0.0381,
+     "kyc_median_h": 253.8,
+     "fair": {
+      "gender:M": {
+       "attempted": 16352,
+       "failed": 546
+      },
+      "region:urban": {
+       "attempted": 27977,
+       "failed": 981
+      },
+      "gender:F": {
+       "attempted": 17055,
+       "failed": 727
+      },
+      "region:rural": {
+       "attempted": 5430,
+       "failed": 292
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      258.07,
+      249.53
+     ]
+    }
+   }
+  },
+  {
+   "n": 6,
+   "date": "2026-10-03",
+   "phase": "off",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 32327,
+     "failed": 193,
+     "value": 460571.95,
+     "lost_fees": 69.48,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 43,
+     "messages": 43,
+     "transfers": 0,
+     "vans": 18,
+     "self_help": 58,
+     "intervention_cost": 121.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 2,
+     "kyc_approved": 0,
+     "reports": 0,
+     "float_out_rate": 0.006,
+     "kyc_median_h": null,
+     "fair": {
+      "gender:M": {
+       "attempted": 16035,
+       "failed": 120
+      },
+      "region:urban": {
+       "attempted": 26984,
+       "failed": 163
+      },
+      "gender:F": {
+       "attempted": 16292,
+       "failed": 73
+      },
+      "region:rural": {
+       "attempted": 5343,
+       "failed": 30
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": []
+    },
+    "afn": {
+     "attempted": 32327,
+     "failed": 193,
+     "value": 460571.95,
+     "lost_fees": 69.48,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 43,
+     "messages": 43,
+     "transfers": 0,
+     "vans": 18,
+     "self_help": 58,
+     "intervention_cost": 121.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 2,
+     "kyc_approved": 0,
+     "reports": 0,
+     "float_out_rate": 0.006,
+     "kyc_median_h": null,
+     "fair": {
+      "gender:M": {
+       "attempted": 16035,
+       "failed": 120
+      },
+      "region:urban": {
+       "attempted": 26984,
+       "failed": 163
+      },
+      "gender:F": {
+       "attempted": 16292,
+       "failed": 73
+      },
+      "region:rural": {
+       "attempted": 5343,
+       "failed": 30
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": []
+    },
+    "rules": {
+     "attempted": 32327,
+     "failed": 193,
+     "value": 460571.95,
+     "lost_fees": 69.48,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 43,
+     "messages": 43,
+     "transfers": 0,
+     "vans": 18,
+     "self_help": 58,
+     "intervention_cost": 121.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 2,
+     "kyc_approved": 0,
+     "reports": 0,
+     "float_out_rate": 0.006,
+     "kyc_median_h": null,
+     "fair": {
+      "gender:M": {
+       "attempted": 16035,
+       "failed": 120
+      },
+      "region:urban": {
+       "attempted": 26984,
+       "failed": 163
+      },
+      "gender:F": {
+       "attempted": 16292,
+       "failed": 73
+      },
+      "region:rural": {
+       "attempted": 5343,
+       "failed": 30
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": []
+    }
+   }
+  },
+  {
+   "n": 7,
+   "date": "2026-10-04",
+   "phase": "off",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 20776,
+     "failed": 32,
+     "value": 295421.89,
+     "lost_fees": 10.78,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 45,
+     "messages": 45,
+     "transfers": 0,
+     "vans": 18,
+     "self_help": 35,
+     "intervention_cost": 121.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 1,
+     "kyc_approved": 0,
+     "reports": 0,
+     "float_out_rate": 0.0015,
+     "kyc_median_h": null,
+     "fair": {
+      "gender:M": {
+       "attempted": 10312,
+       "failed": 16
+      },
+      "region:urban": {
+       "attempted": 17379,
+       "failed": 16
+      },
+      "gender:F": {
+       "attempted": 10464,
+       "failed": 16
+      },
+      "region:rural": {
+       "attempted": 3397,
+       "failed": 16
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": []
+    },
+    "afn": {
+     "attempted": 20776,
+     "failed": 32,
+     "value": 295421.89,
+     "lost_fees": 10.78,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 45,
+     "messages": 45,
+     "transfers": 0,
+     "vans": 18,
+     "self_help": 35,
+     "intervention_cost": 121.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 1,
+     "kyc_approved": 0,
+     "reports": 0,
+     "float_out_rate": 0.0015,
+     "kyc_median_h": null,
+     "fair": {
+      "gender:M": {
+       "attempted": 10312,
+       "failed": 16
+      },
+      "region:urban": {
+       "attempted": 17379,
+       "failed": 16
+      },
+      "gender:F": {
+       "attempted": 10464,
+       "failed": 16
+      },
+      "region:rural": {
+       "attempted": 3397,
+       "failed": 16
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": []
+    },
+    "rules": {
+     "attempted": 20776,
+     "failed": 32,
+     "value": 295421.89,
+     "lost_fees": 10.78,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 45,
+     "messages": 45,
+     "transfers": 0,
+     "vans": 18,
+     "self_help": 35,
+     "intervention_cost": 121.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 1,
+     "kyc_approved": 0,
+     "reports": 0,
+     "float_out_rate": 0.0015,
+     "kyc_median_h": null,
+     "fair": {
+      "gender:M": {
+       "attempted": 10312,
+       "failed": 16
+      },
+      "region:urban": {
+       "attempted": 17379,
+       "failed": 16
+      },
+      "gender:F": {
+       "attempted": 10464,
+       "failed": 16
+      },
+      "region:rural": {
+       "attempted": 3397,
+       "failed": 16
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": []
+    }
+   }
+  },
+  {
+   "n": 8,
+   "date": "2026-10-05",
+   "phase": "off",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 31412,
+     "failed": 39,
+     "value": 445621.48,
+     "lost_fees": 14.36,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 35,
+     "messages": 35,
+     "transfers": 0,
+     "vans": 22,
+     "self_help": 36,
+     "intervention_cost": 148.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 3,
+     "kyc_approved": 2,
+     "reports": 0,
+     "float_out_rate": 0.0012,
+     "kyc_median_h": 316.2,
+     "fair": {
+      "gender:M": {
+       "attempted": 15695,
+       "failed": 26
+      },
+      "region:urban": {
+       "attempted": 26291,
+       "failed": 27
+      },
+      "gender:F": {
+       "attempted": 15717,
+       "failed": 13
+      },
+      "region:rural": {
+       "attempted": 5121,
+       "failed": 12
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      315.41,
+      316.92
+     ]
+    },
+    "afn": {
+     "attempted": 31412,
+     "failed": 39,
+     "value": 445621.48,
+     "lost_fees": 14.36,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 35,
+     "messages": 35,
+     "transfers": 0,
+     "vans": 22,
+     "self_help": 36,
+     "intervention_cost": 148.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 3,
+     "kyc_approved": 2,
+     "reports": 0,
+     "float_out_rate": 0.0012,
+     "kyc_median_h": 316.2,
+     "fair": {
+      "gender:M": {
+       "attempted": 15695,
+       "failed": 26
+      },
+      "region:urban": {
+       "attempted": 26291,
+       "failed": 27
+      },
+      "gender:F": {
+       "attempted": 15717,
+       "failed": 13
+      },
+      "region:rural": {
+       "attempted": 5121,
+       "failed": 12
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      315.41,
+      316.92
+     ]
+    },
+    "rules": {
+     "attempted": 31412,
+     "failed": 39,
+     "value": 445621.48,
+     "lost_fees": 14.36,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 35,
+     "messages": 35,
+     "transfers": 0,
+     "vans": 22,
+     "self_help": 36,
+     "intervention_cost": 148.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 3,
+     "kyc_approved": 2,
+     "reports": 0,
+     "float_out_rate": 0.0012,
+     "kyc_median_h": 316.2,
+     "fair": {
+      "gender:M": {
+       "attempted": 15695,
+       "failed": 26
+      },
+      "region:urban": {
+       "attempted": 26291,
+       "failed": 27
+      },
+      "gender:F": {
+       "attempted": 15717,
+       "failed": 13
+      },
+      "region:rural": {
+       "attempted": 5121,
+       "failed": 12
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      315.41,
+      316.92
+     ]
+    }
+   }
+  },
+  {
+   "n": 9,
+   "date": "2026-10-06",
+   "phase": "off",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 29593,
+     "failed": 227,
+     "value": 418975.31,
+     "lost_fees": 69.6,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 37,
+     "messages": 37,
+     "transfers": 0,
+     "vans": 20,
+     "self_help": 43,
+     "intervention_cost": 135.0,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 2,
+     "kyc_approved": 3,
+     "reports": 0,
+     "float_out_rate": 0.0077,
+     "kyc_median_h": 324.6,
+     "fair": {
+      "gender:M": {
+       "attempted": 14567,
+       "failed": 110
+      },
+      "region:urban": {
+       "attempted": 24811,
+       "failed": 149
+      },
+      "gender:F": {
+       "attempted": 15026,
+       "failed": 117
+      },
+      "region:rural": {
+       "attempted": 4782,
+       "failed": 78
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      326.6,
+      323.09,
+      324.56
+     ]
+    },
+    "afn": {
+     "attempted": 29593,
+     "failed": 227,
+     "value": 418975.31,
+     "lost_fees": 69.6,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 37,
+     "messages": 37,
+     "transfers": 0,
+     "vans": 20,
+     "self_help": 43,
+     "intervention_cost": 135.0,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 2,
+     "kyc_approved": 3,
+     "reports": 0,
+     "float_out_rate": 0.0077,
+     "kyc_median_h": 324.6,
+     "fair": {
+      "gender:M": {
+       "attempted": 14567,
+       "failed": 110
+      },
+      "region:urban": {
+       "attempted": 24811,
+       "failed": 149
+      },
+      "gender:F": {
+       "attempted": 15026,
+       "failed": 117
+      },
+      "region:rural": {
+       "attempted": 4782,
+       "failed": 78
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      326.6,
+      323.09,
+      324.56
+     ]
+    },
+    "rules": {
+     "attempted": 29593,
+     "failed": 227,
+     "value": 418975.31,
+     "lost_fees": 69.6,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 37,
+     "messages": 37,
+     "transfers": 0,
+     "vans": 20,
+     "self_help": 43,
+     "intervention_cost": 135.0,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 2,
+     "kyc_approved": 3,
+     "reports": 0,
+     "float_out_rate": 0.0077,
+     "kyc_median_h": 324.6,
+     "fair": {
+      "gender:M": {
+       "attempted": 14567,
+       "failed": 110
+      },
+      "region:urban": {
+       "attempted": 24811,
+       "failed": 149
+      },
+      "gender:F": {
+       "attempted": 15026,
+       "failed": 117
+      },
+      "region:rural": {
+       "attempted": 4782,
+       "failed": 78
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      326.6,
+      323.09,
+      324.56
+     ]
+    }
+   }
+  },
+  {
+   "n": 10,
+   "date": "2026-10-07",
+   "phase": "off",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 29853,
+     "failed": 186,
+     "value": 427157.86,
+     "lost_fees": 63.05,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 45,
+     "messages": 45,
+     "transfers": 0,
+     "vans": 21,
+     "self_help": 48,
+     "intervention_cost": 141.75,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 4,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0062,
+     "kyc_median_h": 337.7,
+     "fair": {
+      "gender:M": {
+       "attempted": 14580,
+       "failed": 68
+      },
+      "region:urban": {
+       "attempted": 25198,
+       "failed": 116
+      },
+      "gender:F": {
+       "attempted": 15273,
+       "failed": 118
+      },
+      "region:rural": {
+       "attempted": 4655,
+       "failed": 70
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      342.14,
+      341.54,
+      333.79,
+      326.56
+     ]
+    },
+    "afn": {
+     "attempted": 29853,
+     "failed": 186,
+     "value": 427157.86,
+     "lost_fees": 63.05,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 45,
+     "messages": 45,
+     "transfers": 0,
+     "vans": 21,
+     "self_help": 48,
+     "intervention_cost": 141.75,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 4,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0062,
+     "kyc_median_h": 337.7,
+     "fair": {
+      "gender:M": {
+       "attempted": 14580,
+       "failed": 68
+      },
+      "region:urban": {
+       "attempted": 25198,
+       "failed": 116
+      },
+      "gender:F": {
+       "attempted": 15273,
+       "failed": 118
+      },
+      "region:rural": {
+       "attempted": 4655,
+       "failed": 70
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      342.14,
+      341.54,
+      333.79,
+      326.56
+     ]
+    },
+    "rules": {
+     "attempted": 29853,
+     "failed": 186,
+     "value": 427157.86,
+     "lost_fees": 63.05,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 45,
+     "messages": 45,
+     "transfers": 0,
+     "vans": 21,
+     "self_help": 48,
+     "intervention_cost": 141.75,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 4,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0062,
+     "kyc_median_h": 337.7,
+     "fair": {
+      "gender:M": {
+       "attempted": 14580,
+       "failed": 68
+      },
+      "region:urban": {
+       "attempted": 25198,
+       "failed": 116
+      },
+      "gender:F": {
+       "attempted": 15273,
+       "failed": 118
+      },
+      "region:rural": {
+       "attempted": 4655,
+       "failed": 70
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      342.14,
+      341.54,
+      333.79,
+      326.56
+     ]
+    }
+   }
+  },
+  {
+   "n": 11,
+   "date": "2026-10-08",
+   "phase": "off",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 29545,
+     "failed": 207,
+     "value": 417800.31,
+     "lost_fees": 70.61,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 43,
+     "messages": 43,
+     "transfers": 0,
+     "vans": 20,
+     "self_help": 50,
+     "intervention_cost": 135.0,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 3,
+     "kyc_approved": 3,
+     "reports": 0,
+     "float_out_rate": 0.007,
+     "kyc_median_h": 330.0,
+     "fair": {
+      "gender:M": {
+       "attempted": 14622,
+       "failed": 91
+      },
+      "region:urban": {
+       "attempted": 24643,
+       "failed": 161
+      },
+      "gender:F": {
+       "attempted": 14923,
+       "failed": 116
+      },
+      "region:rural": {
+       "attempted": 4902,
+       "failed": 46
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      335.17,
+      329.98,
+      301.55
+     ]
+    },
+    "afn": {
+     "attempted": 29545,
+     "failed": 207,
+     "value": 417800.31,
+     "lost_fees": 70.61,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 43,
+     "messages": 43,
+     "transfers": 0,
+     "vans": 20,
+     "self_help": 50,
+     "intervention_cost": 135.0,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 3,
+     "kyc_approved": 3,
+     "reports": 0,
+     "float_out_rate": 0.007,
+     "kyc_median_h": 330.0,
+     "fair": {
+      "gender:M": {
+       "attempted": 14622,
+       "failed": 91
+      },
+      "region:urban": {
+       "attempted": 24643,
+       "failed": 161
+      },
+      "gender:F": {
+       "attempted": 14923,
+       "failed": 116
+      },
+      "region:rural": {
+       "attempted": 4902,
+       "failed": 46
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      335.17,
+      329.98,
+      301.55
+     ]
+    },
+    "rules": {
+     "attempted": 29545,
+     "failed": 207,
+     "value": 417800.31,
+     "lost_fees": 70.61,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 43,
+     "messages": 43,
+     "transfers": 0,
+     "vans": 20,
+     "self_help": 50,
+     "intervention_cost": 135.0,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 3,
+     "kyc_approved": 3,
+     "reports": 0,
+     "float_out_rate": 0.007,
+     "kyc_median_h": 330.0,
+     "fair": {
+      "gender:M": {
+       "attempted": 14622,
+       "failed": 91
+      },
+      "region:urban": {
+       "attempted": 24643,
+       "failed": 161
+      },
+      "gender:F": {
+       "attempted": 14923,
+       "failed": 116
+      },
+      "region:rural": {
+       "attempted": 4902,
+       "failed": 46
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      335.17,
+      329.98,
+      301.55
+     ]
+    }
+   }
+  },
+  {
+   "n": 12,
+   "date": "2026-10-09",
+   "phase": "off",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 29676,
+     "failed": 100,
+     "value": 421370.9,
+     "lost_fees": 38.25,
+     "fraud_loss": 4890.0,
+     "fraud_ops": 8,
+     "fraud_blocked": 0,
+     "contacts": 37,
+     "messages": 37,
+     "transfers": 0,
+     "vans": 19,
+     "self_help": 42,
+     "intervention_cost": 128.25,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 2,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0034,
+     "kyc_median_h": 300.9,
+     "fair": {
+      "gender:M": {
+       "attempted": 14735,
+       "failed": 55
+      },
+      "region:urban": {
+       "attempted": 24819,
+       "failed": 76
+      },
+      "gender:F": {
+       "attempted": 14941,
+       "failed": 45
+      },
+      "region:rural": {
+       "attempted": 4857,
+       "failed": 24
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      316.36,
+      306.4,
+      295.37,
+      291.27
+     ]
+    },
+    "afn": {
+     "attempted": 29676,
+     "failed": 100,
+     "value": 421370.9,
+     "lost_fees": 38.25,
+     "fraud_loss": 4890.0,
+     "fraud_ops": 8,
+     "fraud_blocked": 0,
+     "contacts": 37,
+     "messages": 37,
+     "transfers": 0,
+     "vans": 19,
+     "self_help": 42,
+     "intervention_cost": 128.25,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 2,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0034,
+     "kyc_median_h": 300.9,
+     "fair": {
+      "gender:M": {
+       "attempted": 14735,
+       "failed": 55
+      },
+      "region:urban": {
+       "attempted": 24819,
+       "failed": 76
+      },
+      "gender:F": {
+       "attempted": 14941,
+       "failed": 45
+      },
+      "region:rural": {
+       "attempted": 4857,
+       "failed": 24
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      316.36,
+      306.4,
+      295.37,
+      291.27
+     ]
+    },
+    "rules": {
+     "attempted": 29676,
+     "failed": 100,
+     "value": 421370.9,
+     "lost_fees": 38.25,
+     "fraud_loss": 4890.0,
+     "fraud_ops": 8,
+     "fraud_blocked": 0,
+     "contacts": 37,
+     "messages": 37,
+     "transfers": 0,
+     "vans": 19,
+     "self_help": 42,
+     "intervention_cost": 128.25,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 2,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0034,
+     "kyc_median_h": 300.9,
+     "fair": {
+      "gender:M": {
+       "attempted": 14735,
+       "failed": 55
+      },
+      "region:urban": {
+       "attempted": 24819,
+       "failed": 76
+      },
+      "gender:F": {
+       "attempted": 14941,
+       "failed": 45
+      },
+      "region:rural": {
+       "attempted": 4857,
+       "failed": 24
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      316.36,
+      306.4,
+      295.37,
+      291.27
+     ]
+    }
+   }
+  },
+  {
+   "n": 13,
+   "date": "2026-10-10",
+   "phase": "off",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 32152,
+     "failed": 266,
+     "value": 457630.32,
+     "lost_fees": 86.31,
+     "fraud_loss": 6290.0,
+     "fraud_ops": 10,
+     "fraud_blocked": 0,
+     "contacts": 38,
+     "messages": 38,
+     "transfers": 0,
+     "vans": 21,
+     "self_help": 58,
+     "intervention_cost": 141.75,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 3,
+     "kyc_approved": 0,
+     "reports": 0,
+     "float_out_rate": 0.0083,
+     "kyc_median_h": null,
+     "fair": {
+      "gender:M": {
+       "attempted": 16028,
+       "failed": 157
+      },
+      "region:urban": {
+       "attempted": 26901,
+       "failed": 193
+      },
+      "gender:F": {
+       "attempted": 16124,
+       "failed": 109
+      },
+      "region:rural": {
+       "attempted": 5251,
+       "failed": 73
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": []
+    },
+    "afn": {
+     "attempted": 32152,
+     "failed": 266,
+     "value": 457630.32,
+     "lost_fees": 86.31,
+     "fraud_loss": 6290.0,
+     "fraud_ops": 10,
+     "fraud_blocked": 0,
+     "contacts": 38,
+     "messages": 38,
+     "transfers": 0,
+     "vans": 21,
+     "self_help": 58,
+     "intervention_cost": 141.75,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 3,
+     "kyc_approved": 0,
+     "reports": 0,
+     "float_out_rate": 0.0083,
+     "kyc_median_h": null,
+     "fair": {
+      "gender:M": {
+       "attempted": 16028,
+       "failed": 157
+      },
+      "region:urban": {
+       "attempted": 26901,
+       "failed": 193
+      },
+      "gender:F": {
+       "attempted": 16124,
+       "failed": 109
+      },
+      "region:rural": {
+       "attempted": 5251,
+       "failed": 73
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": []
+    },
+    "rules": {
+     "attempted": 32152,
+     "failed": 266,
+     "value": 457630.32,
+     "lost_fees": 86.31,
+     "fraud_loss": 6290.0,
+     "fraud_ops": 10,
+     "fraud_blocked": 0,
+     "contacts": 38,
+     "messages": 38,
+     "transfers": 0,
+     "vans": 21,
+     "self_help": 58,
+     "intervention_cost": 141.75,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 3,
+     "kyc_approved": 0,
+     "reports": 0,
+     "float_out_rate": 0.0083,
+     "kyc_median_h": null,
+     "fair": {
+      "gender:M": {
+       "attempted": 16028,
+       "failed": 157
+      },
+      "region:urban": {
+       "attempted": 26901,
+       "failed": 193
+      },
+      "gender:F": {
+       "attempted": 16124,
+       "failed": 109
+      },
+      "region:rural": {
+       "attempted": 5251,
+       "failed": 73
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": []
+    }
+   }
+  },
+  {
+   "n": 14,
+   "date": "2026-10-11",
+   "phase": "off",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 20524,
+     "failed": 45,
+     "value": 293237.25,
+     "lost_fees": 14.04,
+     "fraud_loss": 4560.0,
+     "fraud_ops": 8,
+     "fraud_blocked": 0,
+     "contacts": 34,
+     "messages": 34,
+     "transfers": 0,
+     "vans": 18,
+     "self_help": 27,
+     "intervention_cost": 121.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 2,
+     "kyc_approved": 0,
+     "reports": 0,
+     "float_out_rate": 0.0022,
+     "kyc_median_h": null,
+     "fair": {
+      "gender:M": {
+       "attempted": 10117,
+       "failed": 23
+      },
+      "region:urban": {
+       "attempted": 17235,
+       "failed": 33
+      },
+      "gender:F": {
+       "attempted": 10407,
+       "failed": 22
+      },
+      "region:rural": {
+       "attempted": 3289,
+       "failed": 12
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": []
+    },
+    "afn": {
+     "attempted": 20524,
+     "failed": 45,
+     "value": 293237.25,
+     "lost_fees": 14.04,
+     "fraud_loss": 4560.0,
+     "fraud_ops": 8,
+     "fraud_blocked": 0,
+     "contacts": 34,
+     "messages": 34,
+     "transfers": 0,
+     "vans": 18,
+     "self_help": 27,
+     "intervention_cost": 121.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 2,
+     "kyc_approved": 0,
+     "reports": 0,
+     "float_out_rate": 0.0022,
+     "kyc_median_h": null,
+     "fair": {
+      "gender:M": {
+       "attempted": 10117,
+       "failed": 23
+      },
+      "region:urban": {
+       "attempted": 17235,
+       "failed": 33
+      },
+      "gender:F": {
+       "attempted": 10407,
+       "failed": 22
+      },
+      "region:rural": {
+       "attempted": 3289,
+       "failed": 12
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": []
+    },
+    "rules": {
+     "attempted": 20524,
+     "failed": 45,
+     "value": 293237.25,
+     "lost_fees": 14.04,
+     "fraud_loss": 4560.0,
+     "fraud_ops": 8,
+     "fraud_blocked": 0,
+     "contacts": 34,
+     "messages": 34,
+     "transfers": 0,
+     "vans": 18,
+     "self_help": 27,
+     "intervention_cost": 121.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 2,
+     "kyc_approved": 0,
+     "reports": 0,
+     "float_out_rate": 0.0022,
+     "kyc_median_h": null,
+     "fair": {
+      "gender:M": {
+       "attempted": 10117,
+       "failed": 23
+      },
+      "region:urban": {
+       "attempted": 17235,
+       "failed": 33
+      },
+      "gender:F": {
+       "attempted": 10407,
+       "failed": 22
+      },
+      "region:rural": {
+       "attempted": 3289,
+       "failed": 12
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": []
+    }
+   }
+  },
+  {
+   "n": 15,
+   "date": "2026-10-12",
+   "phase": "off",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 30711,
+     "failed": 134,
+     "value": 437516.65,
+     "lost_fees": 48.5,
+     "fraud_loss": 2330.0,
+     "fraud_ops": 3,
+     "fraud_blocked": 0,
+     "contacts": 43,
+     "messages": 43,
+     "transfers": 0,
+     "vans": 20,
+     "self_help": 50,
+     "intervention_cost": 135.0,
+     "suspensions": 6,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 2,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0044,
+     "kyc_median_h": 329.9,
+     "fair": {
+      "gender:M": {
+       "attempted": 15222,
+       "failed": 65
+      },
+      "region:urban": {
+       "attempted": 25467,
+       "failed": 109
+      },
+      "gender:F": {
+       "attempted": 15489,
+       "failed": 69
+      },
+      "region:rural": {
+       "attempted": 5244,
+       "failed": 25
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      332.92,
+      328.92,
+      330.83,
+      311.33
+     ]
+    },
+    "afn": {
+     "attempted": 30711,
+     "failed": 134,
+     "value": 437516.65,
+     "lost_fees": 48.5,
+     "fraud_loss": 2330.0,
+     "fraud_ops": 3,
+     "fraud_blocked": 0,
+     "contacts": 43,
+     "messages": 43,
+     "transfers": 0,
+     "vans": 20,
+     "self_help": 50,
+     "intervention_cost": 135.0,
+     "suspensions": 6,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 2,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0044,
+     "kyc_median_h": 329.9,
+     "fair": {
+      "gender:M": {
+       "attempted": 15222,
+       "failed": 65
+      },
+      "region:urban": {
+       "attempted": 25467,
+       "failed": 109
+      },
+      "gender:F": {
+       "attempted": 15489,
+       "failed": 69
+      },
+      "region:rural": {
+       "attempted": 5244,
+       "failed": 25
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      332.92,
+      328.92,
+      330.83,
+      311.33
+     ]
+    },
+    "rules": {
+     "attempted": 30711,
+     "failed": 134,
+     "value": 437516.65,
+     "lost_fees": 48.5,
+     "fraud_loss": 2330.0,
+     "fraud_ops": 3,
+     "fraud_blocked": 0,
+     "contacts": 43,
+     "messages": 43,
+     "transfers": 0,
+     "vans": 20,
+     "self_help": 50,
+     "intervention_cost": 135.0,
+     "suspensions": 6,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 2,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0044,
+     "kyc_median_h": 329.9,
+     "fair": {
+      "gender:M": {
+       "attempted": 15222,
+       "failed": 65
+      },
+      "region:urban": {
+       "attempted": 25467,
+       "failed": 109
+      },
+      "gender:F": {
+       "attempted": 15489,
+       "failed": 69
+      },
+      "region:rural": {
+       "attempted": 5244,
+       "failed": 25
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      332.92,
+      328.92,
+      330.83,
+      311.33
+     ]
+    }
+   }
+  },
+  {
+   "n": 16,
+   "date": "2026-10-13",
+   "phase": "off",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 28760,
+     "failed": 161,
+     "value": 404475.17,
+     "lost_fees": 48.52,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 47,
+     "messages": 47,
+     "transfers": 0,
+     "vans": 20,
+     "self_help": 45,
+     "intervention_cost": 135.0,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 4,
+     "kyc_approved": 3,
+     "reports": 0,
+     "float_out_rate": 0.0056,
+     "kyc_median_h": 314.6,
+     "fair": {
+      "gender:M": {
+       "attempted": 14257,
+       "failed": 51
+      },
+      "region:urban": {
+       "attempted": 23842,
+       "failed": 125
+      },
+      "gender:F": {
+       "attempted": 14503,
+       "failed": 110
+      },
+      "region:rural": {
+       "attempted": 4918,
+       "failed": 36
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      314.58,
+      316.42,
+      309.25
+     ]
+    },
+    "afn": {
+     "attempted": 28760,
+     "failed": 161,
+     "value": 404475.17,
+     "lost_fees": 48.52,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 47,
+     "messages": 47,
+     "transfers": 0,
+     "vans": 20,
+     "self_help": 45,
+     "intervention_cost": 135.0,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 4,
+     "kyc_approved": 3,
+     "reports": 0,
+     "float_out_rate": 0.0056,
+     "kyc_median_h": 314.6,
+     "fair": {
+      "gender:M": {
+       "attempted": 14257,
+       "failed": 51
+      },
+      "region:urban": {
+       "attempted": 23842,
+       "failed": 125
+      },
+      "gender:F": {
+       "attempted": 14503,
+       "failed": 110
+      },
+      "region:rural": {
+       "attempted": 4918,
+       "failed": 36
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      314.58,
+      316.42,
+      309.25
+     ]
+    },
+    "rules": {
+     "attempted": 28760,
+     "failed": 161,
+     "value": 404475.17,
+     "lost_fees": 48.52,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 47,
+     "messages": 47,
+     "transfers": 0,
+     "vans": 20,
+     "self_help": 45,
+     "intervention_cost": 135.0,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 4,
+     "kyc_approved": 3,
+     "reports": 0,
+     "float_out_rate": 0.0056,
+     "kyc_median_h": 314.6,
+     "fair": {
+      "gender:M": {
+       "attempted": 14257,
+       "failed": 51
+      },
+      "region:urban": {
+       "attempted": 23842,
+       "failed": 125
+      },
+      "gender:F": {
+       "attempted": 14503,
+       "failed": 110
+      },
+      "region:rural": {
+       "attempted": 4918,
+       "failed": 36
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      314.58,
+      316.42,
+      309.25
+     ]
+    }
+   }
+  },
+  {
+   "n": 17,
+   "date": "2026-10-14",
+   "phase": "off",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 28804,
+     "failed": 182,
+     "value": 408260.09,
+     "lost_fees": 57.48,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 38,
+     "messages": 38,
+     "transfers": 0,
+     "vans": 18,
+     "self_help": 45,
+     "intervention_cost": 121.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 4,
+     "kyc_approved": 1,
+     "reports": 0,
+     "float_out_rate": 0.0063,
+     "kyc_median_h": 314.2,
+     "fair": {
+      "gender:M": {
+       "attempted": 14163,
+       "failed": 52
+      },
+      "region:urban": {
+       "attempted": 23965,
+       "failed": 125
+      },
+      "gender:F": {
+       "attempted": 14641,
+       "failed": 130
+      },
+      "region:rural": {
+       "attempted": 4839,
+       "failed": 57
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      314.25
+     ]
+    },
+    "afn": {
+     "attempted": 28804,
+     "failed": 182,
+     "value": 408260.09,
+     "lost_fees": 57.48,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 38,
+     "messages": 38,
+     "transfers": 0,
+     "vans": 18,
+     "self_help": 45,
+     "intervention_cost": 121.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 4,
+     "kyc_approved": 1,
+     "reports": 0,
+     "float_out_rate": 0.0063,
+     "kyc_median_h": 314.2,
+     "fair": {
+      "gender:M": {
+       "attempted": 14163,
+       "failed": 52
+      },
+      "region:urban": {
+       "attempted": 23965,
+       "failed": 125
+      },
+      "gender:F": {
+       "attempted": 14641,
+       "failed": 130
+      },
+      "region:rural": {
+       "attempted": 4839,
+       "failed": 57
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      314.25
+     ]
+    },
+    "rules": {
+     "attempted": 28804,
+     "failed": 182,
+     "value": 408260.09,
+     "lost_fees": 57.48,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 38,
+     "messages": 38,
+     "transfers": 0,
+     "vans": 18,
+     "self_help": 45,
+     "intervention_cost": 121.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 4,
+     "kyc_approved": 1,
+     "reports": 0,
+     "float_out_rate": 0.0063,
+     "kyc_median_h": 314.2,
+     "fair": {
+      "gender:M": {
+       "attempted": 14163,
+       "failed": 52
+      },
+      "region:urban": {
+       "attempted": 23965,
+       "failed": 125
+      },
+      "gender:F": {
+       "attempted": 14641,
+       "failed": 130
+      },
+      "region:rural": {
+       "attempted": 4839,
+       "failed": 57
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      314.25
+     ]
+    }
+   }
+  },
+  {
+   "n": 18,
+   "date": "2026-10-15",
+   "phase": "off",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 28575,
+     "failed": 150,
+     "value": 410177.46,
+     "lost_fees": 54.37,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 40,
+     "messages": 40,
+     "transfers": 0,
+     "vans": 18,
+     "self_help": 45,
+     "intervention_cost": 121.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 4,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0052,
+     "kyc_median_h": 316.8,
+     "fair": {
+      "gender:M": {
+       "attempted": 14068,
+       "failed": 39
+      },
+      "region:urban": {
+       "attempted": 23734,
+       "failed": 102
+      },
+      "gender:F": {
+       "attempted": 14507,
+       "failed": 111
+      },
+      "region:rural": {
+       "attempted": 4841,
+       "failed": 48
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      325.75,
+      316.33,
+      317.17,
+      316.17
+     ]
+    },
+    "afn": {
+     "attempted": 28575,
+     "failed": 150,
+     "value": 410177.46,
+     "lost_fees": 54.37,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 40,
+     "messages": 40,
+     "transfers": 0,
+     "vans": 18,
+     "self_help": 45,
+     "intervention_cost": 121.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 4,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0052,
+     "kyc_median_h": 316.8,
+     "fair": {
+      "gender:M": {
+       "attempted": 14068,
+       "failed": 39
+      },
+      "region:urban": {
+       "attempted": 23734,
+       "failed": 102
+      },
+      "gender:F": {
+       "attempted": 14507,
+       "failed": 111
+      },
+      "region:rural": {
+       "attempted": 4841,
+       "failed": 48
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      325.75,
+      316.33,
+      317.17,
+      316.17
+     ]
+    },
+    "rules": {
+     "attempted": 28575,
+     "failed": 150,
+     "value": 410177.46,
+     "lost_fees": 54.37,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 40,
+     "messages": 40,
+     "transfers": 0,
+     "vans": 18,
+     "self_help": 45,
+     "intervention_cost": 121.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 4,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0052,
+     "kyc_median_h": 316.8,
+     "fair": {
+      "gender:M": {
+       "attempted": 14068,
+       "failed": 39
+      },
+      "region:urban": {
+       "attempted": 23734,
+       "failed": 102
+      },
+      "gender:F": {
+       "attempted": 14507,
+       "failed": 111
+      },
+      "region:rural": {
+       "attempted": 4841,
+       "failed": 48
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      325.75,
+      316.33,
+      317.17,
+      316.17
+     ]
+    }
+   }
+  },
+  {
+   "n": 19,
+   "date": "2026-10-16",
+   "phase": "off",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 28585,
+     "failed": 143,
+     "value": 405525.78,
+     "lost_fees": 48.7,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 37,
+     "messages": 37,
+     "transfers": 0,
+     "vans": 25,
+     "self_help": 52,
+     "intervention_cost": 168.75,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 1,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.005,
+     "kyc_median_h": 311.5,
+     "fair": {
+      "gender:M": {
+       "attempted": 14205,
+       "failed": 64
+      },
+      "region:urban": {
+       "attempted": 23689,
+       "failed": 78
+      },
+      "gender:F": {
+       "attempted": 14380,
+       "failed": 79
+      },
+      "region:rural": {
+       "attempted": 4896,
+       "failed": 65
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      333.33,
+      313.5,
+      309.5,
+      296.33
+     ]
+    },
+    "afn": {
+     "attempted": 28585,
+     "failed": 143,
+     "value": 405525.78,
+     "lost_fees": 48.7,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 37,
+     "messages": 37,
+     "transfers": 0,
+     "vans": 25,
+     "self_help": 52,
+     "intervention_cost": 168.75,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 1,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.005,
+     "kyc_median_h": 311.5,
+     "fair": {
+      "gender:M": {
+       "attempted": 14205,
+       "failed": 64
+      },
+      "region:urban": {
+       "attempted": 23689,
+       "failed": 78
+      },
+      "gender:F": {
+       "attempted": 14380,
+       "failed": 79
+      },
+      "region:rural": {
+       "attempted": 4896,
+       "failed": 65
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      333.33,
+      313.5,
+      309.5,
+      296.33
+     ]
+    },
+    "rules": {
+     "attempted": 28585,
+     "failed": 143,
+     "value": 405525.78,
+     "lost_fees": 48.7,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 37,
+     "messages": 37,
+     "transfers": 0,
+     "vans": 25,
+     "self_help": 52,
+     "intervention_cost": 168.75,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 1,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.005,
+     "kyc_median_h": 311.5,
+     "fair": {
+      "gender:M": {
+       "attempted": 14205,
+       "failed": 64
+      },
+      "region:urban": {
+       "attempted": 23689,
+       "failed": 78
+      },
+      "gender:F": {
+       "attempted": 14380,
+       "failed": 79
+      },
+      "region:rural": {
+       "attempted": 4896,
+       "failed": 65
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      333.33,
+      313.5,
+      309.5,
+      296.33
+     ]
+    }
+   }
+  },
+  {
+   "n": 20,
+   "date": "2026-10-17",
+   "phase": "off",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 31052,
+     "failed": 100,
+     "value": 443219.98,
+     "lost_fees": 38.36,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 39,
+     "messages": 39,
+     "transfers": 0,
+     "vans": 23,
+     "self_help": 44,
+     "intervention_cost": 155.25,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 0,
+     "kyc_approved": 0,
+     "reports": 0,
+     "float_out_rate": 0.0032,
+     "kyc_median_h": null,
+     "fair": {
+      "gender:M": {
+       "attempted": 15364,
+       "failed": 33
+      },
+      "region:urban": {
+       "attempted": 25856,
+       "failed": 73
+      },
+      "gender:F": {
+       "attempted": 15688,
+       "failed": 67
+      },
+      "region:rural": {
+       "attempted": 5196,
+       "failed": 27
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": []
+    },
+    "afn": {
+     "attempted": 31052,
+     "failed": 100,
+     "value": 443219.98,
+     "lost_fees": 38.36,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 39,
+     "messages": 39,
+     "transfers": 0,
+     "vans": 23,
+     "self_help": 44,
+     "intervention_cost": 155.25,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 0,
+     "kyc_approved": 0,
+     "reports": 0,
+     "float_out_rate": 0.0032,
+     "kyc_median_h": null,
+     "fair": {
+      "gender:M": {
+       "attempted": 15364,
+       "failed": 33
+      },
+      "region:urban": {
+       "attempted": 25856,
+       "failed": 73
+      },
+      "gender:F": {
+       "attempted": 15688,
+       "failed": 67
+      },
+      "region:rural": {
+       "attempted": 5196,
+       "failed": 27
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": []
+    },
+    "rules": {
+     "attempted": 31052,
+     "failed": 100,
+     "value": 443219.98,
+     "lost_fees": 38.36,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 39,
+     "messages": 39,
+     "transfers": 0,
+     "vans": 23,
+     "self_help": 44,
+     "intervention_cost": 155.25,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 0,
+     "kyc_approved": 0,
+     "reports": 0,
+     "float_out_rate": 0.0032,
+     "kyc_median_h": null,
+     "fair": {
+      "gender:M": {
+       "attempted": 15364,
+       "failed": 33
+      },
+      "region:urban": {
+       "attempted": 25856,
+       "failed": 73
+      },
+      "gender:F": {
+       "attempted": 15688,
+       "failed": 67
+      },
+      "region:rural": {
+       "attempted": 5196,
+       "failed": 27
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": []
+    }
+   }
+  },
+  {
+   "n": 21,
+   "date": "2026-10-18",
+   "phase": "shadow",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 19962,
+     "failed": 32,
+     "value": 285599.92,
+     "lost_fees": 11.6,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 24,
+     "messages": 24,
+     "transfers": 0,
+     "vans": 19,
+     "self_help": 20,
+     "intervention_cost": 128.25,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 3,
+     "kyc_approved": 0,
+     "reports": 0,
+     "float_out_rate": 0.0016,
+     "kyc_median_h": null,
+     "fair": {
+      "gender:M": {
+       "attempted": 9897,
+       "failed": 32
+      },
+      "region:urban": {
+       "attempted": 16613,
+       "failed": 2
+      },
+      "gender:F": {
+       "attempted": 10065,
+       "failed": 0
+      },
+      "region:rural": {
+       "attempted": 3349,
+       "failed": 30
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": []
+    },
+    "afn": {
+     "attempted": 19962,
+     "failed": 32,
+     "value": 285599.92,
+     "lost_fees": 11.6,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 24,
+     "messages": 24,
+     "transfers": 0,
+     "vans": 19,
+     "self_help": 20,
+     "intervention_cost": 128.25,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 3,
+     "kyc_approved": 0,
+     "reports": 0,
+     "float_out_rate": 0.0016,
+     "kyc_median_h": null,
+     "fair": {
+      "gender:M": {
+       "attempted": 9897,
+       "failed": 32
+      },
+      "region:urban": {
+       "attempted": 16613,
+       "failed": 2
+      },
+      "gender:F": {
+       "attempted": 10065,
+       "failed": 0
+      },
+      "region:rural": {
+       "attempted": 3349,
+       "failed": 30
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": []
+    },
+    "rules": {
+     "attempted": 19962,
+     "failed": 32,
+     "value": 285599.92,
+     "lost_fees": 11.6,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 24,
+     "messages": 24,
+     "transfers": 0,
+     "vans": 19,
+     "self_help": 20,
+     "intervention_cost": 128.25,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 3,
+     "kyc_approved": 0,
+     "reports": 0,
+     "float_out_rate": 0.0016,
+     "kyc_median_h": null,
+     "fair": {
+      "gender:M": {
+       "attempted": 9897,
+       "failed": 32
+      },
+      "region:urban": {
+       "attempted": 16613,
+       "failed": 2
+      },
+      "gender:F": {
+       "attempted": 10065,
+       "failed": 0
+      },
+      "region:rural": {
+       "attempted": 3349,
+       "failed": 30
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": []
+    }
+   }
+  },
+  {
+   "n": 22,
+   "date": "2026-10-19",
+   "phase": "shadow",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 31201,
+     "failed": 82,
+     "value": 442540.73,
+     "lost_fees": 26.74,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 47,
+     "messages": 47,
+     "transfers": 0,
+     "vans": 23,
+     "self_help": 46,
+     "intervention_cost": 155.25,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 0,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0026,
+     "kyc_median_h": 497.9,
+     "fair": {
+      "gender:M": {
+       "attempted": 15525,
+       "failed": 47
+      },
+      "region:urban": {
+       "attempted": 26162,
+       "failed": 58
+      },
+      "gender:F": {
+       "attempted": 15676,
+       "failed": 35
+      },
+      "region:rural": {
+       "attempted": 5039,
+       "failed": 24
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      666.44,
+      652.6,
+      343.25,
+      337.33
+     ]
+    },
+    "afn": {
+     "attempted": 31201,
+     "failed": 82,
+     "value": 442540.73,
+     "lost_fees": 26.74,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 47,
+     "messages": 47,
+     "transfers": 0,
+     "vans": 23,
+     "self_help": 46,
+     "intervention_cost": 155.25,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 0,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0026,
+     "kyc_median_h": 497.9,
+     "fair": {
+      "gender:M": {
+       "attempted": 15525,
+       "failed": 47
+      },
+      "region:urban": {
+       "attempted": 26162,
+       "failed": 58
+      },
+      "gender:F": {
+       "attempted": 15676,
+       "failed": 35
+      },
+      "region:rural": {
+       "attempted": 5039,
+       "failed": 24
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      666.44,
+      652.6,
+      343.25,
+      337.33
+     ]
+    },
+    "rules": {
+     "attempted": 31201,
+     "failed": 82,
+     "value": 442540.73,
+     "lost_fees": 26.74,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 47,
+     "messages": 47,
+     "transfers": 0,
+     "vans": 23,
+     "self_help": 46,
+     "intervention_cost": 155.25,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 0,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0026,
+     "kyc_median_h": 497.9,
+     "fair": {
+      "gender:M": {
+       "attempted": 15525,
+       "failed": 47
+      },
+      "region:urban": {
+       "attempted": 26162,
+       "failed": 58
+      },
+      "gender:F": {
+       "attempted": 15676,
+       "failed": 35
+      },
+      "region:rural": {
+       "attempted": 5039,
+       "failed": 24
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      666.44,
+      652.6,
+      343.25,
+      337.33
+     ]
+    }
+   }
+  },
+  {
+   "n": 23,
+   "date": "2026-10-20",
+   "phase": "shadow",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 29685,
+     "failed": 94,
+     "value": 425491.73,
+     "lost_fees": 35.2,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 33,
+     "messages": 33,
+     "transfers": 0,
+     "vans": 20,
+     "self_help": 41,
+     "intervention_cost": 135.0,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 5,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0032,
+     "kyc_median_h": 345.6,
+     "fair": {
+      "gender:M": {
+       "attempted": 14766,
+       "failed": 25
+      },
+      "region:urban": {
+       "attempted": 24825,
+       "failed": 68
+      },
+      "gender:F": {
+       "attempted": 14919,
+       "failed": 69
+      },
+      "region:rural": {
+       "attempted": 4860,
+       "failed": 26
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      352.83,
+      338.33,
+      336.08,
+      680.09
+     ]
+    },
+    "afn": {
+     "attempted": 29685,
+     "failed": 94,
+     "value": 425491.73,
+     "lost_fees": 35.2,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 33,
+     "messages": 33,
+     "transfers": 0,
+     "vans": 20,
+     "self_help": 41,
+     "intervention_cost": 135.0,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 5,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0032,
+     "kyc_median_h": 345.6,
+     "fair": {
+      "gender:M": {
+       "attempted": 14766,
+       "failed": 25
+      },
+      "region:urban": {
+       "attempted": 24825,
+       "failed": 68
+      },
+      "gender:F": {
+       "attempted": 14919,
+       "failed": 69
+      },
+      "region:rural": {
+       "attempted": 4860,
+       "failed": 26
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      352.83,
+      338.33,
+      336.08,
+      680.09
+     ]
+    },
+    "rules": {
+     "attempted": 29685,
+     "failed": 94,
+     "value": 425491.73,
+     "lost_fees": 35.2,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 33,
+     "messages": 33,
+     "transfers": 0,
+     "vans": 20,
+     "self_help": 41,
+     "intervention_cost": 135.0,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 5,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0032,
+     "kyc_median_h": 345.6,
+     "fair": {
+      "gender:M": {
+       "attempted": 14766,
+       "failed": 25
+      },
+      "region:urban": {
+       "attempted": 24825,
+       "failed": 68
+      },
+      "gender:F": {
+       "attempted": 14919,
+       "failed": 69
+      },
+      "region:rural": {
+       "attempted": 4860,
+       "failed": 26
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      352.83,
+      338.33,
+      336.08,
+      680.09
+     ]
+    }
+   }
+  },
+  {
+   "n": 24,
+   "date": "2026-10-21",
+   "phase": "shadow",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 29618,
+     "failed": 100,
+     "value": 424094.77,
+     "lost_fees": 37.62,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 43,
+     "messages": 43,
+     "transfers": 0,
+     "vans": 18,
+     "self_help": 46,
+     "intervention_cost": 121.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 1,
+     "kyc_approved": 3,
+     "reports": 0,
+     "float_out_rate": 0.0034,
+     "kyc_median_h": 334.2,
+     "fair": {
+      "gender:M": {
+       "attempted": 14647,
+       "failed": 45
+      },
+      "region:urban": {
+       "attempted": 24746,
+       "failed": 69
+      },
+      "gender:F": {
+       "attempted": 14971,
+       "failed": 55
+      },
+      "region:rural": {
+       "attempted": 4872,
+       "failed": 31
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      334.25,
+      697.33,
+      333.17
+     ]
+    },
+    "afn": {
+     "attempted": 29618,
+     "failed": 100,
+     "value": 424094.77,
+     "lost_fees": 37.62,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 43,
+     "messages": 43,
+     "transfers": 0,
+     "vans": 18,
+     "self_help": 46,
+     "intervention_cost": 121.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 1,
+     "kyc_approved": 3,
+     "reports": 0,
+     "float_out_rate": 0.0034,
+     "kyc_median_h": 334.2,
+     "fair": {
+      "gender:M": {
+       "attempted": 14647,
+       "failed": 45
+      },
+      "region:urban": {
+       "attempted": 24746,
+       "failed": 69
+      },
+      "gender:F": {
+       "attempted": 14971,
+       "failed": 55
+      },
+      "region:rural": {
+       "attempted": 4872,
+       "failed": 31
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      334.25,
+      697.33,
+      333.17
+     ]
+    },
+    "rules": {
+     "attempted": 29618,
+     "failed": 100,
+     "value": 424094.77,
+     "lost_fees": 37.62,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 43,
+     "messages": 43,
+     "transfers": 0,
+     "vans": 18,
+     "self_help": 46,
+     "intervention_cost": 121.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 1,
+     "kyc_approved": 3,
+     "reports": 0,
+     "float_out_rate": 0.0034,
+     "kyc_median_h": 334.2,
+     "fair": {
+      "gender:M": {
+       "attempted": 14647,
+       "failed": 45
+      },
+      "region:urban": {
+       "attempted": 24746,
+       "failed": 69
+      },
+      "gender:F": {
+       "attempted": 14971,
+       "failed": 55
+      },
+      "region:rural": {
+       "attempted": 4872,
+       "failed": 31
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      334.25,
+      697.33,
+      333.17
+     ]
+    }
+   }
+  },
+  {
+   "n": 25,
+   "date": "2026-10-22",
+   "phase": "shadow",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 29689,
+     "failed": 183,
+     "value": 423218.45,
+     "lost_fees": 63.64,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 29,
+     "messages": 29,
+     "transfers": 0,
+     "vans": 20,
+     "self_help": 43,
+     "intervention_cost": 135.0,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 2,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0062,
+     "kyc_median_h": 343.1,
+     "fair": {
+      "gender:M": {
+       "attempted": 14700,
+       "failed": 87
+      },
+      "region:urban": {
+       "attempted": 24903,
+       "failed": 141
+      },
+      "gender:F": {
+       "attempted": 14989,
+       "failed": 96
+      },
+      "region:rural": {
+       "attempted": 4786,
+       "failed": 42
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      350.67,
+      341.5,
+      342.5,
+      343.75
+     ]
+    },
+    "afn": {
+     "attempted": 29689,
+     "failed": 183,
+     "value": 423218.45,
+     "lost_fees": 63.64,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 29,
+     "messages": 29,
+     "transfers": 0,
+     "vans": 20,
+     "self_help": 43,
+     "intervention_cost": 135.0,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 2,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0062,
+     "kyc_median_h": 343.1,
+     "fair": {
+      "gender:M": {
+       "attempted": 14700,
+       "failed": 87
+      },
+      "region:urban": {
+       "attempted": 24903,
+       "failed": 141
+      },
+      "gender:F": {
+       "attempted": 14989,
+       "failed": 96
+      },
+      "region:rural": {
+       "attempted": 4786,
+       "failed": 42
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      350.67,
+      341.5,
+      342.5,
+      343.75
+     ]
+    },
+    "rules": {
+     "attempted": 29689,
+     "failed": 183,
+     "value": 423218.45,
+     "lost_fees": 63.64,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 29,
+     "messages": 29,
+     "transfers": 0,
+     "vans": 20,
+     "self_help": 43,
+     "intervention_cost": 135.0,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 2,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0062,
+     "kyc_median_h": 343.1,
+     "fair": {
+      "gender:M": {
+       "attempted": 14700,
+       "failed": 87
+      },
+      "region:urban": {
+       "attempted": 24903,
+       "failed": 141
+      },
+      "gender:F": {
+       "attempted": 14989,
+       "failed": 96
+      },
+      "region:rural": {
+       "attempted": 4786,
+       "failed": 42
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      350.67,
+      341.5,
+      342.5,
+      343.75
+     ]
+    }
+   }
+  },
+  {
+   "n": 26,
+   "date": "2026-10-23",
+   "phase": "shadow",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 29702,
+     "failed": 176,
+     "value": 421487.21,
+     "lost_fees": 58.69,
+     "fraud_loss": 8080.0,
+     "fraud_ops": 12,
+     "fraud_blocked": 0,
+     "contacts": 46,
+     "messages": 46,
+     "transfers": 0,
+     "vans": 17,
+     "self_help": 43,
+     "intervention_cost": 114.75,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 3,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0059,
+     "kyc_median_h": 334.2,
+     "fair": {
+      "gender:M": {
+       "attempted": 14749,
+       "failed": 88
+      },
+      "region:urban": {
+       "attempted": 24764,
+       "failed": 130
+      },
+      "gender:F": {
+       "attempted": 14953,
+       "failed": 88
+      },
+      "region:rural": {
+       "attempted": 4938,
+       "failed": 46
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      732.69,
+      334.67,
+      333.75,
+      318.58
+     ]
+    },
+    "afn": {
+     "attempted": 29702,
+     "failed": 176,
+     "value": 421487.21,
+     "lost_fees": 58.69,
+     "fraud_loss": 8080.0,
+     "fraud_ops": 12,
+     "fraud_blocked": 0,
+     "contacts": 46,
+     "messages": 46,
+     "transfers": 0,
+     "vans": 17,
+     "self_help": 43,
+     "intervention_cost": 114.75,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 2,
+     "weak_dropped": 4,
+     "kyc_received": 3,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0059,
+     "kyc_median_h": 334.2,
+     "fair": {
+      "gender:M": {
+       "attempted": 14749,
+       "failed": 88
+      },
+      "region:urban": {
+       "attempted": 24764,
+       "failed": 130
+      },
+      "gender:F": {
+       "attempted": 14953,
+       "failed": 88
+      },
+      "region:rural": {
+       "attempted": 4938,
+       "failed": 46
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      732.69,
+      334.67,
+      333.75,
+      318.58
+     ]
+    },
+    "rules": {
+     "attempted": 29702,
+     "failed": 176,
+     "value": 421487.21,
+     "lost_fees": 58.69,
+     "fraud_loss": 8080.0,
+     "fraud_ops": 12,
+     "fraud_blocked": 0,
+     "contacts": 46,
+     "messages": 46,
+     "transfers": 0,
+     "vans": 17,
+     "self_help": 43,
+     "intervention_cost": 114.75,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 2,
+     "weak_dropped": 4,
+     "kyc_received": 3,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0059,
+     "kyc_median_h": 334.2,
+     "fair": {
+      "gender:M": {
+       "attempted": 14749,
+       "failed": 88
+      },
+      "region:urban": {
+       "attempted": 24764,
+       "failed": 130
+      },
+      "gender:F": {
+       "attempted": 14953,
+       "failed": 88
+      },
+      "region:rural": {
+       "attempted": 4938,
+       "failed": 46
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      732.69,
+      334.67,
+      333.75,
+      318.58
+     ]
+    }
+   }
+  },
+  {
+   "n": 27,
+   "date": "2026-10-24",
+   "phase": "shadow",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 32394,
+     "failed": 200,
+     "value": 464016.34,
+     "lost_fees": 70.38,
+     "fraud_loss": 10310.0,
+     "fraud_ops": 17,
+     "fraud_blocked": 0,
+     "contacts": 45,
+     "messages": 45,
+     "transfers": 0,
+     "vans": 17,
+     "self_help": 48,
+     "intervention_cost": 114.75,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 1,
+     "kyc_approved": 0,
+     "reports": 0,
+     "float_out_rate": 0.0062,
+     "kyc_median_h": null,
+     "fair": {
+      "gender:M": {
+       "attempted": 15940,
+       "failed": 71
+      },
+      "region:urban": {
+       "attempted": 27085,
+       "failed": 131
+      },
+      "gender:F": {
+       "attempted": 16454,
+       "failed": 129
+      },
+      "region:rural": {
+       "attempted": 5309,
+       "failed": 69
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": []
+    },
+    "afn": {
+     "attempted": 32394,
+     "failed": 200,
+     "value": 464016.34,
+     "lost_fees": 70.38,
+     "fraud_loss": 10310.0,
+     "fraud_ops": 17,
+     "fraud_blocked": 0,
+     "contacts": 45,
+     "messages": 45,
+     "transfers": 0,
+     "vans": 17,
+     "self_help": 48,
+     "intervention_cost": 114.75,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 1,
+     "weak_dropped": 4,
+     "kyc_received": 1,
+     "kyc_approved": 0,
+     "reports": 0,
+     "float_out_rate": 0.0062,
+     "kyc_median_h": null,
+     "fair": {
+      "gender:M": {
+       "attempted": 15940,
+       "failed": 71
+      },
+      "region:urban": {
+       "attempted": 27085,
+       "failed": 131
+      },
+      "gender:F": {
+       "attempted": 16454,
+       "failed": 129
+      },
+      "region:rural": {
+       "attempted": 5309,
+       "failed": 69
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": []
+    },
+    "rules": {
+     "attempted": 32394,
+     "failed": 200,
+     "value": 464016.34,
+     "lost_fees": 70.38,
+     "fraud_loss": 10310.0,
+     "fraud_ops": 17,
+     "fraud_blocked": 0,
+     "contacts": 45,
+     "messages": 45,
+     "transfers": 0,
+     "vans": 17,
+     "self_help": 48,
+     "intervention_cost": 114.75,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 1,
+     "weak_dropped": 4,
+     "kyc_received": 1,
+     "kyc_approved": 0,
+     "reports": 0,
+     "float_out_rate": 0.0062,
+     "kyc_median_h": null,
+     "fair": {
+      "gender:M": {
+       "attempted": 15940,
+       "failed": 71
+      },
+      "region:urban": {
+       "attempted": 27085,
+       "failed": 131
+      },
+      "gender:F": {
+       "attempted": 16454,
+       "failed": 129
+      },
+      "region:rural": {
+       "attempted": 5309,
+       "failed": 69
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": []
+    }
+   }
+  },
+  {
+   "n": 28,
+   "date": "2026-10-25",
+   "phase": "shadow",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 22978,
+     "failed": 496,
+     "value": 322978.56,
+     "lost_fees": 164.39,
+     "fraud_loss": 7720.0,
+     "fraud_ops": 12,
+     "fraud_blocked": 0,
+     "contacts": 35,
+     "messages": 35,
+     "transfers": 0,
+     "vans": 19,
+     "self_help": 73,
+     "intervention_cost": 128.25,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 4,
+     "kyc_approved": 0,
+     "reports": 0,
+     "float_out_rate": 0.0216,
+     "kyc_median_h": null,
+     "fair": {
+      "gender:M": {
+       "attempted": 11359,
+       "failed": 227
+      },
+      "region:urban": {
+       "attempted": 19282,
+       "failed": 384
+      },
+      "gender:F": {
+       "attempted": 11619,
+       "failed": 269
+      },
+      "region:rural": {
+       "attempted": 3696,
+       "failed": 112
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": []
+    },
+    "afn": {
+     "attempted": 22978,
+     "failed": 496,
+     "value": 322978.56,
+     "lost_fees": 164.39,
+     "fraud_loss": 7720.0,
+     "fraud_ops": 12,
+     "fraud_blocked": 0,
+     "contacts": 35,
+     "messages": 35,
+     "transfers": 0,
+     "vans": 19,
+     "self_help": 73,
+     "intervention_cost": 128.25,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 1,
+     "weak_dropped": 4,
+     "kyc_received": 4,
+     "kyc_approved": 0,
+     "reports": 0,
+     "float_out_rate": 0.0216,
+     "kyc_median_h": null,
+     "fair": {
+      "gender:M": {
+       "attempted": 11359,
+       "failed": 227
+      },
+      "region:urban": {
+       "attempted": 19282,
+       "failed": 384
+      },
+      "gender:F": {
+       "attempted": 11619,
+       "failed": 269
+      },
+      "region:rural": {
+       "attempted": 3696,
+       "failed": 112
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": []
+    },
+    "rules": {
+     "attempted": 22978,
+     "failed": 496,
+     "value": 322978.56,
+     "lost_fees": 164.39,
+     "fraud_loss": 7720.0,
+     "fraud_ops": 12,
+     "fraud_blocked": 0,
+     "contacts": 35,
+     "messages": 35,
+     "transfers": 0,
+     "vans": 19,
+     "self_help": 73,
+     "intervention_cost": 128.25,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 1,
+     "weak_dropped": 4,
+     "kyc_received": 4,
+     "kyc_approved": 0,
+     "reports": 0,
+     "float_out_rate": 0.0216,
+     "kyc_median_h": null,
+     "fair": {
+      "gender:M": {
+       "attempted": 11359,
+       "failed": 227
+      },
+      "region:urban": {
+       "attempted": 19282,
+       "failed": 384
+      },
+      "gender:F": {
+       "attempted": 11619,
+       "failed": 269
+      },
+      "region:rural": {
+       "attempted": 3696,
+       "failed": 112
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": []
+    }
+   }
+  },
+  {
+   "n": 29,
+   "date": "2026-10-26",
+   "phase": "shadow",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 34177,
+     "failed": 753,
+     "value": 476462.19,
+     "lost_fees": 253.57,
+     "fraud_loss": 690.0,
+     "fraud_ops": 1,
+     "fraud_blocked": 0,
+     "contacts": 52,
+     "messages": 52,
+     "transfers": 0,
+     "vans": 17,
+     "self_help": 76,
+     "intervention_cost": 114.75,
+     "suspensions": 6,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 2,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.022,
+     "kyc_median_h": 380.5,
+     "fair": {
+      "gender:M": {
+       "attempted": 16883,
+       "failed": 346
+      },
+      "region:urban": {
+       "attempted": 28421,
+       "failed": 588
+      },
+      "gender:F": {
+       "attempted": 17294,
+       "failed": 407
+      },
+      "region:rural": {
+       "attempted": 5756,
+       "failed": 165
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      383.67,
+      746.56,
+      377.42,
+      366.0
+     ]
+    },
+    "afn": {
+     "attempted": 34177,
+     "failed": 753,
+     "value": 476462.19,
+     "lost_fees": 253.57,
+     "fraud_loss": 690.0,
+     "fraud_ops": 1,
+     "fraud_blocked": 0,
+     "contacts": 52,
+     "messages": 52,
+     "transfers": 0,
+     "vans": 17,
+     "self_help": 76,
+     "intervention_cost": 114.75,
+     "suspensions": 6,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 2,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.022,
+     "kyc_median_h": 380.5,
+     "fair": {
+      "gender:M": {
+       "attempted": 16883,
+       "failed": 346
+      },
+      "region:urban": {
+       "attempted": 28421,
+       "failed": 588
+      },
+      "gender:F": {
+       "attempted": 17294,
+       "failed": 407
+      },
+      "region:rural": {
+       "attempted": 5756,
+       "failed": 165
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      383.67,
+      746.56,
+      377.42,
+      366.0
+     ]
+    },
+    "rules": {
+     "attempted": 34177,
+     "failed": 753,
+     "value": 476462.19,
+     "lost_fees": 253.57,
+     "fraud_loss": 690.0,
+     "fraud_ops": 1,
+     "fraud_blocked": 0,
+     "contacts": 52,
+     "messages": 52,
+     "transfers": 0,
+     "vans": 17,
+     "self_help": 76,
+     "intervention_cost": 114.75,
+     "suspensions": 6,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 2,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.022,
+     "kyc_median_h": 380.5,
+     "fair": {
+      "gender:M": {
+       "attempted": 16883,
+       "failed": 346
+      },
+      "region:urban": {
+       "attempted": 28421,
+       "failed": 588
+      },
+      "gender:F": {
+       "attempted": 17294,
+       "failed": 407
+      },
+      "region:rural": {
+       "attempted": 5756,
+       "failed": 165
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      383.67,
+      746.56,
+      377.42,
+      366.0
+     ]
+    }
+   }
+  },
+  {
+   "n": 30,
+   "date": "2026-10-27",
+   "phase": "shadow",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 32061,
+     "failed": 1285,
+     "value": 438894.26,
+     "lost_fees": 420.55,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 43,
+     "messages": 43,
+     "transfers": 0,
+     "vans": 18,
+     "self_help": 94,
+     "intervention_cost": 121.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 3,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0401,
+     "kyc_median_h": 356.2,
+     "fair": {
+      "gender:M": {
+       "attempted": 15659,
+       "failed": 628
+      },
+      "region:urban": {
+       "attempted": 26666,
+       "failed": 970
+      },
+      "gender:F": {
+       "attempted": 16402,
+       "failed": 657
+      },
+      "region:rural": {
+       "attempted": 5395,
+       "failed": 315
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      381.08,
+      358.33,
+      354.17,
+      343.17
+     ]
+    },
+    "afn": {
+     "attempted": 32061,
+     "failed": 1285,
+     "value": 438894.26,
+     "lost_fees": 420.55,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 43,
+     "messages": 43,
+     "transfers": 0,
+     "vans": 18,
+     "self_help": 94,
+     "intervention_cost": 121.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 3,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0401,
+     "kyc_median_h": 356.2,
+     "fair": {
+      "gender:M": {
+       "attempted": 15659,
+       "failed": 628
+      },
+      "region:urban": {
+       "attempted": 26666,
+       "failed": 970
+      },
+      "gender:F": {
+       "attempted": 16402,
+       "failed": 657
+      },
+      "region:rural": {
+       "attempted": 5395,
+       "failed": 315
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      381.08,
+      358.33,
+      354.17,
+      343.17
+     ]
+    },
+    "rules": {
+     "attempted": 32061,
+     "failed": 1285,
+     "value": 438894.26,
+     "lost_fees": 420.55,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 43,
+     "messages": 43,
+     "transfers": 0,
+     "vans": 18,
+     "self_help": 94,
+     "intervention_cost": 121.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 3,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0401,
+     "kyc_median_h": 356.2,
+     "fair": {
+      "gender:M": {
+       "attempted": 15659,
+       "failed": 628
+      },
+      "region:urban": {
+       "attempted": 26666,
+       "failed": 970
+      },
+      "gender:F": {
+       "attempted": 16402,
+       "failed": 657
+      },
+      "region:rural": {
+       "attempted": 5395,
+       "failed": 315
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      381.08,
+      358.33,
+      354.17,
+      343.17
+     ]
+    }
+   }
+  },
+  {
+   "n": 31,
+   "date": "2026-10-28",
+   "phase": "live",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 32412,
+     "failed": 1266,
+     "value": 443211.25,
+     "lost_fees": 425.32,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 42,
+     "messages": 42,
+     "transfers": 0,
+     "vans": 18,
+     "self_help": 96,
+     "intervention_cost": 121.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 2,
+     "kyc_approved": 3,
+     "reports": 0,
+     "float_out_rate": 0.0391,
+     "kyc_median_h": 356.8,
+     "fair": {
+      "gender:M": {
+       "attempted": 15747,
+       "failed": 607
+      },
+      "region:urban": {
+       "attempted": 26996,
+       "failed": 944
+      },
+      "gender:F": {
+       "attempted": 16665,
+       "failed": 659
+      },
+      "region:rural": {
+       "attempted": 5416,
+       "failed": 322
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      356.83,
+      357.75,
+      344.08
+     ]
+    },
+    "afn": {
+     "attempted": 32412,
+     "failed": 501,
+     "value": 460441.68,
+     "lost_fees": 166.86,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 13,
+     "messages": 42,
+     "transfers": 0,
+     "vans": 88,
+     "self_help": 90,
+     "intervention_cost": 661.65,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 2,
+     "kyc_approved": 37,
+     "reports": 1,
+     "scam_reports": 1,
+     "float_out_rate": 0.0155,
+     "kyc_median_h": 188.5,
+     "fair": {
+      "gender:M": {
+       "attempted": 15747,
+       "failed": 229
+      },
+      "region:urban": {
+       "attempted": 26996,
+       "failed": 286
+      },
+      "gender:F": {
+       "attempted": 16665,
+       "failed": 272
+      },
+      "region:rural": {
+       "attempted": 5416,
+       "failed": 215
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      352.83,
+      334.08,
+      299.75,
+      324.33,
+      684.83,
+      327.42,
+      351.75,
+      331.67,
+      637.92,
+      645.75,
+      236.67,
+      188.67,
+      230.58,
+      188.5,
+      181.92,
+      229.42,
+      164.5,
+      140.92,
+      112.25,
+      71.5,
+      494.83,
+      87.92,
+      67.42,
+      114.08,
+      65.0,
+      105.5,
+      63.25,
+      18.67,
+      22.67,
+      36.0,
+      22.42,
+      195.08,
+      150.17,
+      2.58,
+      360.0,
+      294.5,
+      5.67
+     ]
+    },
+    "rules": {
+     "attempted": 32412,
+     "failed": 513,
+     "value": 460248.67,
+     "lost_fees": 169.76,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 13,
+     "messages": 42,
+     "transfers": 0,
+     "vans": 88,
+     "self_help": 94,
+     "intervention_cost": 648.45,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 2,
+     "kyc_approved": 37,
+     "reports": 1,
+     "scam_reports": 1,
+     "float_out_rate": 0.0158,
+     "kyc_median_h": 188.5,
+     "fair": {
+      "gender:M": {
+       "attempted": 15747,
+       "failed": 243
+      },
+      "region:urban": {
+       "attempted": 26996,
+       "failed": 302
+      },
+      "gender:F": {
+       "attempted": 16665,
+       "failed": 270
+      },
+      "region:rural": {
+       "attempted": 5416,
+       "failed": 211
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      352.83,
+      334.08,
+      331.67,
+      327.42,
+      351.75,
+      324.33,
+      684.83,
+      299.75,
+      637.92,
+      645.75,
+      230.58,
+      229.42,
+      188.5,
+      188.67,
+      236.67,
+      164.5,
+      181.92,
+      114.08,
+      494.83,
+      140.92,
+      87.92,
+      105.5,
+      71.5,
+      112.25,
+      67.42,
+      63.25,
+      65.0,
+      36.0,
+      18.67,
+      22.67,
+      22.42,
+      195.08,
+      150.17,
+      2.58,
+      360.0,
+      294.5,
+      5.67
+     ]
+    }
+   }
+  },
+  {
+   "n": 32,
+   "date": "2026-10-29",
+   "phase": "live",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 32024,
+     "failed": 1205,
+     "value": 436225.7,
+     "lost_fees": 390.96,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 52,
+     "messages": 52,
+     "transfers": 0,
+     "vans": 26,
+     "self_help": 102,
+     "intervention_cost": 175.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 2,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0376,
+     "kyc_median_h": 358.5,
+     "fair": {
+      "gender:M": {
+       "attempted": 15619,
+       "failed": 580
+      },
+      "region:urban": {
+       "attempted": 26691,
+       "failed": 951
+      },
+      "gender:F": {
+       "attempted": 16405,
+       "failed": 625
+      },
+      "region:rural": {
+       "attempted": 5333,
+       "failed": 254
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      359.67,
+      357.42,
+      356.33,
+      718.83
+     ]
+    },
+    "afn": {
+     "attempted": 32024,
+     "failed": 475,
+     "value": 451905.16,
+     "lost_fees": 155.77,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 21,
+     "messages": 52,
+     "transfers": 0,
+     "vans": 75,
+     "self_help": 96,
+     "intervention_cost": 570.6,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 2,
+     "kyc_approved": 5,
+     "reports": 1,
+     "scam_reports": 2,
+     "float_out_rate": 0.0148,
+     "kyc_median_h": 69.3,
+     "fair": {
+      "gender:M": {
+       "attempted": 15619,
+       "failed": 292
+      },
+      "region:urban": {
+       "attempted": 26691,
+       "failed": 361
+      },
+      "gender:F": {
+       "attempted": 16405,
+       "failed": 183
+      },
+      "region:rural": {
+       "attempted": 5333,
+       "failed": 114
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      69.33,
+      330.42,
+      204.08,
+      2.08,
+      3.08
+     ]
+    },
+    "rules": {
+     "attempted": 32024,
+     "failed": 475,
+     "value": 451905.16,
+     "lost_fees": 155.77,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 21,
+     "messages": 52,
+     "transfers": 0,
+     "vans": 75,
+     "self_help": 96,
+     "intervention_cost": 570.6,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 2,
+     "kyc_approved": 5,
+     "reports": 1,
+     "scam_reports": 2,
+     "float_out_rate": 0.0148,
+     "kyc_median_h": 69.3,
+     "fair": {
+      "gender:M": {
+       "attempted": 15619,
+       "failed": 292
+      },
+      "region:urban": {
+       "attempted": 26691,
+       "failed": 361
+      },
+      "gender:F": {
+       "attempted": 16405,
+       "failed": 183
+      },
+      "region:rural": {
+       "attempted": 5333,
+       "failed": 114
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      69.33,
+      330.42,
+      204.08,
+      2.08,
+      3.08
+     ]
+    }
+   }
+  },
+  {
+   "n": 33,
+   "date": "2026-10-30",
+   "phase": "live",
+   "payday": true,
+   "lanes": {
+    "baseline": {
+     "attempted": 38197,
+     "failed": 3100,
+     "value": 492782.76,
+     "lost_fees": 978.18,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 67,
+     "messages": 67,
+     "transfers": 0,
+     "vans": 18,
+     "self_help": 116,
+     "intervention_cost": 121.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 3,
+     "kyc_approved": 1,
+     "reports": 0,
+     "float_out_rate": 0.0812,
+     "kyc_median_h": 357.8,
+     "fair": {
+      "gender:M": {
+       "attempted": 18767,
+       "failed": 1569
+      },
+      "region:urban": {
+       "attempted": 31650,
+       "failed": 2489
+      },
+      "gender:F": {
+       "attempted": 19430,
+       "failed": 1531
+      },
+      "region:rural": {
+       "attempted": 6547,
+       "failed": 611
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      357.75
+     ]
+    },
+    "afn": {
+     "attempted": 38197,
+     "failed": 1587,
+     "value": 524480.18,
+     "lost_fees": 502.72,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 20,
+     "messages": 67,
+     "transfers": 1,
+     "vans": 108,
+     "self_help": 159,
+     "intervention_cost": 796.15,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 3,
+     "kyc_approved": 2,
+     "reports": 1,
+     "float_out_rate": 0.0415,
+     "kyc_median_h": 4.0,
+     "fair": {
+      "gender:M": {
+       "attempted": 18767,
+       "failed": 775
+      },
+      "region:urban": {
+       "attempted": 31650,
+       "failed": 1077
+      },
+      "gender:F": {
+       "attempted": 19430,
+       "failed": 812
+      },
+      "region:rural": {
+       "attempted": 6547,
+       "failed": 510
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      5.17,
+      2.75
+     ]
+    },
+    "rules": {
+     "attempted": 38197,
+     "failed": 1647,
+     "value": 523367.89,
+     "lost_fees": 519.4,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 20,
+     "messages": 67,
+     "transfers": 1,
+     "vans": 108,
+     "self_help": 161,
+     "intervention_cost": 796.15,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 3,
+     "kyc_approved": 2,
+     "reports": 1,
+     "float_out_rate": 0.0431,
+     "kyc_median_h": 4.0,
+     "fair": {
+      "gender:M": {
+       "attempted": 18767,
+       "failed": 782
+      },
+      "region:urban": {
+       "attempted": 31650,
+       "failed": 1141
+      },
+      "gender:F": {
+       "attempted": 19430,
+       "failed": 865
+      },
+      "region:rural": {
+       "attempted": 6547,
+       "failed": 506
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      5.17,
+      2.75
+     ]
+    }
+   }
+  },
+  {
+   "n": 34,
+   "date": "2026-10-31",
+   "phase": "live",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 35251,
+     "failed": 1280,
+     "value": 484156.68,
+     "lost_fees": 433.79,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 42,
+     "messages": 42,
+     "transfers": 0,
+     "vans": 26,
+     "self_help": 109,
+     "intervention_cost": 175.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 4,
+     "kyc_approved": 0,
+     "reports": 0,
+     "float_out_rate": 0.0363,
+     "kyc_median_h": null,
+     "fair": {
+      "gender:M": {
+       "attempted": 17248,
+       "failed": 516
+      },
+      "region:urban": {
+       "attempted": 29359,
+       "failed": 933
+      },
+      "gender:F": {
+       "attempted": 18003,
+       "failed": 764
+      },
+      "region:rural": {
+       "attempted": 5892,
+       "failed": 347
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": []
+    },
+    "afn": {
+     "attempted": 35251,
+     "failed": 592,
+     "value": 499433.62,
+     "lost_fees": 204.63,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 20,
+     "messages": 42,
+     "transfers": 0,
+     "vans": 90,
+     "self_help": 100,
+     "intervention_cost": 764.25,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 4,
+     "kyc_approved": 3,
+     "reports": 1,
+     "scam_reports": 1,
+     "float_out_rate": 0.0168,
+     "kyc_median_h": 1.4,
+     "fair": {
+      "gender:M": {
+       "attempted": 17248,
+       "failed": 260
+      },
+      "region:urban": {
+       "attempted": 29359,
+       "failed": 345
+      },
+      "gender:F": {
+       "attempted": 18003,
+       "failed": 332
+      },
+      "region:rural": {
+       "attempted": 5892,
+       "failed": 247
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      1.42,
+      8.0,
+      1.17
+     ]
+    },
+    "rules": {
+     "attempted": 35251,
+     "failed": 593,
+     "value": 499398.59,
+     "lost_fees": 205.16,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 20,
+     "messages": 42,
+     "transfers": 0,
+     "vans": 86,
+     "self_help": 103,
+     "intervention_cost": 738.35,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 4,
+     "kyc_approved": 3,
+     "reports": 1,
+     "scam_reports": 1,
+     "float_out_rate": 0.0168,
+     "kyc_median_h": 1.4,
+     "fair": {
+      "gender:M": {
+       "attempted": 17248,
+       "failed": 253
+      },
+      "region:urban": {
+       "attempted": 29359,
+       "failed": 348
+      },
+      "gender:F": {
+       "attempted": 18003,
+       "failed": 340
+      },
+      "region:rural": {
+       "attempted": 5892,
+       "failed": 245
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      1.42,
+      8.0,
+      1.17
+     ]
+    }
+   }
+  },
+  {
+   "n": 35,
+   "date": "2026-11-01",
+   "phase": "live",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 22541,
+     "failed": 329,
+     "value": 318287.86,
+     "lost_fees": 104.14,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 45,
+     "messages": 45,
+     "transfers": 0,
+     "vans": 20,
+     "self_help": 76,
+     "intervention_cost": 135.0,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 12,
+     "kyc_approved": 0,
+     "reports": 0,
+     "float_out_rate": 0.0146,
+     "kyc_median_h": null,
+     "fair": {
+      "gender:M": {
+       "attempted": 11067,
+       "failed": 130
+      },
+      "region:urban": {
+       "attempted": 18734,
+       "failed": 211
+      },
+      "gender:F": {
+       "attempted": 11474,
+       "failed": 199
+      },
+      "region:rural": {
+       "attempted": 3807,
+       "failed": 118
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": []
+    },
+    "afn": {
+     "attempted": 22541,
+     "failed": 70,
+     "value": 323864.07,
+     "lost_fees": 20.5,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 13,
+     "messages": 45,
+     "transfers": 0,
+     "vans": 28,
+     "self_help": 48,
+     "intervention_cost": 242.9,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 12,
+     "kyc_approved": 6,
+     "reports": 1,
+     "scam_reports": 2,
+     "float_out_rate": 0.0031,
+     "kyc_median_h": 2.2,
+     "fair": {
+      "gender:M": {
+       "attempted": 11067,
+       "failed": 28
+      },
+      "region:urban": {
+       "attempted": 18734,
+       "failed": 29
+      },
+      "gender:F": {
+       "attempted": 11474,
+       "failed": 42
+      },
+      "region:rural": {
+       "attempted": 3807,
+       "failed": 41
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      1.67,
+      3.08,
+      1.67,
+      3.92,
+      0.92,
+      2.75
+     ]
+    },
+    "rules": {
+     "attempted": 22541,
+     "failed": 71,
+     "value": 323841.27,
+     "lost_fees": 20.84,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 13,
+     "messages": 45,
+     "transfers": 0,
+     "vans": 28,
+     "self_help": 48,
+     "intervention_cost": 242.9,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 12,
+     "kyc_approved": 6,
+     "reports": 1,
+     "scam_reports": 2,
+     "float_out_rate": 0.0031,
+     "kyc_median_h": 2.2,
+     "fair": {
+      "gender:M": {
+       "attempted": 11067,
+       "failed": 29
+      },
+      "region:urban": {
+       "attempted": 18734,
+       "failed": 30
+      },
+      "gender:F": {
+       "attempted": 11474,
+       "failed": 42
+      },
+      "region:rural": {
+       "attempted": 3807,
+       "failed": 41
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      1.67,
+      3.08,
+      1.67,
+      0.92,
+      3.92,
+      2.75
+     ]
+    }
+   }
+  },
+  {
+   "n": 36,
+   "date": "2026-11-02",
+   "phase": "live",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 34977,
+     "failed": 829,
+     "value": 486450.01,
+     "lost_fees": 261.9,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 47,
+     "messages": 47,
+     "transfers": 0,
+     "vans": 21,
+     "self_help": 81,
+     "intervention_cost": 141.75,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 2,
+     "kyc_approved": 3,
+     "reports": 0,
+     "float_out_rate": 0.0237,
+     "kyc_median_h": 765.9,
+     "fair": {
+      "gender:M": {
+       "attempted": 17309,
+       "failed": 354
+      },
+      "region:urban": {
+       "attempted": 29264,
+       "failed": 654
+      },
+      "gender:F": {
+       "attempted": 17668,
+       "failed": 475
+      },
+      "region:rural": {
+       "attempted": 5713,
+       "failed": 175
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      769.75,
+      765.92,
+      366.67
+     ]
+    },
+    "afn": {
+     "attempted": 34977,
+     "failed": 437,
+     "value": 494736.45,
+     "lost_fees": 137.6,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 12,
+     "messages": 47,
+     "transfers": 1,
+     "vans": 59,
+     "self_help": 82,
+     "intervention_cost": 488.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 2,
+     "kyc_approved": 6,
+     "reports": 1,
+     "scam_reports": 2,
+     "float_out_rate": 0.0125,
+     "kyc_median_h": 17.7,
+     "fair": {
+      "gender:M": {
+       "attempted": 17309,
+       "failed": 166
+      },
+      "region:urban": {
+       "attempted": 29264,
+       "failed": 292
+      },
+      "gender:F": {
+       "attempted": 17668,
+       "failed": 271
+      },
+      "region:rural": {
+       "attempted": 5713,
+       "failed": 145
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      11.08,
+      9.5,
+      49.33,
+      31.5,
+      24.33,
+      3.42
+     ]
+    },
+    "rules": {
+     "attempted": 34977,
+     "failed": 430,
+     "value": 494900.67,
+     "lost_fees": 135.14,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 12,
+     "messages": 47,
+     "transfers": 1,
+     "vans": 60,
+     "self_help": 82,
+     "intervention_cost": 481.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 2,
+     "kyc_approved": 6,
+     "reports": 1,
+     "scam_reports": 2,
+     "float_out_rate": 0.0123,
+     "kyc_median_h": 17.7,
+     "fair": {
+      "gender:M": {
+       "attempted": 17309,
+       "failed": 161
+      },
+      "region:urban": {
+       "attempted": 29264,
+       "failed": 285
+      },
+      "gender:F": {
+       "attempted": 17668,
+       "failed": 269
+      },
+      "region:rural": {
+       "attempted": 5713,
+       "failed": 145
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      11.08,
+      9.5,
+      49.33,
+      31.5,
+      24.33,
+      3.42
+     ]
+    }
+   }
+  },
+  {
+   "n": 37,
+   "date": "2026-11-03",
+   "phase": "live",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 29700,
+     "failed": 123,
+     "value": 422933.28,
+     "lost_fees": 41.49,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 39,
+     "messages": 39,
+     "transfers": 0,
+     "vans": 16,
+     "self_help": 43,
+     "intervention_cost": 108.0,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 4,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0041,
+     "kyc_median_h": 360.5,
+     "fair": {
+      "gender:M": {
+       "attempted": 14623,
+       "failed": 52
+      },
+      "region:urban": {
+       "attempted": 24846,
+       "failed": 52
+      },
+      "gender:F": {
+       "attempted": 15077,
+       "failed": 71
+      },
+      "region:rural": {
+       "attempted": 4854,
+       "failed": 71
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      378.58,
+      379.42,
+      340.67,
+      342.5
+     ]
+    },
+    "afn": {
+     "attempted": 29700,
+     "failed": 64,
+     "value": 424059.37,
+     "lost_fees": 24.6,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 13,
+     "messages": 39,
+     "transfers": 0,
+     "vans": 23,
+     "self_help": 50,
+     "intervention_cost": 208.6,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 4,
+     "kyc_approved": 4,
+     "reports": 1,
+     "scam_reports": 2,
+     "float_out_rate": 0.0022,
+     "kyc_median_h": 6.4,
+     "fair": {
+      "gender:M": {
+       "attempted": 14623,
+       "failed": 36
+      },
+      "region:urban": {
+       "attempted": 24846,
+       "failed": 20
+      },
+      "gender:F": {
+       "attempted": 15077,
+       "failed": 28
+      },
+      "region:rural": {
+       "attempted": 4854,
+       "failed": 44
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      41.5,
+      6.17,
+      6.67,
+      3.0
+     ]
+    },
+    "rules": {
+     "attempted": 29700,
+     "failed": 64,
+     "value": 424059.37,
+     "lost_fees": 24.6,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 13,
+     "messages": 39,
+     "transfers": 0,
+     "vans": 23,
+     "self_help": 50,
+     "intervention_cost": 208.6,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 4,
+     "kyc_approved": 4,
+     "reports": 1,
+     "scam_reports": 2,
+     "float_out_rate": 0.0022,
+     "kyc_median_h": 6.4,
+     "fair": {
+      "gender:M": {
+       "attempted": 14623,
+       "failed": 36
+      },
+      "region:urban": {
+       "attempted": 24846,
+       "failed": 20
+      },
+      "gender:F": {
+       "attempted": 15077,
+       "failed": 28
+      },
+      "region:rural": {
+       "attempted": 4854,
+       "failed": 44
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      41.5,
+      6.17,
+      6.67,
+      3.0
+     ]
+    }
+   }
+  },
+  {
+   "n": 38,
+   "date": "2026-11-04",
+   "phase": "live",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 29707,
+     "failed": 157,
+     "value": 424573.47,
+     "lost_fees": 57.15,
+     "fraud_loss": 2490.0,
+     "fraud_ops": 9,
+     "fraud_blocked": 0,
+     "contacts": 50,
+     "messages": 50,
+     "transfers": 0,
+     "vans": 21,
+     "self_help": 58,
+     "intervention_cost": 141.75,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 4,
+     "kyc_approved": 3,
+     "reports": 0,
+     "float_out_rate": 0.0053,
+     "kyc_median_h": 355.9,
+     "fair": {
+      "gender:M": {
+       "attempted": 14716,
+       "failed": 89
+      },
+      "region:urban": {
+       "attempted": 25094,
+       "failed": 100
+      },
+      "gender:F": {
+       "attempted": 14991,
+       "failed": 68
+      },
+      "region:rural": {
+       "attempted": 4613,
+       "failed": 57
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      359.08,
+      355.92,
+      342.5
+     ]
+    },
+    "afn": {
+     "attempted": 29661,
+     "failed": 58,
+     "value": 426340.44,
+     "lost_fees": 20.51,
+     "fraud_loss": 1750.0,
+     "fraud_ops": 7,
+     "fraud_blocked": 0,
+     "contacts": 15,
+     "messages": 50,
+     "transfers": 0,
+     "vans": 33,
+     "self_help": 54,
+     "intervention_cost": 263.45,
+     "suspensions": 4,
+     "false_suspensions": 0,
+     "alerts": 1,
+     "weak_dropped": 4,
+     "kyc_received": 4,
+     "kyc_approved": 3,
+     "reports": 2,
+     "scam_reports": 2,
+     "float_out_rate": 0.002,
+     "kyc_median_h": 6.4,
+     "fair": {
+      "gender:M": {
+       "attempted": 14670,
+       "failed": 22
+      },
+      "region:urban": {
+       "attempted": 25094,
+       "failed": 36
+      },
+      "gender:F": {
+       "attempted": 14991,
+       "failed": 36
+      },
+      "region:rural": {
+       "attempted": 4567,
+       "failed": 22
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      9.5,
+      6.42,
+      1.92
+     ]
+    },
+    "rules": {
+     "attempted": 29667,
+     "failed": 58,
+     "value": 426434.99,
+     "lost_fees": 20.51,
+     "fraud_loss": 1750.0,
+     "fraud_ops": 7,
+     "fraud_blocked": 0,
+     "contacts": 15,
+     "messages": 50,
+     "transfers": 0,
+     "vans": 33,
+     "self_help": 54,
+     "intervention_cost": 263.45,
+     "suspensions": 4,
+     "false_suspensions": 0,
+     "alerts": 1,
+     "weak_dropped": 4,
+     "kyc_received": 4,
+     "kyc_approved": 3,
+     "reports": 2,
+     "scam_reports": 2,
+     "float_out_rate": 0.002,
+     "kyc_median_h": 6.4,
+     "fair": {
+      "gender:M": {
+       "attempted": 14676,
+       "failed": 22
+      },
+      "region:urban": {
+       "attempted": 25094,
+       "failed": 36
+      },
+      "gender:F": {
+       "attempted": 14991,
+       "failed": 36
+      },
+      "region:rural": {
+       "attempted": 4573,
+       "failed": 22
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      9.5,
+      6.42,
+      1.92
+     ]
+    }
+   }
+  },
+  {
+   "n": 39,
+   "date": "2026-11-05",
+   "phase": "live",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 29394,
+     "failed": 135,
+     "value": 420154.29,
+     "lost_fees": 49.01,
+     "fraud_loss": 3060.0,
+     "fraud_ops": 10,
+     "fraud_blocked": 0,
+     "contacts": 45,
+     "messages": 45,
+     "transfers": 0,
+     "vans": 23,
+     "self_help": 48,
+     "intervention_cost": 155.25,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 1,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0046,
+     "kyc_median_h": 325.6,
+     "fair": {
+      "gender:M": {
+       "attempted": 14359,
+       "failed": 85
+      },
+      "region:urban": {
+       "attempted": 24571,
+       "failed": 96
+      },
+      "gender:F": {
+       "attempted": 15035,
+       "failed": 50
+      },
+      "region:rural": {
+       "attempted": 4823,
+       "failed": 39
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      336.92,
+      338.17,
+      314.08,
+      314.25
+     ]
+    },
+    "afn": {
+     "attempted": 28777,
+     "failed": 107,
+     "value": 411727.13,
+     "lost_fees": 39.58,
+     "fraud_loss": 960.0,
+     "fraud_ops": 3,
+     "fraud_blocked": 0,
+     "contacts": 14,
+     "messages": 45,
+     "transfers": 0,
+     "vans": 31,
+     "self_help": 54,
+     "intervention_cost": 290.1,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 5,
+     "kyc_received": 1,
+     "kyc_approved": 1,
+     "reports": 1,
+     "scam_reports": 2,
+     "float_out_rate": 0.0037,
+     "kyc_median_h": 19.0,
+     "fair": {
+      "gender:M": {
+       "attempted": 13742,
+       "failed": 64
+      },
+      "region:urban": {
+       "attempted": 24571,
+       "failed": 71
+      },
+      "gender:F": {
+       "attempted": 15035,
+       "failed": 43
+      },
+      "region:rural": {
+       "attempted": 4206,
+       "failed": 36
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      19.0
+     ]
+    },
+    "rules": {
+     "attempted": 28777,
+     "failed": 107,
+     "value": 411727.13,
+     "lost_fees": 39.58,
+     "fraud_loss": 960.0,
+     "fraud_ops": 3,
+     "fraud_blocked": 0,
+     "contacts": 14,
+     "messages": 45,
+     "transfers": 0,
+     "vans": 31,
+     "self_help": 54,
+     "intervention_cost": 290.1,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 5,
+     "kyc_received": 1,
+     "kyc_approved": 1,
+     "reports": 1,
+     "scam_reports": 2,
+     "float_out_rate": 0.0037,
+     "kyc_median_h": 19.0,
+     "fair": {
+      "gender:M": {
+       "attempted": 13742,
+       "failed": 64
+      },
+      "region:urban": {
+       "attempted": 24571,
+       "failed": 71
+      },
+      "gender:F": {
+       "attempted": 15035,
+       "failed": 43
+      },
+      "region:rural": {
+       "attempted": 4206,
+       "failed": 36
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      19.0
+     ]
+    }
+   }
+  },
+  {
+   "n": 40,
+   "date": "2026-11-06",
+   "phase": "live",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 29723,
+     "failed": 111,
+     "value": 425623.53,
+     "lost_fees": 37.17,
+     "fraud_loss": 2160.0,
+     "fraud_ops": 6,
+     "fraud_blocked": 0,
+     "contacts": 52,
+     "messages": 52,
+     "transfers": 0,
+     "vans": 24,
+     "self_help": 58,
+     "intervention_cost": 162.0,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 1,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0037,
+     "kyc_median_h": 319.7,
+     "fair": {
+      "gender:M": {
+       "attempted": 14616,
+       "failed": 64
+      },
+      "region:urban": {
+       "attempted": 24857,
+       "failed": 70
+      },
+      "gender:F": {
+       "attempted": 15107,
+       "failed": 47
+      },
+      "region:rural": {
+       "attempted": 4866,
+       "failed": 41
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      714.83,
+      327.5,
+      311.92,
+      297.5
+     ]
+    },
+    "afn": {
+     "attempted": 29083,
+     "failed": 48,
+     "value": 417390.58,
+     "lost_fees": 15.97,
+     "fraud_loss": 430.0,
+     "fraud_ops": 1,
+     "fraud_blocked": 0,
+     "contacts": 13,
+     "messages": 52,
+     "transfers": 0,
+     "vans": 28,
+     "self_help": 55,
+     "intervention_cost": 189.0,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 5,
+     "kyc_received": 1,
+     "kyc_approved": 2,
+     "reports": 1,
+     "scam_reports": 2,
+     "float_out_rate": 0.0017,
+     "kyc_median_h": 6.5,
+     "fair": {
+      "gender:M": {
+       "attempted": 13976,
+       "failed": 34
+      },
+      "region:urban": {
+       "attempted": 24857,
+       "failed": 38
+      },
+      "gender:F": {
+       "attempted": 15107,
+       "failed": 14
+      },
+      "region:rural": {
+       "attempted": 4226,
+       "failed": 10
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      10.42,
+      2.58
+     ]
+    },
+    "rules": {
+     "attempted": 29083,
+     "failed": 48,
+     "value": 417390.58,
+     "lost_fees": 15.97,
+     "fraud_loss": 430.0,
+     "fraud_ops": 1,
+     "fraud_blocked": 0,
+     "contacts": 13,
+     "messages": 52,
+     "transfers": 0,
+     "vans": 28,
+     "self_help": 55,
+     "intervention_cost": 189.0,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 5,
+     "kyc_received": 1,
+     "kyc_approved": 2,
+     "reports": 1,
+     "scam_reports": 2,
+     "float_out_rate": 0.0017,
+     "kyc_median_h": 6.5,
+     "fair": {
+      "gender:M": {
+       "attempted": 13976,
+       "failed": 34
+      },
+      "region:urban": {
+       "attempted": 24857,
+       "failed": 38
+      },
+      "gender:F": {
+       "attempted": 15107,
+       "failed": 14
+      },
+      "region:rural": {
+       "attempted": 4226,
+       "failed": 10
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      10.42,
+      2.58
+     ]
+    }
+   }
+  },
+  {
+   "n": 41,
+   "date": "2026-11-07",
+   "phase": "live",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 32173,
+     "failed": 233,
+     "value": 457075.45,
+     "lost_fees": 82.69,
+     "fraud_loss": 3230.0,
+     "fraud_ops": 10,
+     "fraud_blocked": 0,
+     "contacts": 47,
+     "messages": 47,
+     "transfers": 0,
+     "vans": 17,
+     "self_help": 54,
+     "intervention_cost": 114.75,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 3,
+     "kyc_approved": 0,
+     "reports": 0,
+     "float_out_rate": 0.0072,
+     "kyc_median_h": null,
+     "fair": {
+      "gender:M": {
+       "attempted": 16077,
+       "failed": 148
+      },
+      "region:urban": {
+       "attempted": 27071,
+       "failed": 187
+      },
+      "gender:F": {
+       "attempted": 16096,
+       "failed": 85
+      },
+      "region:rural": {
+       "attempted": 5102,
+       "failed": 46
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": []
+    },
+    "afn": {
+     "attempted": 31466,
+     "failed": 106,
+     "value": 449500.43,
+     "lost_fees": 38.58,
+     "fraud_loss": 810.0,
+     "fraud_ops": 2,
+     "fraud_blocked": 0,
+     "contacts": 13,
+     "messages": 47,
+     "transfers": 1,
+     "vans": 37,
+     "self_help": 54,
+     "intervention_cost": 283.35,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 6,
+     "kyc_received": 3,
+     "kyc_approved": 0,
+     "reports": 1,
+     "scam_reports": 5,
+     "float_out_rate": 0.0034,
+     "kyc_median_h": null,
+     "fair": {
+      "gender:M": {
+       "attempted": 15370,
+       "failed": 41
+      },
+      "region:urban": {
+       "attempted": 27071,
+       "failed": 80
+      },
+      "gender:F": {
+       "attempted": 16096,
+       "failed": 65
+      },
+      "region:rural": {
+       "attempted": 4395,
+       "failed": 26
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": []
+    },
+    "rules": {
+     "attempted": 31466,
+     "failed": 106,
+     "value": 449500.43,
+     "lost_fees": 38.58,
+     "fraud_loss": 810.0,
+     "fraud_ops": 2,
+     "fraud_blocked": 0,
+     "contacts": 13,
+     "messages": 47,
+     "transfers": 1,
+     "vans": 37,
+     "self_help": 54,
+     "intervention_cost": 283.35,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 6,
+     "kyc_received": 3,
+     "kyc_approved": 0,
+     "reports": 1,
+     "scam_reports": 5,
+     "float_out_rate": 0.0034,
+     "kyc_median_h": null,
+     "fair": {
+      "gender:M": {
+       "attempted": 15370,
+       "failed": 41
+      },
+      "region:urban": {
+       "attempted": 27071,
+       "failed": 80
+      },
+      "gender:F": {
+       "attempted": 16096,
+       "failed": 65
+      },
+      "region:rural": {
+       "attempted": 4395,
+       "failed": 26
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": []
+    }
+   }
+  },
+  {
+   "n": 42,
+   "date": "2026-11-08",
+   "phase": "live",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 20481,
+     "failed": 9,
+     "value": 289981.15,
+     "lost_fees": 3.06,
+     "fraud_loss": 2050.0,
+     "fraud_ops": 8,
+     "fraud_blocked": 0,
+     "contacts": 45,
+     "messages": 45,
+     "transfers": 0,
+     "vans": 18,
+     "self_help": 20,
+     "intervention_cost": 121.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 5,
+     "kyc_approved": 0,
+     "reports": 0,
+     "float_out_rate": 0.0004,
+     "kyc_median_h": null,
+     "fair": {
+      "gender:M": {
+       "attempted": 10121,
+       "failed": 1
+      },
+      "region:urban": {
+       "attempted": 17198,
+       "failed": 4
+      },
+      "gender:F": {
+       "attempted": 10360,
+       "failed": 8
+      },
+      "region:rural": {
+       "attempted": 3283,
+       "failed": 5
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": []
+    },
+    "afn": {
+     "attempted": 20086,
+     "failed": 3,
+     "value": 284613.45,
+     "lost_fees": 1.84,
+     "fraud_loss": 830.0,
+     "fraud_ops": 4,
+     "fraud_blocked": 0,
+     "contacts": 18,
+     "messages": 45,
+     "transfers": 0,
+     "vans": 7,
+     "self_help": 16,
+     "intervention_cost": 67.05,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 5,
+     "kyc_approved": 6,
+     "reports": 1,
+     "scam_reports": 1,
+     "float_out_rate": 0.0001,
+     "kyc_median_h": 6.5,
+     "fair": {
+      "gender:M": {
+       "attempted": 9726,
+       "failed": 0
+      },
+      "region:urban": {
+       "attempted": 17198,
+       "failed": 3
+      },
+      "gender:F": {
+       "attempted": 10360,
+       "failed": 3
+      },
+      "region:rural": {
+       "attempted": 2888,
+       "failed": 0
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      11.75,
+      10.58,
+      9.67,
+      3.25,
+      1.67,
+      1.75
+     ]
+    },
+    "rules": {
+     "attempted": 20086,
+     "failed": 3,
+     "value": 284613.45,
+     "lost_fees": 1.84,
+     "fraud_loss": 830.0,
+     "fraud_ops": 4,
+     "fraud_blocked": 0,
+     "contacts": 18,
+     "messages": 45,
+     "transfers": 0,
+     "vans": 7,
+     "self_help": 16,
+     "intervention_cost": 67.05,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 5,
+     "kyc_approved": 6,
+     "reports": 1,
+     "scam_reports": 1,
+     "float_out_rate": 0.0001,
+     "kyc_median_h": 6.5,
+     "fair": {
+      "gender:M": {
+       "attempted": 9726,
+       "failed": 0
+      },
+      "region:urban": {
+       "attempted": 17198,
+       "failed": 3
+      },
+      "gender:F": {
+       "attempted": 10360,
+       "failed": 3
+      },
+      "region:rural": {
+       "attempted": 2888,
+       "failed": 0
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      11.75,
+      9.67,
+      10.58,
+      3.25,
+      1.67,
+      1.75
+     ]
+    }
+   }
+  },
+  {
+   "n": 43,
+   "date": "2026-11-09",
+   "phase": "live",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 30741,
+     "failed": 69,
+     "value": 435888.45,
+     "lost_fees": 26.35,
+     "fraud_loss": 180.0,
+     "fraud_ops": 1,
+     "fraud_blocked": 0,
+     "contacts": 46,
+     "messages": 46,
+     "transfers": 0,
+     "vans": 17,
+     "self_help": 33,
+     "intervention_cost": 114.75,
+     "suspensions": 6,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 1,
+     "kyc_approved": 3,
+     "reports": 0,
+     "float_out_rate": 0.0022,
+     "kyc_median_h": 359.2,
+     "fair": {
+      "gender:M": {
+       "attempted": 15114,
+       "failed": 33
+      },
+      "region:urban": {
+       "attempted": 26287,
+       "failed": 31
+      },
+      "gender:F": {
+       "attempted": 15627,
+       "failed": 36
+      },
+      "region:rural": {
+       "attempted": 4454,
+       "failed": 38
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      359.42,
+      359.0,
+      359.25
+     ]
+    },
+    "afn": {
+     "attempted": 30585,
+     "failed": 62,
+     "value": 433845.85,
+     "lost_fees": 21.64,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 12,
+     "messages": 46,
+     "transfers": 5,
+     "vans": 26,
+     "self_help": 48,
+     "intervention_cost": 191.35,
+     "suspensions": 2,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 1,
+     "kyc_approved": 3,
+     "reports": 1,
+     "scam_reports": 4,
+     "float_out_rate": 0.002,
+     "kyc_median_h": 11.1,
+     "fair": {
+      "gender:M": {
+       "attempted": 14958,
+       "failed": 15
+      },
+      "region:urban": {
+       "attempted": 26287,
+       "failed": 25
+      },
+      "gender:F": {
+       "attempted": 15627,
+       "failed": 47
+      },
+      "region:rural": {
+       "attempted": 4298,
+       "failed": 37
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      11.5,
+      11.08,
+      3.33
+     ]
+    },
+    "rules": {
+     "attempted": 30585,
+     "failed": 62,
+     "value": 433845.85,
+     "lost_fees": 21.64,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 12,
+     "messages": 46,
+     "transfers": 5,
+     "vans": 26,
+     "self_help": 48,
+     "intervention_cost": 191.35,
+     "suspensions": 2,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 1,
+     "kyc_approved": 3,
+     "reports": 1,
+     "scam_reports": 4,
+     "float_out_rate": 0.002,
+     "kyc_median_h": 11.1,
+     "fair": {
+      "gender:M": {
+       "attempted": 14958,
+       "failed": 15
+      },
+      "region:urban": {
+       "attempted": 26287,
+       "failed": 25
+      },
+      "gender:F": {
+       "attempted": 15627,
+       "failed": 47
+      },
+      "region:rural": {
+       "attempted": 4298,
+       "failed": 37
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      11.5,
+      11.08,
+      3.33
+     ]
+    }
+   }
+  },
+  {
+   "n": 44,
+   "date": "2026-11-10",
+   "phase": "live",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 28685,
+     "failed": 94,
+     "value": 411256.72,
+     "lost_fees": 34.07,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 47,
+     "messages": 47,
+     "transfers": 0,
+     "vans": 16,
+     "self_help": 41,
+     "intervention_cost": 108.0,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 1,
+     "kyc_approved": 3,
+     "reports": 0,
+     "float_out_rate": 0.0033,
+     "kyc_median_h": 340.7,
+     "fair": {
+      "gender:M": {
+       "attempted": 13960,
+       "failed": 44
+      },
+      "region:urban": {
+       "attempted": 24759,
+       "failed": 49
+      },
+      "gender:F": {
+       "attempted": 14725,
+       "failed": 50
+      },
+      "region:rural": {
+       "attempted": 3926,
+       "failed": 45
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      352.0,
+      340.67,
+      338.67
+     ]
+    },
+    "afn": {
+     "attempted": 28685,
+     "failed": 30,
+     "value": 412754.72,
+     "lost_fees": 11.6,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 15,
+     "messages": 47,
+     "transfers": 1,
+     "vans": 28,
+     "self_help": 40,
+     "intervention_cost": 189.61,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 1,
+     "kyc_approved": 1,
+     "reports": 1,
+     "scam_reports": 3,
+     "float_out_rate": 0.001,
+     "kyc_median_h": 4.3,
+     "fair": {
+      "gender:M": {
+       "attempted": 13960,
+       "failed": 6
+      },
+      "region:urban": {
+       "attempted": 24759,
+       "failed": 8
+      },
+      "gender:F": {
+       "attempted": 14725,
+       "failed": 24
+      },
+      "region:rural": {
+       "attempted": 3926,
+       "failed": 22
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      4.33
+     ]
+    },
+    "rules": {
+     "attempted": 28685,
+     "failed": 30,
+     "value": 412754.72,
+     "lost_fees": 11.6,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 15,
+     "messages": 47,
+     "transfers": 1,
+     "vans": 28,
+     "self_help": 40,
+     "intervention_cost": 189.61,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 1,
+     "kyc_approved": 1,
+     "reports": 1,
+     "scam_reports": 3,
+     "float_out_rate": 0.001,
+     "kyc_median_h": 4.3,
+     "fair": {
+      "gender:M": {
+       "attempted": 13960,
+       "failed": 6
+      },
+      "region:urban": {
+       "attempted": 24759,
+       "failed": 8
+      },
+      "gender:F": {
+       "attempted": 14725,
+       "failed": 24
+      },
+      "region:rural": {
+       "attempted": 3926,
+       "failed": 22
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      4.33
+     ]
+    }
+   }
+  },
+  {
+   "n": 45,
+   "date": "2026-11-11",
+   "phase": "live",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 28771,
+     "failed": 178,
+     "value": 408889.68,
+     "lost_fees": 58.53,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 44,
+     "messages": 44,
+     "transfers": 0,
+     "vans": 24,
+     "self_help": 53,
+     "intervention_cost": 162.0,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 1,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0062,
+     "kyc_median_h": 322.4,
+     "fair": {
+      "gender:M": {
+       "attempted": 13973,
+       "failed": 82
+      },
+      "region:urban": {
+       "attempted": 24967,
+       "failed": 100
+      },
+      "gender:F": {
+       "attempted": 14798,
+       "failed": 96
+      },
+      "region:rural": {
+       "attempted": 3804,
+       "failed": 78
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      332.08,
+      333.17,
+      312.33,
+      312.75
+     ]
+    },
+    "afn": {
+     "attempted": 29382,
+     "failed": 62,
+     "value": 420138.67,
+     "lost_fees": 20.17,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 11,
+     "messages": 44,
+     "transfers": 1,
+     "vans": 27,
+     "self_help": 55,
+     "intervention_cost": 195.58,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 1,
+     "kyc_approved": 1,
+     "reports": 1,
+     "scam_reports": 1,
+     "float_out_rate": 0.0021,
+     "kyc_median_h": 5.8,
+     "fair": {
+      "gender:M": {
+       "attempted": 14584,
+       "failed": 35
+      },
+      "region:urban": {
+       "attempted": 24967,
+       "failed": 48
+      },
+      "gender:F": {
+       "attempted": 14798,
+       "failed": 27
+      },
+      "region:rural": {
+       "attempted": 4415,
+       "failed": 14
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      5.83
+     ]
+    },
+    "rules": {
+     "attempted": 29382,
+     "failed": 62,
+     "value": 420138.67,
+     "lost_fees": 20.17,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 11,
+     "messages": 44,
+     "transfers": 1,
+     "vans": 27,
+     "self_help": 55,
+     "intervention_cost": 195.58,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 1,
+     "kyc_approved": 1,
+     "reports": 1,
+     "scam_reports": 1,
+     "float_out_rate": 0.0021,
+     "kyc_median_h": 5.8,
+     "fair": {
+      "gender:M": {
+       "attempted": 14584,
+       "failed": 35
+      },
+      "region:urban": {
+       "attempted": 24967,
+       "failed": 48
+      },
+      "gender:F": {
+       "attempted": 14798,
+       "failed": 27
+      },
+      "region:rural": {
+       "attempted": 4415,
+       "failed": 14
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      5.83
+     ]
+    }
+   }
+  },
+  {
+   "n": 46,
+   "date": "2026-11-12",
+   "phase": "live",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 28564,
+     "failed": 109,
+     "value": 411058.58,
+     "lost_fees": 40.22,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 53,
+     "messages": 53,
+     "transfers": 0,
+     "vans": 21,
+     "self_help": 55,
+     "intervention_cost": 141.75,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 1,
+     "kyc_approved": 3,
+     "reports": 0,
+     "float_out_rate": 0.0038,
+     "kyc_median_h": 312.4,
+     "fair": {
+      "gender:M": {
+       "attempted": 13737,
+       "failed": 28
+      },
+      "region:urban": {
+       "attempted": 24527,
+       "failed": 82
+      },
+      "gender:F": {
+       "attempted": 14827,
+       "failed": 81
+      },
+      "region:rural": {
+       "attempted": 4037,
+       "failed": 27
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      312.42,
+      310.75,
+      715.17
+     ]
+    },
+    "afn": {
+     "attempted": 29158,
+     "failed": 43,
+     "value": 421523.41,
+     "lost_fees": 11.87,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 20,
+     "messages": 53,
+     "transfers": 0,
+     "vans": 31,
+     "self_help": 49,
+     "intervention_cost": 243.9,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 1,
+     "kyc_approved": 1,
+     "reports": 1,
+     "scam_reports": 1,
+     "float_out_rate": 0.0015,
+     "kyc_median_h": 1.3,
+     "fair": {
+      "gender:M": {
+       "attempted": 14331,
+       "failed": 9
+      },
+      "region:urban": {
+       "attempted": 24527,
+       "failed": 40
+      },
+      "gender:F": {
+       "attempted": 14827,
+       "failed": 34
+      },
+      "region:rural": {
+       "attempted": 4631,
+       "failed": 3
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      1.33
+     ]
+    },
+    "rules": {
+     "attempted": 29158,
+     "failed": 43,
+     "value": 421523.41,
+     "lost_fees": 11.87,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 20,
+     "messages": 53,
+     "transfers": 0,
+     "vans": 31,
+     "self_help": 49,
+     "intervention_cost": 243.9,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 1,
+     "kyc_approved": 1,
+     "reports": 1,
+     "scam_reports": 1,
+     "float_out_rate": 0.0015,
+     "kyc_median_h": 1.3,
+     "fair": {
+      "gender:M": {
+       "attempted": 14331,
+       "failed": 9
+      },
+      "region:urban": {
+       "attempted": 24527,
+       "failed": 40
+      },
+      "gender:F": {
+       "attempted": 14827,
+       "failed": 34
+      },
+      "region:rural": {
+       "attempted": 4631,
+       "failed": 3
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      1.33
+     ]
+    }
+   }
+  },
+  {
+   "n": 47,
+   "date": "2026-11-13",
+   "phase": "live",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 28514,
+     "failed": 122,
+     "value": 408793.36,
+     "lost_fees": 38.94,
+     "fraud_loss": 5210.0,
+     "fraud_ops": 8,
+     "fraud_blocked": 0,
+     "contacts": 46,
+     "messages": 46,
+     "transfers": 0,
+     "vans": 18,
+     "self_help": 38,
+     "intervention_cost": 121.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 6,
+     "kyc_approved": 3,
+     "reports": 0,
+     "float_out_rate": 0.0043,
+     "kyc_median_h": 314.2,
+     "fair": {
+      "gender:M": {
+       "attempted": 13850,
+       "failed": 51
+      },
+      "region:urban": {
+       "attempted": 24516,
+       "failed": 88
+      },
+      "gender:F": {
+       "attempted": 14664,
+       "failed": 71
+      },
+      "region:rural": {
+       "attempted": 3998,
+       "failed": 34
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      314.17,
+      315.33,
+      312.17
+     ]
+    },
+    "afn": {
+     "attempted": 28756,
+     "failed": 79,
+     "value": 412690.86,
+     "lost_fees": 26.71,
+     "fraud_loss": 4520.0,
+     "fraud_ops": 7,
+     "fraud_blocked": 1,
+     "contacts": 15,
+     "messages": 46,
+     "transfers": 1,
+     "vans": 32,
+     "self_help": 43,
+     "intervention_cost": 258.95,
+     "suspensions": 4,
+     "false_suspensions": 0,
+     "alerts": 1,
+     "weak_dropped": 4,
+     "kyc_received": 6,
+     "kyc_approved": 4,
+     "reports": 2,
+     "scam_reports": 2,
+     "float_out_rate": 0.0027,
+     "kyc_median_h": 2.2,
+     "fair": {
+      "gender:M": {
+       "attempted": 14396,
+       "failed": 31
+      },
+      "region:urban": {
+       "attempted": 24152,
+       "failed": 58
+      },
+      "gender:F": {
+       "attempted": 14360,
+       "failed": 48
+      },
+      "region:rural": {
+       "attempted": 4604,
+       "failed": 21
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      0.83,
+      1.75,
+      2.67,
+      4.92
+     ]
+    },
+    "rules": {
+     "attempted": 28764,
+     "failed": 79,
+     "value": 412775.83,
+     "lost_fees": 26.71,
+     "fraud_loss": 4520.0,
+     "fraud_ops": 7,
+     "fraud_blocked": 1,
+     "contacts": 15,
+     "messages": 46,
+     "transfers": 1,
+     "vans": 32,
+     "self_help": 43,
+     "intervention_cost": 258.95,
+     "suspensions": 4,
+     "false_suspensions": 0,
+     "alerts": 1,
+     "weak_dropped": 4,
+     "kyc_received": 6,
+     "kyc_approved": 4,
+     "reports": 2,
+     "scam_reports": 2,
+     "float_out_rate": 0.0027,
+     "kyc_median_h": 2.2,
+     "fair": {
+      "gender:M": {
+       "attempted": 14397,
+       "failed": 31
+      },
+      "region:urban": {
+       "attempted": 24160,
+       "failed": 58
+      },
+      "gender:F": {
+       "attempted": 14367,
+       "failed": 48
+      },
+      "region:rural": {
+       "attempted": 4604,
+       "failed": 21
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      0.83,
+      1.75,
+      2.67,
+      4.92
+     ]
+    }
+   }
+  },
+  {
+   "n": 48,
+   "date": "2026-11-14",
+   "phase": "live",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 31110,
+     "failed": 230,
+     "value": 439798.95,
+     "lost_fees": 74.19,
+     "fraud_loss": 3660.0,
+     "fraud_ops": 6,
+     "fraud_blocked": 0,
+     "contacts": 53,
+     "messages": 53,
+     "transfers": 0,
+     "vans": 19,
+     "self_help": 52,
+     "intervention_cost": 128.25,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 3,
+     "kyc_approved": 0,
+     "reports": 0,
+     "float_out_rate": 0.0074,
+     "kyc_median_h": null,
+     "fair": {
+      "gender:M": {
+       "attempted": 15346,
+       "failed": 82
+      },
+      "region:urban": {
+       "attempted": 26835,
+       "failed": 200
+      },
+      "gender:F": {
+       "attempted": 15764,
+       "failed": 148
+      },
+      "region:rural": {
+       "attempted": 4275,
+       "failed": 30
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": []
+    },
+    "afn": {
+     "attempted": 31119,
+     "failed": 82,
+     "value": 442709.78,
+     "lost_fees": 28.73,
+     "fraud_loss": 710.0,
+     "fraud_ops": 2,
+     "fraud_blocked": 0,
+     "contacts": 19,
+     "messages": 53,
+     "transfers": 0,
+     "vans": 33,
+     "self_help": 54,
+     "intervention_cost": 279.4,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 3,
+     "kyc_approved": 3,
+     "reports": 1,
+     "scam_reports": 3,
+     "float_out_rate": 0.0026,
+     "kyc_median_h": 6.3,
+     "fair": {
+      "gender:M": {
+       "attempted": 15908,
+       "failed": 14
+      },
+      "region:urban": {
+       "attempted": 26171,
+       "failed": 67
+      },
+      "gender:F": {
+       "attempted": 15211,
+       "failed": 68
+      },
+      "region:rural": {
+       "attempted": 4948,
+       "failed": 15
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      9.58,
+      2.5,
+      6.33
+     ]
+    },
+    "rules": {
+     "attempted": 31119,
+     "failed": 82,
+     "value": 442709.78,
+     "lost_fees": 28.73,
+     "fraud_loss": 710.0,
+     "fraud_ops": 2,
+     "fraud_blocked": 0,
+     "contacts": 19,
+     "messages": 53,
+     "transfers": 0,
+     "vans": 33,
+     "self_help": 54,
+     "intervention_cost": 279.4,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 3,
+     "kyc_approved": 3,
+     "reports": 1,
+     "scam_reports": 3,
+     "float_out_rate": 0.0026,
+     "kyc_median_h": 6.3,
+     "fair": {
+      "gender:M": {
+       "attempted": 15908,
+       "failed": 14
+      },
+      "region:urban": {
+       "attempted": 26171,
+       "failed": 67
+      },
+      "gender:F": {
+       "attempted": 15211,
+       "failed": 68
+      },
+      "region:rural": {
+       "attempted": 4948,
+       "failed": 15
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      9.58,
+      2.5,
+      6.33
+     ]
+    }
+   }
+  },
+  {
+   "n": 49,
+   "date": "2026-11-15",
+   "phase": "live",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 19891,
+     "failed": 51,
+     "value": 284593.3,
+     "lost_fees": 17.96,
+     "fraud_loss": 4340.0,
+     "fraud_ops": 7,
+     "fraud_blocked": 0,
+     "contacts": 49,
+     "messages": 49,
+     "transfers": 0,
+     "vans": 20,
+     "self_help": 26,
+     "intervention_cost": 135.0,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 4,
+     "kyc_approved": 0,
+     "reports": 0,
+     "float_out_rate": 0.0026,
+     "kyc_median_h": null,
+     "fair": {
+      "gender:M": {
+       "attempted": 9678,
+       "failed": 20
+      },
+      "region:urban": {
+       "attempted": 17129,
+       "failed": 29
+      },
+      "gender:F": {
+       "attempted": 10213,
+       "failed": 31
+      },
+      "region:rural": {
+       "attempted": 2762,
+       "failed": 22
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": []
+    },
+    "afn": {
+     "attempted": 19929,
+     "failed": 17,
+     "value": 285573.23,
+     "lost_fees": 8.06,
+     "fraud_loss": 1520.0,
+     "fraud_ops": 3,
+     "fraud_blocked": 0,
+     "contacts": 14,
+     "messages": 49,
+     "transfers": 0,
+     "vans": 21,
+     "self_help": 30,
+     "intervention_cost": 154.4,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 4,
+     "kyc_approved": 3,
+     "reports": 1,
+     "scam_reports": 1,
+     "float_out_rate": 0.0009,
+     "kyc_median_h": 4.7,
+     "fair": {
+      "gender:M": {
+       "attempted": 10059,
+       "failed": 16
+      },
+      "region:urban": {
+       "attempted": 16712,
+       "failed": 4
+      },
+      "gender:F": {
+       "attempted": 9870,
+       "failed": 1
+      },
+      "region:rural": {
+       "attempted": 3217,
+       "failed": 13
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      1.25,
+      6.08,
+      4.67
+     ]
+    },
+    "rules": {
+     "attempted": 19929,
+     "failed": 17,
+     "value": 285573.23,
+     "lost_fees": 8.06,
+     "fraud_loss": 1520.0,
+     "fraud_ops": 3,
+     "fraud_blocked": 0,
+     "contacts": 14,
+     "messages": 49,
+     "transfers": 0,
+     "vans": 21,
+     "self_help": 30,
+     "intervention_cost": 154.4,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 4,
+     "kyc_approved": 3,
+     "reports": 1,
+     "scam_reports": 1,
+     "float_out_rate": 0.0009,
+     "kyc_median_h": 4.7,
+     "fair": {
+      "gender:M": {
+       "attempted": 10059,
+       "failed": 16
+      },
+      "region:urban": {
+       "attempted": 16712,
+       "failed": 4
+      },
+      "gender:F": {
+       "attempted": 9870,
+       "failed": 1
+      },
+      "region:rural": {
+       "attempted": 3217,
+       "failed": 13
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      1.25,
+      6.08,
+      4.67
+     ]
+    }
+   }
+  },
+  {
+   "n": 50,
+   "date": "2026-11-16",
+   "phase": "live",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 30509,
+     "failed": 80,
+     "value": 433638.24,
+     "lost_fees": 23.35,
+     "fraud_loss": 3080.0,
+     "fraud_ops": 5,
+     "fraud_blocked": 0,
+     "contacts": 43,
+     "messages": 43,
+     "transfers": 0,
+     "vans": 16,
+     "self_help": 37,
+     "intervention_cost": 108.0,
+     "suspensions": 6,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 6,
+     "kyc_approved": 3,
+     "reports": 0,
+     "float_out_rate": 0.0026,
+     "kyc_median_h": 365.2,
+     "fair": {
+      "gender:M": {
+       "attempted": 15400,
+       "failed": 34
+      },
+      "region:urban": {
+       "attempted": 25411,
+       "failed": 53
+      },
+      "gender:F": {
+       "attempted": 15109,
+       "failed": 46
+      },
+      "region:rural": {
+       "attempted": 5098,
+       "failed": 27
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      363.5,
+      365.25,
+      366.67
+     ]
+    },
+    "afn": {
+     "attempted": 30322,
+     "failed": 71,
+     "value": 431301.39,
+     "lost_fees": 18.42,
+     "fraud_loss": 1530.0,
+     "fraud_ops": 2,
+     "fraud_blocked": 0,
+     "contacts": 12,
+     "messages": 43,
+     "transfers": 5,
+     "vans": 21,
+     "self_help": 51,
+     "intervention_cost": 157.52,
+     "suspensions": 2,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 6,
+     "kyc_approved": 7,
+     "reports": 1,
+     "scam_reports": 2,
+     "float_out_rate": 0.0023,
+     "kyc_median_h": 6.5,
+     "fair": {
+      "gender:M": {
+       "attempted": 15352,
+       "failed": 22
+      },
+      "region:urban": {
+       "attempted": 25224,
+       "failed": 34
+      },
+      "gender:F": {
+       "attempted": 14970,
+       "failed": 49
+      },
+      "region:rural": {
+       "attempted": 5098,
+       "failed": 37
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      14.33,
+      38.42,
+      65.0,
+      2.5,
+      6.5,
+      5.83,
+      6.25
+     ]
+    },
+    "rules": {
+     "attempted": 30322,
+     "failed": 71,
+     "value": 431301.39,
+     "lost_fees": 18.42,
+     "fraud_loss": 1530.0,
+     "fraud_ops": 2,
+     "fraud_blocked": 0,
+     "contacts": 12,
+     "messages": 43,
+     "transfers": 5,
+     "vans": 21,
+     "self_help": 51,
+     "intervention_cost": 157.52,
+     "suspensions": 2,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 6,
+     "kyc_approved": 7,
+     "reports": 1,
+     "scam_reports": 2,
+     "float_out_rate": 0.0023,
+     "kyc_median_h": 6.5,
+     "fair": {
+      "gender:M": {
+       "attempted": 15352,
+       "failed": 22
+      },
+      "region:urban": {
+       "attempted": 25224,
+       "failed": 34
+      },
+      "gender:F": {
+       "attempted": 14970,
+       "failed": 49
+      },
+      "region:rural": {
+       "attempted": 5098,
+       "failed": 37
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      38.42,
+      14.33,
+      65.0,
+      2.5,
+      6.5,
+      5.83,
+      6.25
+     ]
+    }
+   }
+  },
+  {
+   "n": 51,
+   "date": "2026-11-17",
+   "phase": "live",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 28873,
+     "failed": 191,
+     "value": 407131.37,
+     "lost_fees": 77.97,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 41,
+     "messages": 41,
+     "transfers": 0,
+     "vans": 15,
+     "self_help": 42,
+     "intervention_cost": 101.25,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 0,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0066,
+     "kyc_median_h": 387.2,
+     "fair": {
+      "gender:M": {
+       "attempted": 14969,
+       "failed": 76
+      },
+      "region:urban": {
+       "attempted": 23959,
+       "failed": 128
+      },
+      "gender:F": {
+       "attempted": 13904,
+       "failed": 115
+      },
+      "region:rural": {
+       "attempted": 4914,
+       "failed": 63
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      384.33,
+      792.08,
+      387.17,
+      387.33
+     ]
+    },
+    "afn": {
+     "attempted": 28873,
+     "failed": 119,
+     "value": 409520.18,
+     "lost_fees": 42.14,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 12,
+     "messages": 41,
+     "transfers": 0,
+     "vans": 26,
+     "self_help": 53,
+     "intervention_cost": 194.75,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 0,
+     "kyc_approved": 1,
+     "reports": 1,
+     "scam_reports": 3,
+     "float_out_rate": 0.0041,
+     "kyc_median_h": 9.1,
+     "fair": {
+      "gender:M": {
+       "attempted": 14969,
+       "failed": 43
+      },
+      "region:urban": {
+       "attempted": 23959,
+       "failed": 57
+      },
+      "gender:F": {
+       "attempted": 13904,
+       "failed": 76
+      },
+      "region:rural": {
+       "attempted": 4914,
+       "failed": 62
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      9.08
+     ]
+    },
+    "rules": {
+     "attempted": 28873,
+     "failed": 119,
+     "value": 409520.18,
+     "lost_fees": 42.14,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 12,
+     "messages": 41,
+     "transfers": 0,
+     "vans": 26,
+     "self_help": 53,
+     "intervention_cost": 194.75,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 0,
+     "kyc_approved": 1,
+     "reports": 1,
+     "scam_reports": 3,
+     "float_out_rate": 0.0041,
+     "kyc_median_h": 9.1,
+     "fair": {
+      "gender:M": {
+       "attempted": 14969,
+       "failed": 43
+      },
+      "region:urban": {
+       "attempted": 23959,
+       "failed": 57
+      },
+      "gender:F": {
+       "attempted": 13904,
+       "failed": 76
+      },
+      "region:rural": {
+       "attempted": 4914,
+       "failed": 62
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      9.08
+     ]
+    }
+   }
+  },
+  {
+   "n": 52,
+   "date": "2026-11-18",
+   "phase": "live",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 28857,
+     "failed": 153,
+     "value": 413364.12,
+     "lost_fees": 50.82,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 33,
+     "messages": 33,
+     "transfers": 0,
+     "vans": 21,
+     "self_help": 45,
+     "intervention_cost": 141.75,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 12,
+     "kyc_approved": 3,
+     "reports": 0,
+     "float_out_rate": 0.0053,
+     "kyc_median_h": 403.5,
+     "fair": {
+      "gender:M": {
+       "attempted": 14674,
+       "failed": 75
+      },
+      "region:urban": {
+       "attempted": 24139,
+       "failed": 108
+      },
+      "gender:F": {
+       "attempted": 14183,
+       "failed": 78
+      },
+      "region:rural": {
+       "attempted": 4718,
+       "failed": 45
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      404.33,
+      403.5,
+      403.08
+     ]
+    },
+    "afn": {
+     "attempted": 28857,
+     "failed": 36,
+     "value": 415808.82,
+     "lost_fees": 14.15,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 8,
+     "messages": 33,
+     "transfers": 0,
+     "vans": 25,
+     "self_help": 46,
+     "intervention_cost": 215.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 12,
+     "kyc_approved": 8,
+     "reports": 1,
+     "scam_reports": 1,
+     "float_out_rate": 0.0012,
+     "kyc_median_h": 3.1,
+     "fair": {
+      "gender:M": {
+       "attempted": 14674,
+       "failed": 24
+      },
+      "region:urban": {
+       "attempted": 24139,
+       "failed": 16
+      },
+      "gender:F": {
+       "attempted": 14183,
+       "failed": 12
+      },
+      "region:rural": {
+       "attempted": 4718,
+       "failed": 20
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      2.42,
+      2.75,
+      3.25,
+      2.42,
+      3.0,
+      6.5,
+      10.17,
+      5.58
+     ]
+    },
+    "rules": {
+     "attempted": 28857,
+     "failed": 36,
+     "value": 415808.82,
+     "lost_fees": 14.15,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 8,
+     "messages": 33,
+     "transfers": 0,
+     "vans": 25,
+     "self_help": 46,
+     "intervention_cost": 215.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 12,
+     "kyc_approved": 8,
+     "reports": 1,
+     "scam_reports": 1,
+     "float_out_rate": 0.0012,
+     "kyc_median_h": 3.1,
+     "fair": {
+      "gender:M": {
+       "attempted": 14674,
+       "failed": 24
+      },
+      "region:urban": {
+       "attempted": 24139,
+       "failed": 16
+      },
+      "gender:F": {
+       "attempted": 14183,
+       "failed": 12
+      },
+      "region:rural": {
+       "attempted": 4718,
+       "failed": 20
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      2.42,
+      2.75,
+      3.25,
+      2.42,
+      3.0,
+      10.17,
+      6.5,
+      5.58
+     ]
+    }
+   }
+  },
+  {
+   "n": 53,
+   "date": "2026-11-19",
+   "phase": "live",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 28263,
+     "failed": 175,
+     "value": 400821.46,
+     "lost_fees": 61.07,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 44,
+     "messages": 44,
+     "transfers": 0,
+     "vans": 16,
+     "self_help": 45,
+     "intervention_cost": 108.0,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 1,
+     "kyc_approved": 3,
+     "reports": 0,
+     "float_out_rate": 0.0062,
+     "kyc_median_h": 402.6,
+     "fair": {
+      "gender:M": {
+       "attempted": 14450,
+       "failed": 122
+      },
+      "region:urban": {
+       "attempted": 23569,
+       "failed": 109
+      },
+      "gender:F": {
+       "attempted": 13813,
+       "failed": 53
+      },
+      "region:rural": {
+       "attempted": 4694,
+       "failed": 66
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      421.5,
+      402.58,
+      391.58
+     ]
+    },
+    "afn": {
+     "attempted": 28263,
+     "failed": 78,
+     "value": 403017.61,
+     "lost_fees": 28.13,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 6,
+     "messages": 44,
+     "transfers": 0,
+     "vans": 34,
+     "self_help": 41,
+     "intervention_cost": 278.45,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 1,
+     "kyc_approved": 3,
+     "reports": 1,
+     "scam_reports": 1,
+     "float_out_rate": 0.0028,
+     "kyc_median_h": 17.7,
+     "fair": {
+      "gender:M": {
+       "attempted": 14450,
+       "failed": 39
+      },
+      "region:urban": {
+       "attempted": 23569,
+       "failed": 36
+      },
+      "gender:F": {
+       "attempted": 13813,
+       "failed": 39
+      },
+      "region:rural": {
+       "attempted": 4694,
+       "failed": 42
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      16.92,
+      18.75,
+      17.67
+     ]
+    },
+    "rules": {
+     "attempted": 28263,
+     "failed": 78,
+     "value": 403017.61,
+     "lost_fees": 28.13,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 6,
+     "messages": 44,
+     "transfers": 0,
+     "vans": 34,
+     "self_help": 41,
+     "intervention_cost": 278.45,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 1,
+     "kyc_approved": 3,
+     "reports": 1,
+     "scam_reports": 1,
+     "float_out_rate": 0.0028,
+     "kyc_median_h": 17.7,
+     "fair": {
+      "gender:M": {
+       "attempted": 14450,
+       "failed": 39
+      },
+      "region:urban": {
+       "attempted": 23569,
+       "failed": 36
+      },
+      "gender:F": {
+       "attempted": 13813,
+       "failed": 39
+      },
+      "region:rural": {
+       "attempted": 4694,
+       "failed": 42
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      16.92,
+      18.75,
+      17.67
+     ]
+    }
+   }
+  },
+  {
+   "n": 54,
+   "date": "2026-11-20",
+   "phase": "live",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 28506,
+     "failed": 177,
+     "value": 402428.82,
+     "lost_fees": 59.9,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 37,
+     "messages": 37,
+     "transfers": 0,
+     "vans": 14,
+     "self_help": 46,
+     "intervention_cost": 94.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 4,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0062,
+     "kyc_median_h": 404.3,
+     "fair": {
+      "gender:M": {
+       "attempted": 14453,
+       "failed": 81
+      },
+      "region:urban": {
+       "attempted": 23648,
+       "failed": 132
+      },
+      "gender:F": {
+       "attempted": 14053,
+       "failed": 96
+      },
+      "region:rural": {
+       "attempted": 4858,
+       "failed": 45
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      409.5,
+      407.17,
+      401.5,
+      392.58
+     ]
+    },
+    "afn": {
+     "attempted": 29143,
+     "failed": 40,
+     "value": 414741.84,
+     "lost_fees": 10.88,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 15,
+     "messages": 37,
+     "transfers": 3,
+     "vans": 28,
+     "self_help": 55,
+     "intervention_cost": 244.7,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 4,
+     "kyc_approved": 5,
+     "reports": 1,
+     "scam_reports": 1,
+     "float_out_rate": 0.0014,
+     "kyc_median_h": 6.2,
+     "fair": {
+      "gender:M": {
+       "attempted": 14566,
+       "failed": 14
+      },
+      "region:urban": {
+       "attempted": 24285,
+       "failed": 40
+      },
+      "gender:F": {
+       "attempted": 14577,
+       "failed": 26
+      },
+      "region:rural": {
+       "attempted": 4858,
+       "failed": 0
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      33.42,
+      18.92,
+      4.5,
+      6.25,
+      2.33
+     ]
+    },
+    "rules": {
+     "attempted": 29143,
+     "failed": 40,
+     "value": 414741.84,
+     "lost_fees": 10.88,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 15,
+     "messages": 37,
+     "transfers": 3,
+     "vans": 28,
+     "self_help": 55,
+     "intervention_cost": 244.7,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 4,
+     "kyc_approved": 5,
+     "reports": 1,
+     "scam_reports": 1,
+     "float_out_rate": 0.0014,
+     "kyc_median_h": 6.2,
+     "fair": {
+      "gender:M": {
+       "attempted": 14566,
+       "failed": 14
+      },
+      "region:urban": {
+       "attempted": 24285,
+       "failed": 40
+      },
+      "gender:F": {
+       "attempted": 14577,
+       "failed": 26
+      },
+      "region:rural": {
+       "attempted": 4858,
+       "failed": 0
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      33.42,
+      18.92,
+      4.5,
+      6.25,
+      2.33
+     ]
+    }
+   }
+  },
+  {
+   "n": 55,
+   "date": "2026-11-21",
+   "phase": "live",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 31432,
+     "failed": 300,
+     "value": 448359.79,
+     "lost_fees": 99.76,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 36,
+     "messages": 36,
+     "transfers": 0,
+     "vans": 18,
+     "self_help": 53,
+     "intervention_cost": 121.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 3,
+     "kyc_approved": 0,
+     "reports": 0,
+     "float_out_rate": 0.0095,
+     "kyc_median_h": null,
+     "fair": {
+      "gender:M": {
+       "attempted": 15835,
+       "failed": 156
+      },
+      "region:urban": {
+       "attempted": 26183,
+       "failed": 178
+      },
+      "gender:F": {
+       "attempted": 15597,
+       "failed": 144
+      },
+      "region:rural": {
+       "attempted": 5249,
+       "failed": 122
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": []
+    },
+    "afn": {
+     "attempted": 32106,
+     "failed": 139,
+     "value": 462029.31,
+     "lost_fees": 44.28,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 12,
+     "messages": 36,
+     "transfers": 0,
+     "vans": 40,
+     "self_help": 60,
+     "intervention_cost": 369.55,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 3,
+     "kyc_approved": 3,
+     "reports": 1,
+     "float_out_rate": 0.0043,
+     "kyc_median_h": 2.5,
+     "fair": {
+      "gender:M": {
+       "attempted": 15922,
+       "failed": 56
+      },
+      "region:urban": {
+       "attempted": 26857,
+       "failed": 76
+      },
+      "gender:F": {
+       "attempted": 16184,
+       "failed": 83
+      },
+      "region:rural": {
+       "attempted": 5249,
+       "failed": 63
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      9.5,
+      2.5,
+      1.0
+     ]
+    },
+    "rules": {
+     "attempted": 32106,
+     "failed": 136,
+     "value": 462087.26,
+     "lost_fees": 43.41,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 12,
+     "messages": 36,
+     "transfers": 0,
+     "vans": 42,
+     "self_help": 58,
+     "intervention_cost": 370.4,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 3,
+     "kyc_approved": 3,
+     "reports": 1,
+     "float_out_rate": 0.0042,
+     "kyc_median_h": 2.5,
+     "fair": {
+      "gender:M": {
+       "attempted": 15922,
+       "failed": 55
+      },
+      "region:urban": {
+       "attempted": 26857,
+       "failed": 76
+      },
+      "gender:F": {
+       "attempted": 16184,
+       "failed": 81
+      },
+      "region:rural": {
+       "attempted": 5249,
+       "failed": 60
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      9.5,
+      2.5,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "n": 56,
+   "date": "2026-11-22",
+   "phase": "live",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 19841,
+     "failed": 48,
+     "value": 284923.51,
+     "lost_fees": 16.49,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 46,
+     "messages": 46,
+     "transfers": 0,
+     "vans": 14,
+     "self_help": 24,
+     "intervention_cost": 94.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 2,
+     "kyc_approved": 0,
+     "reports": 0,
+     "float_out_rate": 0.0024,
+     "kyc_median_h": null,
+     "fair": {
+      "gender:M": {
+       "attempted": 10085,
+       "failed": 18
+      },
+      "region:urban": {
+       "attempted": 16593,
+       "failed": 9
+      },
+      "gender:F": {
+       "attempted": 9756,
+       "failed": 30
+      },
+      "region:rural": {
+       "attempted": 3248,
+       "failed": 39
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": []
+    },
+    "afn": {
+     "attempted": 20271,
+     "failed": 27,
+     "value": 291161.35,
+     "lost_fees": 10.87,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 13,
+     "messages": 46,
+     "transfers": 0,
+     "vans": 15,
+     "self_help": 25,
+     "intervention_cost": 101.25,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 2,
+     "kyc_approved": 3,
+     "reports": 1,
+     "scam_reports": 4,
+     "float_out_rate": 0.0013,
+     "kyc_median_h": 3.2,
+     "fair": {
+      "gender:M": {
+       "attempted": 10159,
+       "failed": 12
+      },
+      "region:urban": {
+       "attempted": 17023,
+       "failed": 3
+      },
+      "gender:F": {
+       "attempted": 10112,
+       "failed": 15
+      },
+      "region:rural": {
+       "attempted": 3248,
+       "failed": 24
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      9.75,
+      3.17,
+      2.67
+     ]
+    },
+    "rules": {
+     "attempted": 20271,
+     "failed": 27,
+     "value": 291161.35,
+     "lost_fees": 10.87,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 13,
+     "messages": 46,
+     "transfers": 0,
+     "vans": 15,
+     "self_help": 25,
+     "intervention_cost": 101.25,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 2,
+     "kyc_approved": 3,
+     "reports": 1,
+     "scam_reports": 4,
+     "float_out_rate": 0.0013,
+     "kyc_median_h": 3.2,
+     "fair": {
+      "gender:M": {
+       "attempted": 10159,
+       "failed": 12
+      },
+      "region:urban": {
+       "attempted": 17023,
+       "failed": 3
+      },
+      "gender:F": {
+       "attempted": 10112,
+       "failed": 15
+      },
+      "region:rural": {
+       "attempted": 3248,
+       "failed": 24
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      9.75,
+      3.17,
+      2.67
+     ]
+    }
+   }
+  },
+  {
+   "n": 57,
+   "date": "2026-11-23",
+   "phase": "live",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 31169,
+     "failed": 28,
+     "value": 444725.45,
+     "lost_fees": 7.22,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 45,
+     "messages": 45,
+     "transfers": 0,
+     "vans": 15,
+     "self_help": 33,
+     "intervention_cost": 101.25,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 4,
+     "kyc_approved": 3,
+     "reports": 0,
+     "float_out_rate": 0.0009,
+     "kyc_median_h": 455.0,
+     "fair": {
+      "gender:M": {
+       "attempted": 15583,
+       "failed": 10
+      },
+      "region:urban": {
+       "attempted": 26038,
+       "failed": 10
+      },
+      "gender:F": {
+       "attempted": 15586,
+       "failed": 18
+      },
+      "region:rural": {
+       "attempted": 5131,
+       "failed": 18
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      909.08,
+      455.0,
+      455.0
+     ]
+    },
+    "afn": {
+     "attempted": 31169,
+     "failed": 25,
+     "value": 444576.58,
+     "lost_fees": 9.45,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 16,
+     "messages": 45,
+     "transfers": 4,
+     "vans": 23,
+     "self_help": 48,
+     "intervention_cost": 170.42,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 4,
+     "kyc_approved": 3,
+     "reports": 1,
+     "scam_reports": 1,
+     "float_out_rate": 0.0008,
+     "kyc_median_h": 5.1,
+     "fair": {
+      "gender:M": {
+       "attempted": 15583,
+       "failed": 8
+      },
+      "region:urban": {
+       "attempted": 26038,
+       "failed": 15
+      },
+      "gender:F": {
+       "attempted": 15586,
+       "failed": 17
+      },
+      "region:rural": {
+       "attempted": 5131,
+       "failed": 10
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      5.08,
+      5.92,
+      1.75
+     ]
+    },
+    "rules": {
+     "attempted": 31169,
+     "failed": 25,
+     "value": 444576.58,
+     "lost_fees": 9.45,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 16,
+     "messages": 45,
+     "transfers": 4,
+     "vans": 23,
+     "self_help": 48,
+     "intervention_cost": 170.42,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 4,
+     "kyc_approved": 3,
+     "reports": 1,
+     "scam_reports": 1,
+     "float_out_rate": 0.0008,
+     "kyc_median_h": 5.1,
+     "fair": {
+      "gender:M": {
+       "attempted": 15583,
+       "failed": 8
+      },
+      "region:urban": {
+       "attempted": 26038,
+       "failed": 15
+      },
+      "gender:F": {
+       "attempted": 15586,
+       "failed": 17
+      },
+      "region:rural": {
+       "attempted": 5131,
+       "failed": 10
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      5.08,
+      5.92,
+      1.75
+     ]
+    }
+   }
+  },
+  {
+   "n": 58,
+   "date": "2026-11-24",
+   "phase": "live",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 29644,
+     "failed": 123,
+     "value": 420407.86,
+     "lost_fees": 47.53,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 40,
+     "messages": 40,
+     "transfers": 0,
+     "vans": 21,
+     "self_help": 50,
+     "intervention_cost": 141.75,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 0,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0041,
+     "kyc_median_h": 439.5,
+     "fair": {
+      "gender:M": {
+       "attempted": 14520,
+       "failed": 51
+      },
+      "region:urban": {
+       "attempted": 24880,
+       "failed": 78
+      },
+      "gender:F": {
+       "attempted": 15124,
+       "failed": 72
+      },
+      "region:rural": {
+       "attempted": 4764,
+       "failed": 45
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      446.42,
+      432.58,
+      834.75,
+      405.75
+     ]
+    },
+    "afn": {
+     "attempted": 29644,
+     "failed": 91,
+     "value": 421450.38,
+     "lost_fees": 31.89,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 11,
+     "messages": 40,
+     "transfers": 0,
+     "vans": 27,
+     "self_help": 36,
+     "intervention_cost": 211.4,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 0,
+     "kyc_approved": 1,
+     "reports": 1,
+     "scam_reports": 1,
+     "float_out_rate": 0.0031,
+     "kyc_median_h": 30.2,
+     "fair": {
+      "gender:M": {
+       "attempted": 14520,
+       "failed": 20
+      },
+      "region:urban": {
+       "attempted": 24880,
+       "failed": 64
+      },
+      "gender:F": {
+       "attempted": 15124,
+       "failed": 71
+      },
+      "region:rural": {
+       "attempted": 4764,
+       "failed": 27
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      30.25
+     ]
+    },
+    "rules": {
+     "attempted": 29644,
+     "failed": 117,
+     "value": 420846.2,
+     "lost_fees": 40.96,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 11,
+     "messages": 40,
+     "transfers": 0,
+     "vans": 23,
+     "self_help": 38,
+     "intervention_cost": 184.4,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 0,
+     "kyc_approved": 1,
+     "reports": 1,
+     "scam_reports": 1,
+     "float_out_rate": 0.0039,
+     "kyc_median_h": 30.2,
+     "fair": {
+      "gender:M": {
+       "attempted": 14520,
+       "failed": 33
+      },
+      "region:urban": {
+       "attempted": 24880,
+       "failed": 94
+      },
+      "gender:F": {
+       "attempted": 15124,
+       "failed": 84
+      },
+      "region:rural": {
+       "attempted": 4764,
+       "failed": 23
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      30.25
+     ]
+    }
+   }
+  },
+  {
+   "n": 59,
+   "date": "2026-11-25",
+   "phase": "live",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 33481,
+     "failed": 1305,
+     "value": 456214.6,
+     "lost_fees": 425.75,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 36,
+     "messages": 36,
+     "transfers": 0,
+     "vans": 24,
+     "self_help": 103,
+     "intervention_cost": 162.0,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 4,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.039,
+     "kyc_median_h": 418.7,
+     "fair": {
+      "gender:M": {
+       "attempted": 16385,
+       "failed": 481
+      },
+      "region:urban": {
+       "attempted": 28205,
+       "failed": 1056
+      },
+      "gender:F": {
+       "attempted": 17096,
+       "failed": 824
+      },
+      "region:rural": {
+       "attempted": 5276,
+       "failed": 249
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      422.58,
+      423.67,
+      414.75,
+      412.0
+     ]
+    },
+    "afn": {
+     "attempted": 33481,
+     "failed": 418,
+     "value": 475146.78,
+     "lost_fees": 141.77,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 11,
+     "messages": 36,
+     "transfers": 0,
+     "vans": 81,
+     "self_help": 95,
+     "intervention_cost": 646.85,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 4,
+     "kyc_approved": 3,
+     "reports": 1,
+     "scam_reports": 1,
+     "float_out_rate": 0.0125,
+     "kyc_median_h": 2.9,
+     "fair": {
+      "gender:M": {
+       "attempted": 16385,
+       "failed": 114
+      },
+      "region:urban": {
+       "attempted": 28205,
+       "failed": 255
+      },
+      "gender:F": {
+       "attempted": 17096,
+       "failed": 304
+      },
+      "region:rural": {
+       "attempted": 5276,
+       "failed": 163
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      2.33,
+      5.25,
+      2.92
+     ]
+    },
+    "rules": {
+     "attempted": 33481,
+     "failed": 416,
+     "value": 475212.14,
+     "lost_fees": 140.79,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 11,
+     "messages": 36,
+     "transfers": 0,
+     "vans": 81,
+     "self_help": 95,
+     "intervention_cost": 646.85,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 4,
+     "kyc_approved": 3,
+     "reports": 1,
+     "scam_reports": 1,
+     "float_out_rate": 0.0124,
+     "kyc_median_h": 2.9,
+     "fair": {
+      "gender:M": {
+       "attempted": 16385,
+       "failed": 114
+      },
+      "region:urban": {
+       "attempted": 28205,
+       "failed": 253
+      },
+      "gender:F": {
+       "attempted": 17096,
+       "failed": 302
+      },
+      "region:rural": {
+       "attempted": 5276,
+       "failed": 163
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      2.33,
+      5.25,
+      2.92
+     ]
+    }
+   }
+  },
+  {
+   "n": 60,
+   "date": "2026-11-26",
+   "phase": "live",
+   "payday": false,
+   "lanes": {
+    "baseline": {
+     "attempted": 33198,
+     "failed": 1105,
+     "value": 457410.99,
+     "lost_fees": 359.11,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 44,
+     "messages": 44,
+     "transfers": 0,
+     "vans": 22,
+     "self_help": 95,
+     "intervention_cost": 148.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 3,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0333,
+     "kyc_median_h": 424.6,
+     "fair": {
+      "gender:M": {
+       "attempted": 16374,
+       "failed": 456
+      },
+      "region:urban": {
+       "attempted": 27683,
+       "failed": 897
+      },
+      "gender:F": {
+       "attempted": 16824,
+       "failed": 649
+      },
+      "region:rural": {
+       "attempted": 5515,
+       "failed": 208
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      423.67,
+      425.5,
+      427.08,
+      410.5
+     ]
+    },
+    "afn": {
+     "attempted": 33198,
+     "failed": 280,
+     "value": 475083.93,
+     "lost_fees": 94.01,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 13,
+     "messages": 44,
+     "transfers": 0,
+     "vans": 93,
+     "self_help": 89,
+     "intervention_cost": 727.85,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 3,
+     "kyc_approved": 3,
+     "reports": 1,
+     "scam_reports": 2,
+     "float_out_rate": 0.0084,
+     "kyc_median_h": 6.3,
+     "fair": {
+      "gender:M": {
+       "attempted": 16374,
+       "failed": 99
+      },
+      "region:urban": {
+       "attempted": 27683,
+       "failed": 168
+      },
+      "gender:F": {
+       "attempted": 16824,
+       "failed": 181
+      },
+      "region:rural": {
+       "attempted": 5515,
+       "failed": 112
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      9.42,
+      6.33,
+      5.42
+     ]
+    },
+    "rules": {
+     "attempted": 33198,
+     "failed": 279,
+     "value": 475078.27,
+     "lost_fees": 94.1,
+     "fraud_loss": 0.0,
+     "fraud_ops": 0,
+     "fraud_blocked": 0,
+     "contacts": 13,
+     "messages": 44,
+     "transfers": 0,
+     "vans": 94,
+     "self_help": 88,
+     "intervention_cost": 734.6,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 4,
+     "kyc_received": 3,
+     "kyc_approved": 3,
+     "reports": 1,
+     "scam_reports": 2,
+     "float_out_rate": 0.0084,
+     "kyc_median_h": 6.3,
+     "fair": {
+      "gender:M": {
+       "attempted": 16374,
+       "failed": 100
+      },
+      "region:urban": {
+       "attempted": 27683,
+       "failed": 167
+      },
+      "gender:F": {
+       "attempted": 16824,
+       "failed": 179
+      },
+      "region:rural": {
+       "attempted": 5515,
+       "failed": 112
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      9.42,
+      6.33,
+      5.42
+     ]
+    }
+   }
+  },
+  {
+   "n": 61,
+   "date": "2026-11-27",
+   "phase": "live",
+   "payday": true,
+   "lanes": {
+    "baseline": {
+     "attempted": 39256,
+     "failed": 3154,
+     "value": 509522.77,
+     "lost_fees": 1011.34,
+     "fraud_loss": 8650.0,
+     "fraud_ops": 15,
+     "fraud_blocked": 0,
+     "contacts": 67,
+     "messages": 67,
+     "transfers": 0,
+     "vans": 18,
+     "self_help": 122,
+     "intervention_cost": 121.5,
+     "suspensions": 0,
+     "false_suspensions": 0,
+     "alerts": 0,
+     "weak_dropped": 0,
+     "kyc_received": 4,
+     "kyc_approved": 4,
+     "reports": 0,
+     "float_out_rate": 0.0803,
+     "kyc_median_h": 576.0,
+     "fair": {
+      "gender:M": {
+       "attempted": 19287,
+       "failed": 1313
+      },
+      "region:urban": {
+       "attempted": 32699,
+       "failed": 2520
+      },
+      "gender:F": {
+       "attempted": 19969,
+       "failed": 1841
+      },
+      "region:rural": {
+       "attempted": 6557,
+       "failed": 634
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      406.25,
+      388.5,
+      773.33,
+      745.83
+     ]
+    },
+    "afn": {
+     "attempted": 38215,
+     "failed": 1818,
+     "value": 521919.65,
+     "lost_fees": 591.92,
+     "fraud_loss": 3530.0,
+     "fraud_ops": 7,
+     "fraud_blocked": 0,
+     "contacts": 21,
+     "messages": 67,
+     "transfers": 4,
+     "vans": 98,
+     "self_help": 161,
+     "intervention_cost": 793.86,
+     "suspensions": 6,
+     "false_suspensions": 0,
+     "alerts": 2,
+     "weak_dropped": 4,
+     "kyc_received": 4,
+     "kyc_approved": 3,
+     "reports": 3,
+     "scam_reports": 3,
+     "float_out_rate": 0.0476,
+     "kyc_median_h": 5.4,
+     "fair": {
+      "gender:M": {
+       "attempted": 18246,
+       "failed": 740
+      },
+      "region:urban": {
+       "attempted": 31658,
+       "failed": 1323
+      },
+      "gender:F": {
+       "attempted": 19969,
+       "failed": 1078
+      },
+      "region:rural": {
+       "attempted": 6557,
+       "failed": 495
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      5.42,
+      4.17,
+      27.17
+     ]
+    },
+    "rules": {
+     "attempted": 38204,
+     "failed": 1859,
+     "value": 520871.13,
+     "lost_fees": 604.6,
+     "fraud_loss": 3530.0,
+     "fraud_ops": 7,
+     "fraud_blocked": 0,
+     "contacts": 21,
+     "messages": 67,
+     "transfers": 3,
+     "vans": 96,
+     "self_help": 162,
+     "intervention_cost": 791.78,
+     "suspensions": 6,
+     "false_suspensions": 0,
+     "alerts": 2,
+     "weak_dropped": 4,
+     "kyc_received": 4,
+     "kyc_approved": 3,
+     "reports": 3,
+     "scam_reports": 3,
+     "float_out_rate": 0.0487,
+     "kyc_median_h": 5.4,
+     "fair": {
+      "gender:M": {
+       "attempted": 18235,
+       "failed": 719
+      },
+      "region:urban": {
+       "attempted": 31647,
+       "failed": 1348
+      },
+      "gender:F": {
+       "attempted": 19969,
+       "failed": 1140
+      },
+      "region:rural": {
+       "attempted": 6557,
+       "failed": 511
+      }
+     },
+     "model_cost": 0,
+     "kyc_hours": [
+      5.42,
+      4.17,
+      27.17
+     ]
+    }
+   }
+  }
+ ],
+ "kpis": {
+  "baseline": {
+   "days": 31,
+   "attempted": 925885,
+   "failed": 16469,
+   "float_out_rate": 0.0178,
+   "fraud_loss": 38110.0,
+   "contacts": 1423,
+   "messages": 1423,
+   "kyc_median_h": 379.0,
+   "kyc_p90_h": 718.8,
+   "lost_fees": 5395.43,
+   "intervention_cost": 4029.75,
+   "model_cost": 0,
+   "suspensions": 12,
+   "false_suspensions": 0
+  },
+  "afn": {
+   "days": 31,
+   "attempted": 925331,
+   "failed": 7565,
+   "float_out_rate": 0.0082,
+   "fraud_loss": 16590.0,
+   "contacts": 441,
+   "messages": 1423,
+   "kyc_median_h": 9.2,
+   "kyc_p90_h": 294.5,
+   "lost_fees": 2495.85,
+   "intervention_cost": 10450.89,
+   "model_cost": 0,
+   "suspensions": 18,
+   "false_suspensions": 0
+  },
+  "rules": {
+   "days": 31,
+   "attempted": 925334,
+   "failed": 7693,
+   "float_out_rate": 0.0083,
+   "fraud_loss": 16590.0,
+   "contacts": 441,
+   "messages": 1423,
+   "kyc_median_h": 9.2,
+   "kyc_p90_h": 294.5,
+   "lost_fees": 2533.83,
+   "intervention_cost": 10383.31,
+   "model_cost": 0,
+   "suspensions": 18,
+   "false_suspensions": 0
+  }
+ },
+ "gateway": {
+  "executed": 8410,
+  "pending": 8,
+  "refused": 0,
+  "shadow": 2280,
+  "reads": 4462
+ },
+ "rules": {
+  "AUTONOMY_LEVEL": 8
+ },
+ "agents": {
+  "float": {
+   "decisions": 4821,
+   "executed": 3676,
+   "pending": 0,
+   "refused": 0,
+   "shadow": 988,
+   "fallbacks": 2410,
+   "cost": 0.0,
+   "busy": 0
+  },
+  "fraud": {
+   "decisions": 16,
+   "executed": 24,
+   "pending": 8,
+   "refused": 0,
+   "shadow": 8,
+   "fallbacks": 8,
+   "cost": 0.0,
+   "busy": 0
+  },
+  "kyc": {
+   "decisions": 360,
+   "executed": 326,
+   "pending": 0,
+   "refused": 0,
+   "shadow": 48,
+   "fallbacks": 180,
+   "cost": 0.0,
+   "busy": 0
+  },
+  "support": {
+   "decisions": 3640,
+   "executed": 4314,
+   "pending": 0,
+   "refused": 0,
+   "shadow": 1216,
+   "fallbacks": 1820,
+   "cost": 0.0,
+   "busy": 0
+  },
+  "reporting": {
+   "decisions": 90,
+   "executed": 70,
+   "pending": 0,
+   "refused": 0,
+   "shadow": 20,
+   "fallbacks": 45,
+   "cost": 0.0,
+   "busy": 0
+  }
+ },
+ "model_cost": 0.0,
+ "audit": {
+  "entries": 10699,
+  "ok": true,
+  "broken_at": null,
+  "head": "2875ccb8d8f7d6a6fbeba67c172cfeac91f241e1767d0342981357f8d5c23873"
+ }
+}

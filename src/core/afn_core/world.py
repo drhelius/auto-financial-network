@@ -1,128 +1,221 @@
-"""World generation (towns, outlets, super-agents, vans) and calendar helpers. Deterministic from the seed."""
+"""The simulated network: towns, outlets, super-agents, vans and the calendar. All synthetic, from a fixed seed."""
 
 import hashlib
-import json
 import math
 import random
+from dataclasses import dataclass, field
 from datetime import date, timedelta
 
-import numpy as np
-from afn_shared.models import Outlet, SuperAgent, Town, Van
+WORLD_SEED = 2026
+TICK_MIN = 5
+OPEN_H = 6
+TICKS = (22 - OPEN_H) * 60 // TICK_MIN
+HORIZON = 48
 
-from afn_core import config as C
+FIRST_DAY = date(2026, 9, 28)
+DAYS = 61
+SHADOW_FROM = 21
+LIVE_FROM = 31
 
 
-def haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
-    p1, p2 = math.radians(lat1), math.radians(lat2)
-    dp, dl = p2 - p1, math.radians(lon2 - lon1)
-    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
-    return 6371.0 * 2 * math.asin(math.sqrt(a))
+def day_date(n: int) -> date:
+    return FIRST_DAY + timedelta(days=n - 1)
+
+
+def day_number(d: date) -> int:
+    return (d - FIRST_DAY).days + 1
+
+
+def phase(n: int) -> str:
+    return "off" if n < SHADOW_FROM else ("shadow" if n < LIVE_FROM else "live")
 
 
 def is_payday(d: date) -> bool:
-    return d.day >= 25 or d.day == 1
+    nxt = d + timedelta(days=7)
+    return d.weekday() == 4 and nxt.month != d.month
 
 
-def generate_world(seed: int, n_outlets: int, start_date: date, days: int) -> dict:
-    """Return the world document (JSON-able). Outlet traits that drive demand stay inside core."""
-    rng = random.Random(f"world:{seed}:{n_outlets}")
-    towns = [t.model_copy() for t in C.TOWNS]
-    sas = [s.model_copy() for s in C.SUPER_AGENTS]
-    vans = [Van(van_id=f"VAN-{i}", super_agent_id=sa, speed_kmh=C.VAN_SPEED_KMH) for i, sa in enumerate(C.VAN_HOMES, 1)]
-    n_recent = max(4, round(n_outlets * 0.16))
-    waves = [8 + 30 * k for k in range(max(1, (days + 45) // 30))]  # monthly onboarding waves (day offsets)
-    outlets, traits = [], {}
-    for i in range(1, n_outlets + 1):
-        town = rng.choices(towns, weights=[t.weight for t in towns])[0]
-        spread = 0.06 if town.tier == "urban" else 0.18
-        lo, hi = C.CAP_RANGE[town.tier]
-        cap_e = round(rng.uniform(lo, hi) / 50) * 50
-        cap_c = round(rng.uniform(lo, hi) / 50) * 50
-        if i > n_outlets - n_recent:
-            k = i - (n_outlets - n_recent)
-            onboarded = start_date + timedelta(days=waves[k % len(waves)] + rng.randint(0, 3))
-        else:
-            onboarded = start_date - timedelta(days=rng.randint(60, 1500))
-        oid = f"OUT-{i:03d}"
-        outlets.append(Outlet(
-            outlet_id=oid, name=f"{rng.choice(C.NAMES)} {rng.choice(C.SHOP_WORDS)}", town_id=town.town_id,
-            super_agent_id=C.SA_FOR[town.town_id], lat=round(town.lat + rng.gauss(0, spread), 4),
-            lon=round(town.lon + rng.gauss(0, spread), 4), tier=town.tier, owner_gender=rng.choice("FM"),
-            onboarded_on=onboarded, efloat_capacity_usd=cap_e, cash_capacity_usd=cap_c,
-            opening_efloat_usd=round(cap_e * rng.uniform(*C.OPENING_FRACTION) / 10) * 10,
-            opening_cash_usd=round(cap_c * rng.uniform(*C.OPENING_FRACTION) / 10) * 10,
-            connectivity=round(rng.uniform(0.6 if town.tier == "urban" else 0.3, 1.0), 2),
-            device_id=f"DEV-{rng.randint(10000, 99999)}", sim_id=f"SIM-{rng.randint(10000, 99999)}"))
-        market = rng.random() < C.MARKET_SHARE
-        traits[oid] = {
-            "size": math.exp(rng.gauss(0, C.SIZE_SIGMA)),
-            "bias": max(-0.2, min(0.2, rng.gauss(0, C.OUTLET_BIAS_SIGMA))),
-            "market": market,
-            "owner_id": f"NID-{rng.randint(100000, 999999)}",
-        }
-    doc = {
-        "seed": seed, "start_date": start_date.isoformat(), "n_outlets": n_outlets, "days": days,
-        "towns": [t.model_dump(mode="json") for t in towns],
-        "super_agents": [s.model_dump(mode="json") for s in sas],
-        "vans": [v.model_dump(mode="json") for v in vans],
-        "outlets": [o.model_dump(mode="json") for o in outlets],
-        "traits": traits,
-    }
-    doc["signature"] = world_signature(doc)
-    return doc
+def clock(tick: int) -> str:
+    m = OPEN_H * 60 + tick * TICK_MIN
+    return f"{m // 60:02d}:{m % 60:02d}"
 
 
-def world_signature(doc: dict) -> str:
-    core = {k: doc[k] for k in ("seed", "n_outlets", "towns", "super_agents", "vans")}
-    core["outlets"] = [o["outlet_id"] + o["town_id"] for o in doc["outlets"]]
-    return hashlib.sha256(json.dumps(core, sort_keys=True).encode()).hexdigest()[:16]
+def tick_of(hhmm: str) -> int:
+    h, m = (int(x) for x in hhmm.split(":"))
+    return max(0, min(TICKS - 1, ((h - OPEN_H) * 60 + m) // TICK_MIN))
 
 
-class WorldModel:
-    """In-memory view of the world document with numpy arrays for the engine."""
+def rng(*parts) -> random.Random:
+    key = "|".join(str(p) for p in parts).encode()
+    return random.Random(int.from_bytes(hashlib.sha256(key).digest()[:8], "big"))
 
-    def __init__(self, doc: dict):
-        self.doc = doc
-        self.seed: int = doc["seed"]
-        self.start_date = date.fromisoformat(doc["start_date"])
-        self.towns = [Town.model_validate(t) for t in doc["towns"]]
-        self.super_agents = [SuperAgent.model_validate(s) for s in doc["super_agents"]]
-        self.vans = [Van.model_validate(v) for v in doc["vans"]]
-        self.outlets = [Outlet.model_validate(o) for o in doc["outlets"]]
-        self.traits: dict = doc["traits"]
-        self.n = len(self.outlets)
-        self.idx = {o.outlet_id: i for i, o in enumerate(self.outlets)}
-        self.town_by_id = {t.town_id: t for t in self.towns}
-        self.sa_by_id = {s.super_agent_id: s for s in self.super_agents}
-        self.sa_ids = [s.super_agent_id for s in self.super_agents]
-        self.tier = np.array([C.TIERS.index(o.tier) for o in self.outlets])
-        self.cap_e = np.array([o.efloat_capacity_usd for o in self.outlets], dtype=float)
-        self.cap_c = np.array([o.cash_capacity_usd for o in self.outlets], dtype=float)
-        self.open_e = np.array([o.opening_efloat_usd for o in self.outlets], dtype=float)
-        self.open_c = np.array([o.opening_cash_usd for o in self.outlets], dtype=float)
-        self.size = np.array([self.traits[o.outlet_id]["size"] for o in self.outlets])
-        self.bias = np.array([self.traits[o.outlet_id]["bias"] for o in self.outlets])
-        self.market = np.array([self.traits[o.outlet_id]["market"] for o in self.outlets])
-        self.base_tx = np.array([C.TX_PER_DAY[o.tier] for o in self.outlets]) * self.size
-        self.town_of = [o.town_id for o in self.outlets]
-        self.sa_of = [o.super_agent_id for o in self.outlets]
-        self.onboarded = [o.onboarded_on for o in self.outlets]
-        # nearest outlets in the same town (demand shifts there when an outlet is suspended)
-        self.neighbours: list[list[int]] = []
-        for i, o in enumerate(self.outlets):
-            same = [(haversine_km(o.lat, o.lon, p.lat, p.lon), j) for j, p in enumerate(self.outlets)
-                    if j != i and p.town_id == o.town_id]
-            self.neighbours.append([j for _, j in sorted(same)[:6]])
-        self.km_sa = {(i, s.super_agent_id): haversine_km(o.lat, o.lon, s.lat, s.lon) * C.ROAD_FACTOR
-                      for i, o in enumerate(self.outlets) for s in self.super_agents}
 
-    def active_mask(self, d: date) -> np.ndarray:
-        return np.array([ob <= d for ob in self.onboarded])
+@dataclass
+class Town:
+    id: str
+    name: str
+    lon: float
+    lat: float
+    rural: bool
+    outlets: int
+    sa: str
+    sheng: float
 
-    def outlet(self, outlet_id: str) -> Outlet | None:
-        i = self.idx.get(outlet_id)
-        return None if i is None else self.outlets[i]
 
-    def travel_ticks(self, lat1: float, lon1: float, lat2: float, lon2: float, speed: float) -> int:
-        km = haversine_km(lat1, lon1, lat2, lon2) * C.ROAD_FACTOR
-        return max(1, math.ceil(km / speed * 4))
+@dataclass
+class SuperAgent:
+    id: str
+    name: str
+    town: str
+    efloat: float
+
+
+@dataclass
+class Van:
+    id: str
+    base: str
+
+
+@dataclass
+class Outlet:
+    id: str
+    name: str
+    owner: str
+    gender: str
+    town: str
+    lon: float
+    lat: float
+    type: str
+    capital: float
+    daily_tx: float
+    deposit_share: float
+    market_day: int
+    language: str
+    age_days: int
+    device: str
+    commission_month: float
+    ring_candidate: bool = False
+    busy_payer: bool = False
+
+
+@dataclass
+class World:
+    towns: dict[str, Town]
+    outlets: list[Outlet]
+    supers: dict[str, SuperAgent]
+    vans: dict[str, Van]
+    idx: dict[str, int] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        self.idx = {o.id: i for i, o in enumerate(self.outlets)}
+
+    def outlet(self, oid: str) -> Outlet:
+        return self.outlets[self.idx[oid]]
+
+
+TOWNS = [
+    Town("NBO", "Nairobi", 36.82, -1.29, False, 40, "SA-NBO", 0.45),
+    Town("MBA", "Mombasa", 39.67, -4.04, False, 18, "SA-MBA", 0.15),
+    Town("KSM", "Kisumu", 34.76, -0.09, False, 14, "SA-KSM", 0.2),
+    Town("NKR", "Nakuru", 36.07, -0.30, False, 14, "SA-NBO", 0.2),
+    Town("ELD", "Eldoret", 35.27, 0.51, False, 10, "SA-KSM", 0.15),
+    Town("MCH", "Machakos", 37.26, -1.52, True, 10, "SA-NBO", 0.1),
+    Town("KTU", "Kitui", 38.01, -1.37, True, 7, "SA-NBO", 0.05),
+    Town("GRS", "Garissa", 39.65, -0.45, True, 7, "SA-NBO", 0.05),
+]
+
+TYPES = [("kiosk", 1800, 230), ("market stall", 1500, 210), ("pharmacy", 2600, 260), ("supermarket", 4200, 420),
+         ("petrol station", 3600, 360), ("hardware", 2200, 220)]
+FIRST_F = ["Wanjiru", "Akinyi", "Halima", "Njeri", "Atieno", "Mwende", "Zawadi", "Amina", "Wairimu", "Nekesa",
+           "Fatuma", "Chebet", "Nafula", "Kerubo", "Mumbua"]
+FIRST_M = ["Kamau", "Otieno", "Mohamed", "Kipchoge", "Mutua", "Omondi", "Wekesa", "Hassan", "Njoroge", "Barasa",
+           "Kiprono", "Musyoka", "Ochieng", "Abdi", "Kariuki"]
+LAST = ["Mwangi", "Odhiambo", "Ali", "Koech", "Kilonzo", "Onyango", "Wafula", "Juma", "Githinji", "Simiyu",
+        "Rotich", "Mutiso", "Owino", "Hussein", "Maina"]
+BIZ = ["Traders", "Agency", "Kiosk", "Mart", "Enterprises", "Shop", "Stores", "General Supplies"]
+BIZ_NAME = ["Amani", "Baraka", "Neema", "Upendo", "Jamii", "Tumaini", "Faraja", "Riziki", "Imani", "Bidii",
+            "Pamoja", "Fanaka", "Uhuru", "Zuri", "Haraka"]
+
+
+def build_world() -> World:
+    r = rng(WORLD_SEED, "world")
+    outlets: list[Outlet] = []
+    n = 0
+    for t in TOWNS:
+        for _ in range(t.outlets):
+            n += 1
+            typ, cap, tx = r.choice(TYPES) if t.id != "NBO" or r.random() > 0.3 else TYPES[0]
+            gender = "F" if r.random() < 0.5 else "M"
+            first = r.choice(FIRST_F if gender == "F" else FIRST_M)
+            last = r.choice(LAST)
+            name = f"{r.choice(BIZ_NAME)} {r.choice(BIZ)}" if r.random() < 0.6 else f"{first} {r.choice(BIZ)}"
+            size = 0.8 if t.rural else 1.0
+            spread = 0.05 if t.id == "NBO" else 0.035
+            lang = "sheng" if r.random() < t.sheng else ("sw" if r.random() < 0.55 else "en")
+            outlets.append(Outlet(
+                id=f"OUT-{n:03d}", name=name, owner=f"{first} {last}", gender=gender, town=t.id,
+                lon=t.lon + r.gauss(0, spread), lat=t.lat + r.gauss(0, spread), type=typ,
+                capital=round(cap * 0.55 * size * r.uniform(0.85, 1.2), -1), daily_tx=tx * size * r.uniform(0.8, 1.25),
+                deposit_share=r.uniform(0.45, 0.55), market_day=r.randrange(5) if typ == "market stall" else -1,
+                language=lang, age_days=r.randint(220, 2400), device=r.choice(["ok"] * 8 + ["low battery", "offline"]),
+                commission_month=round(r.uniform(60, 240), 2)))
+    nbo = [o for o in outlets if o.town == "NBO"]
+    r.shuffle(nbo)
+    rings = nbo[:18] + [o for o in outlets if o.town == "NKR"][:6] + [o for o in outlets if o.town == "MCH"][:6]
+    for o in rings:
+        o.ring_candidate = True
+        o.age_days = r.randint(9, 40)
+        o.type = "kiosk"
+        o.daily_tx *= 0.6
+    for o in nbo[18:22]:
+        o.busy_payer = True
+        o.type = r.choice(["supermarket", "petrol station"])
+        o.capital = round(o.capital * 1.6, -1)
+        o.daily_tx *= 1.7
+    supers = {"SA-NBO": SuperAgent("SA-NBO", "Nairobi super-agent", "NBO", 60000),
+              "SA-MBA": SuperAgent("SA-MBA", "Mombasa super-agent", "MBA", 22000),
+              "SA-KSM": SuperAgent("SA-KSM", "Kisumu super-agent", "KSM", 24000)}
+    bases = ["NBO", "NBO", "NBO", "MBA", "MBA", "KSM", "KSM", "NKR"]
+    vans = {f"VAN-{k + 1}": Van(f"VAN-{k + 1}", b) for k, b in enumerate(bases)}
+    return World({t.id: t for t in TOWNS}, outlets, supers, vans)
+
+
+def km(a: tuple[float, float], b: tuple[float, float]) -> float:
+    lon1, lat1, lon2, lat2 = map(math.radians, (a[0], a[1], b[0], b[1]))
+    h = math.sin((lat2 - lat1) / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2
+    return 6371 * 2 * math.asin(math.sqrt(h))
+
+
+def travel_ticks(w: World, van_town: str, outlet: Outlet) -> int:
+    if van_town == outlet.town:
+        return 5
+    t = w.towns[van_town]
+    road = km((t.lon, t.lat), (outlet.lon, outlet.lat)) * 1.35
+    return max(5, round(road / 55 * 60 / TICK_MIN) + 3)
+
+
+HOURS_DEP = [0.6, 1.0, 1.2, 1.1, 0.9, 0.8, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.3, 1.1, 0.8, 0.5]
+HOURS_WDR = [0.5, 0.8, 1.0, 1.1, 1.1, 1.2, 1.2, 1.1, 1.1, 1.1, 1.2, 1.3, 1.3, 1.1, 0.8, 0.5]
+
+
+def rates(o: Outlet, d: date, tick: int) -> tuple[float, float]:
+    """Expected deposits and withdrawals per tick for an outlet: the demand model the forecast also uses."""
+    h = tick * TICK_MIN // 60
+    per_tick = o.daily_tx / TICKS * 1.0
+    dep = per_tick * o.deposit_share * HOURS_DEP[h] / 0.98
+    wdr = per_tick * (1 - o.deposit_share) * HOURS_WDR[h] / 1.06
+    wd = d.weekday()
+    if wd == 0:
+        dep *= 1.25 if h < 6 else 1.0
+    if wd == 5:
+        dep, wdr = dep * 1.1, wdr * 1.1
+    if wd == 6:
+        dep, wdr = dep * 0.7, wdr * 0.7
+    if o.market_day == wd:
+        dep, wdr = dep * 1.5, wdr * 1.3
+    if is_payday(d):
+        wdr *= 1.7 if h >= 5 else 1.2
+        dep *= 1.1
+    elif d.day >= 25 or d.day <= 2:
+        wdr *= 1.25
+    return dep, wdr

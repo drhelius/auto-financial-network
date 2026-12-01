@@ -11,7 +11,7 @@ param images object
 @description('Model settings: { reasoningCapacity, volumeCapacity, bakeoff }.')
 param models object
 param sqlSkuName string
-@description('Service keys: { web, liquidity, fraud, kyc, support, reporting }.')
+@description('Service keys: { web, orchestrator, float, fraud, kyc, support, reporting }.')
 @secure()
 param keys object
 
@@ -118,7 +118,7 @@ resource aiProject 'Microsoft.CognitiveServices/accounts/projects@2025-06-01' = 
     displayName: 'Autonomous Financial Network'
     description: 'AFN: agentic operations for a mobile-money outlet network (synthetic data)'
   }
-  dependsOn: [volume]
+  dependsOn: [volume, bakeoff]
 }
 
 // Foundry shows agent traces from this Application Insights.
@@ -150,6 +150,7 @@ resource sqlServer 'Microsoft.Sql/servers@2023-08-01' = {
   name: 'sql-afn-${token}'
   location: location
   tags: tags
+  identity: { type: 'SystemAssigned' }
   properties: {
     minimalTlsVersion: '1.2'
     publicNetworkAccess: 'Disabled'
@@ -258,14 +259,16 @@ var commonEnv = [
   { name: 'LOG_LEVEL', value: 'INFO' }
 ]
 var agentKeyEnv = [
-  { name: 'AFN_KEY_LIQUIDITY', secretRef: 'key-liquidity' }
+  { name: 'AFN_KEY_ORCHESTRATOR', secretRef: 'key-orchestrator' }
+  { name: 'AFN_KEY_FLOAT', secretRef: 'key-float' }
   { name: 'AFN_KEY_FRAUD', secretRef: 'key-fraud' }
   { name: 'AFN_KEY_KYC', secretRef: 'key-kyc' }
   { name: 'AFN_KEY_SUPPORT', secretRef: 'key-support' }
   { name: 'AFN_KEY_REPORTING', secretRef: 'key-reporting' }
 ]
 var agentKeySecrets = {
-  'key-liquidity': keys.liquidity
+  'key-orchestrator': keys.orchestrator
+  'key-float': keys.float
   'key-fraud': keys.fraud
   'key-kyc': keys.kyc
   'key-support': keys.support
@@ -288,7 +291,8 @@ module coreApp 'modules/containerapp.bicep' = {
     cpu: '1.0'
     memory: '2Gi'
     env: concat(commonEnv, [
-      { name: 'AFN_STORE', value: 'sql' }
+      { name: 'AFN_EVIDENCE', value: '/app/evidence' }
+      { name: 'AFN_KNOWLEDGE', value: '/app/knowledge' }
       { name: 'AFN_SQL_SERVER', value: sqlServer.properties.fullyQualifiedDomainName }
       { name: 'AFN_SQL_DATABASE', value: sqlDb.name }
     ])
@@ -318,10 +322,9 @@ module agentsApp 'modules/containerapp.bicep' = {
       { name: 'AFN_MODEL_REASONING', value: reasoningModel.name }
       { name: 'AFN_MODEL_VOLUME', value: volumeModel.name }
       { name: 'AFN_MODELS_AVAILABLE', value: modelsAvailable }
-      { name: 'AFN_BRAIN', value: 'foundry' }
     ])
-    secrets: union(agentKeySecrets, { 'key-web': keys.web })
-    secretEnv: concat(agentKeyEnv, [{ name: 'AFN_KEY_WEB', secretRef: 'key-web' }])
+    secrets: agentKeySecrets
+    secretEnv: agentKeyEnv
   }
   dependsOn: [appsAcrPull, appsAiRoles]
 }
@@ -343,10 +346,6 @@ module webApp 'modules/containerapp.bicep' = {
     memory: '1Gi'
     env: concat(commonEnv, [
       { name: 'AFN_OPERATORS', value: operators }
-      { name: 'REQUIRE_EASY_AUTH', value: empty(authClientId) ? 'false' : 'true' }
-      { name: 'AFN_FOUNDRY_PROJECT_ID', value: aiProject.id }
-      { name: 'AFN_APPINSIGHTS_ID', value: appInsights.id }
-      { name: 'AFN_MODELS_AVAILABLE', value: modelsAvailable }
     ])
     secrets: {
       'key-web': keys.web

@@ -1,4 +1,5 @@
+fastapi==0.165.*
 uvicorn[standard]==0.54.*
-numpy==2.*
+pydantic>=2.8,<3
 mssql-python==1.19.*
-tenacity==9.*
+azure-identity==1.27.*

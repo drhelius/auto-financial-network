@@ -7,7 +7,7 @@ description = "Tooling configuration only; each container has its own requiremen
 [tool.ruff]
 line-length = 120
 target-version = "py312"
-extend-exclude = ["src/web/console", ".venv", "runs"]
+extend-exclude = ["src/web/ui", ".venv", "docs/whitepaper"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "S"]

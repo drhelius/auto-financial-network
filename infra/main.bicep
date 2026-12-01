@@ -6,7 +6,7 @@ targetScope = 'subscription'
 param environmentName string
 
 @description('Resource group name.')
-param resourceGroupName string = 'rg-auto-financial-network'
+param resourceGroupName string = 'rg-afn'
 
 @description('Region for every resource.')
 param location string = 'swedencentral'
@@ -32,7 +32,7 @@ param webImageName string = ''
 param reasoningCapacity int = 200
 param volumeCapacity int = 300
 @description('Also deploy gpt-5.4-mini and gpt-6.2-sol for the model bake-off.')
-param deployBakeoffModels bool = false
+param deployBakeoffModels bool = true
 
 @description('Azure SQL Database SKU name (DTU or vCore).')
 param sqlSkuName string = 'S1'
@@ -41,7 +41,9 @@ param sqlSkuName string = 'S1'
 @secure()
 param keyWeb string = newGuid()
 @secure()
-param keyLiquidity string = newGuid()
+param keyOrchestrator string = newGuid()
+@secure()
+param keyFloat string = newGuid()
 @secure()
 param keyFraud string = newGuid()
 @secure()
@@ -79,7 +81,8 @@ module resources 'resources.bicep' = {
     sqlSkuName: sqlSkuName
     keys: {
       web: keyWeb
-      liquidity: keyLiquidity
+      orchestrator: keyOrchestrator
+      float: keyFloat
       fraud: keyFraud
       kyc: keyKyc
       support: keySupport

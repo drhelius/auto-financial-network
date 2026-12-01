@@ -1,654 +1,451 @@
-"""Policy Gateway: the only write path for agents.
+"""The Policy Gateway: every tool call an agent makes passes these checks, in this order.
 
-Order: kill switch, identity and scope (incl. support session binding), schema, idempotency (replays return the
-original result), hard rules, rollout phase, autonomy level, approval rules, execute, audit. Every non-read verdict and
-every denial is audited; denials and executions emit events.
+kill switch → identity and scope → schema → hard limits → autonomy level → approval rules → idempotency.
+Reads return data; actions end in a verdict: executed, pending (a person decides), refused (with a rule) or shadow.
 """
 
-import time
-from contextlib import nullcontext
+import os
+import re
+from pathlib import Path
 
-from afn_shared.models import sim_time
-from afn_shared.tools import RULES, TOOLS, TRANSFER_AUTO_MAX_USD, TRANSFER_MAX_USD
+from afn_shared.contracts import (
+    CEILING,
+    DAILY_OUTLET_CAP,
+    SA_RESERVE_FLOOR,
+    TOOLS,
+    TRANSFER_AUTO_MAX,
+    TRANSFER_MAX,
+    ToolRequest,
+    ToolResult,
+)
 from pydantic import ValidationError
 
-from afn_core import config as C
-from afn_core import reports as R
-from afn_core.views import alert_view, fraud_flag, options, risk_outlets
+from afn_core.twin import AGGREGATOR, TICK_MIN, hours, ring_members
+from afn_core.world import clock
 
-EFFECT_TOOLS = {"transfer_float", "dispatch_van", "approve_outlet"}  # need approval at autonomy L2
-OUTLET_SCOPED = {"get_float", "get_commission", "get_device_status", "request_liquidity", "report_scam",
-                 "open_ticket", "handoff_human"}
-
-
-class NotFound(Exception):
-    pass
+REPO = Path(__file__).resolve().parents[min(3, len(Path(__file__).resolve().parents) - 1)]
+CHECKS = ("kill_switch", "identity", "schema", "limits", "autonomy", "approval", "idempotency")
+REPLY_LIMIT = {"ussd": 182, "sms": 320, "whatsapp": 480}
 
 
-def _resp(verdict: str, rule_id: str | None = None, message: str = "", result: dict | None = None,
-          approval_id: str | None = None) -> dict:
-    return {"verdict": verdict, "rule_id": rule_id, "message": message or (RULES.get(rule_id, "") if rule_id else ""),
-            "result": result or {}, "approval_id": approval_id}
+def load_policies() -> dict[str, str]:
+    root = Path(os.environ.get("AFN_KNOWLEDGE") or REPO / "knowledge") / "policies"
+    out = {}
+    for f in sorted(root.glob("*.md")):
+        for block in f.read_text(encoding="utf-8").split("\n## ")[1:]:
+            head, _, body = block.partition("\n")
+            cid = head.split(" ")[0]
+            out[cid] = f"{head}\n{body.strip()}"
+    return out
+
+
+POLICIES = load_policies()
+
+
+class Refused(Exception):
+    def __init__(self, check: str, rule: str, message: str):
+        super().__init__(message)
+        self.check, self.rule, self.message = check, rule, message
 
 
 class Gateway:
-    def __init__(self, svc):
-        self.svc = svc
+    def __init__(self, audit, controls: dict):
+        self.audit = audit
+        self.controls = controls
+        self.stats = {"executed": 0, "pending": 0, "refused": 0, "shadow": 0, "reads": 0}
+        self.rules: dict[str, int] = {}
+
+    def level(self, agent: str) -> int:
+        return min(CEILING[agent], int(self.controls.get("levels", {}).get(agent, CEILING[agent])))
 
     # ------------------------------------------------------------ entry point
-    def call(self, agent: str, date: str, tool: str, req: dict, *, internal: bool = False) -> dict:
-        tracer = self.svc.tracer
-        span = tracer.start_as_current_span("gateway.decide") if tracer and not internal else nullcontext()
-        with span as sp:
-            resp = self._call(agent, date, tool, req)
-            if sp is not None and hasattr(sp, "set_attribute"):
-                sp.set_attribute("verdict", resp["verdict"])
-                sp.set_attribute("rule", resp.get("rule_id") or "")
-                sp.set_attribute("agent", agent)
-                sp.set_attribute("tool", tool)
-            return resp
-
-    def _call(self, agent: str, date: str, tool: str, req: dict) -> dict:
-        svc = self.svc
-        args_in = req.get("args") or {}
-        sim = svc.sim_for(date)
-        tick = sim.now() if sim else 0
-        ctrl = svc.control
-        spec = TOOLS.get(tool)
-
-        def deny(rule: str, message: str = "") -> dict:
-            r = _resp("denied", rule, message)
-            self._audit(sim, date, tick, agent, tool, req, r)
-            if sim is not None and sim.date.isoformat() == date:
-                sim.emit("gateway_denied", f"Denied {tool} for {agent}: {r['message']}", agent=agent,
-                         ref=args_in.get("outlet_id") or req.get("context_ref"), severity="alert",
-                         data={"rule_id": rule, "tool": tool, "verdict": "denied",
-                               "decision_id": req.get("decision_id")})
-            return r
-
-        if ctrl["kill_switch"]:
-            return deny("KILL_SWITCH")
-        if spec is None:
-            low = tool.lower()
-            if low.startswith("suspend"):
-                return deny("SUSPEND_HUMAN_ONLY")
-            if any(w in low for w in ("policy", "limit", "autonomy", "kill", "control", "rule")):
-                return deny("POLICY_CHANGE_PROHIBITED")
-            return deny("SCOPE_TOOL", f"Unknown tool {tool}.")
-        if agent not in spec.agents:
-            return deny("SCOPE_TOOL")
+    def call(self, run, agent: str, name: str, req: ToolRequest) -> ToolResult:
+        checks: list[dict] = []
+        spec = TOOLS.get(name)
+        lane = run.sim.lanes.get(req.lane) if run else None
         try:
-            args = spec.args.model_validate(args_in).model_dump()
-        except ValidationError as e:
-            errs = "; ".join(f"{'.'.join(str(x) for x in er['loc'])}: {er['msg']}" for er in e.errors()[:3])
-            return deny("SCHEMA_INVALID", f"Arguments do not match the tool schema ({errs}).")
-        if sim is None or (spec.kind == "act" and (sim.closed or sim.date.isoformat() != date)):
-            return deny("DAY_NOT_OPEN")
-        if agent == "support" and tool in OUTLET_SCOPED:
-            ref = req.get("context_ref")
-            contact = sim.contacts.get(ref or "") or svc.find_contact(ref)
-            if not contact or contact["outlet_id"] != args["outlet_id"]:
-                return deny("SCOPE_SESSION_OUTLET", "Support session is bound to another outlet."
-                            if contact else "Support tools need the contact session (context_ref).")
-        if spec.kind == "read":
+            if self.controls.get("kill_switch"):
+                raise Refused("kill_switch", "KILL_SWITCH", "The kill switch is on: every agent is stopped.")
+            checks.append({"check": "kill_switch", "ok": True})
+            if spec is None or spec.agent != agent or lane is None:
+                raise Refused("identity", "TOOL_SCOPE", f"{agent} may not use {name}.")
+            work = run.work_by_decision(req.decision_id)
+            if work is None or work.agent != agent or work.lane != req.lane:
+                raise Refused("identity", "NO_WORK", "Tool calls must belong to work assigned to this agent.")
+            session = self._session(run, lane, work) if spec.session else None
+            checks.append({"check": "identity", "ok": True, "detail": f"{agent} · {work.kind} {work.ref}"})
             try:
-                result = getattr(self, f"r_{tool}")(sim, args, req)
-            except NotFound as e:
-                return deny("NOT_FOUND", str(e) or RULES["NOT_FOUND"])
-            return _resp("read", None, "", result)
+                args = spec.args.model_validate(req.args).model_dump()
+            except ValidationError as exc:
+                raise Refused("schema", "SCHEMA_INVALID", str(exc.errors()[0].get("msg", "invalid arguments"))) \
+                    from exc
+            checks.append({"check": "schema", "ok": True})
+            self._scope(lane, work, name, args)
+            if spec.kind == "read":
+                self.stats["reads"] += 1
+                return ToolResult(verdict="ok", data=self._read(run, lane, work, name, args, session), checks=checks)
+            limit_note = self._limits(run, lane, work, name, args, session)
+            checks.append({"check": "limits", "ok": True, "detail": limit_note})
+        except Refused as r:
+            checks.append({"check": r.check, "ok": False, "rule": r.rule, "detail": r.message})
+            if spec is None or spec.kind == "read":
+                return ToolResult(verdict="refused", rule=r.rule, message=r.message, checks=checks)
+            return self._verdict(run, req, agent, name, req.args, "refused", r.rule, r.message, checks)
 
-        # ---------------------------------------------------- acts
-        key = f"{agent}:{req.get('idempotency_key', '')}"
-        if req.get("idempotency_key") and key in sim.idem:
-            orig = sim.idem[key]
-            r = dict(orig)
-            r["result"] = dict(orig.get("result") or {}) | {"original_verdict": orig["verdict"],
-                                                             "original_rule_id": orig.get("rule_id")}
-            r["rule_id"] = "IDEMPOTENT_REPLAY"
-            r["message"] = RULES["IDEMPOTENT_REPLAY"]
-            self._audit(sim, date, tick, agent, tool, req, r)
-            return r
-        try:
-            rule, msg = self.hard_rules(sim, agent, tool, args)
-        except NotFound as e:
-            rule, msg = "NOT_FOUND", str(e)
+        level = self.level(agent)
+        if run.sim.phase != "live" or not lane.live or level == 0:
+            checks.append({"check": "autonomy", "ok": True, "detail": f"L{level} · shadow: logged, not carried out"})
+            return self._verdict(run, req, agent, name, args, "shadow", None, "Shadow mode: logged, not executed.",
+                                 checks)
+        if level < spec.alone:
+            checks.append({"check": "autonomy", "ok": False, "rule": "AUTONOMY_LEVEL",
+                           "detail": f"L{level}: a person approves this action"})
+            return self._pending(run, req, agent, name, args, "AUTONOMY_LEVEL",
+                                 "A person must approve this action.", checks)
+        checks.append({"check": "autonomy", "ok": True, "detail": f"L{level}"})
+        rule = self._approval_rule(lane, name, args)
         if rule:
-            r = deny(rule, msg)
-        elif sim.rollout != "live":
-            r = _resp("shadow", "ROLLOUT_SHADOW")
-            self._audit(sim, date, tick, agent, tool, req, r)
-        else:
-            level = int(ctrl["autonomy"].get(agent, 0))
-            if level <= 0:
-                r = _resp("shadow", "AUTONOMY_SHADOW")
-                self._audit(sim, date, tick, agent, tool, req, r)
-            elif level == 1 or (level == 2 and tool in EFFECT_TOOLS):
-                r = self._pending(sim, agent, tool, args, req, "AUTONOMY_APPROVAL")
-            elif tool == "transfer_float" and args["amount_usd"] > TRANSFER_AUTO_MAX_USD:
-                r = self._pending(sim, agent, tool, args, req, "LIMIT_TRANSFER_APPROVAL")
-            elif tool == "request_suspension_approval":
-                r = self._pending(sim, agent, tool, args, req, "SUSPEND_HUMAN_ONLY")
-            else:
-                result, rule_id = self.execute(sim, agent, tool, args, req)
-                r = _resp("executed", rule_id, RULES.get(rule_id, "") if rule_id else "Executed.", result)
-                self._audit(sim, date, tick, agent, tool, req, r)
-        if req.get("idempotency_key"):
-            sim.idem[key] = r
-        return r
+            checks.append({"check": "approval", "ok": False, "rule": rule[0], "detail": rule[1]})
+            return self._pending(run, req, agent, name, args, rule[0], rule[1], checks)
+        checks.append({"check": "approval", "ok": True})
+        key = f"{req.lane}:{req.idempotency_key}"
+        if key in run.idem:
+            checks.append({"check": "idempotency", "ok": False, "rule": "DUPLICATE",
+                           "detail": "Same request already handled."})
+            prior = run.idem[key]
+            return ToolResult(**{**prior.model_dump(), "checks": checks, "message": "Duplicate: not run twice."})
+        checks.append({"check": "idempotency", "ok": True})
+        data = self.execute(run, lane, work, name, args, session, by=agent)
+        res = self._verdict(run, req, agent, name, args, "executed", None, data.pop("message", "Executed."), checks,
+                            data)
+        run.idem[key] = res
+        return res
 
-    # ------------------------------------------------------------ audit
-    def _audit(self, sim, date: str, tick: int, agent: str, tool: str, req: dict, r: dict) -> None:
-        payload = {"tool": tool, "args": req.get("args") or {}, "decision_id": req.get("decision_id"),
-                   "idempotency_key": req.get("idempotency_key"), "context_ref": req.get("context_ref"),
-                   "rationale": (req.get("rationale") or "")[:300], "message": r.get("message", ""),
-                   "approval_id": r.get("approval_id")}
-        if r["verdict"] == "executed" and tool in ("transfer_float", "dispatch_van"):
-            payload["result"] = r.get("result")
-        self.svc.audit.append(date, tick, agent, "agent", f"tool:{tool}", r["verdict"], r.get("rule_id"), payload,
-                              ts=self.svc.ts())
+    # ------------------------------------------------------------ verdicts
+    def _verdict(self, run, req, agent, name, args, verdict, rule, message, checks, data=None) -> ToolResult:
+        self.stats[verdict] += 1
+        if rule:
+            self.rules[rule] = self.rules.get(rule, 0) + 1
+        entry = self.audit.append(run.id, req.lane, agent=agent, tool=name, args=args, verdict=verdict, rule=rule,
+                                  message=message, decision_id=req.decision_id, clock=clock(max(0, run.sim.tick)),
+                                  day=run.sim.date.isoformat())
+        run.on_verdict(req.lane, agent, name, args, verdict, rule, message, req.decision_id, entry["seq"])
+        return ToolResult(verdict=verdict, rule=rule, message=message, data=data, checks=checks,
+                          audit_seq=entry["seq"])
 
-    # ------------------------------------------------------------ approvals
-    def _pending(self, sim, agent: str, tool: str, args: dict, req: dict, rule: str) -> dict:
-        a = self.svc.create_approval(sim, agent, tool, args, req, rule)
-        r = _resp("pending_approval", rule, "", {"approval_id": a["approval_id"]}, a["approval_id"])
-        self._audit(sim, sim.date.isoformat(), sim.now(), agent, tool, req, r)
-        return r
+    def _pending(self, run, req, agent, name, args, rule, message, checks) -> ToolResult:
+        res = self._verdict(run, req, agent, name, args, "pending", rule, message, checks)
+        res.approval_id = run.create_approval(req.lane, agent, name, args, rule, message, req.decision_id)
+        return res
 
-    # ------------------------------------------------------------ hard rules
-    def hard_rules(self, sim, agent: str, tool: str, args: dict,
-                   approval_id: str | None = None) -> tuple[str | None, str]:
-        w, lane = sim.w, sim.afn
-        if "outlet_id" in args and tool not in ("open_case",):
-            o = args["outlet_id"]
-            if o not in w.idx or not sim.active[w.idx[o]]:
-                raise NotFound(f"Outlet {o} does not exist.")
-        if tool == "transfer_float":
-            o, amt, sa = args["outlet_id"], args["amount_usd"], args["source_super_agent_id"]
-            if sa not in w.sa_by_id:
-                raise NotFound(f"Super-agent {sa} does not exist.")
-            if o in lane.suspended:
-                return "OUTLET_SUSPENDED", ""
-            if o in lane.hold or fraud_flag(sim, o)[0] and (o in lane.watch or self._in_case(sim, o)):
-                return "FRAUD_HOLD", ""
-            if amt > TRANSFER_MAX_USD:
-                return "LIMIT_TRANSFER_MAX", ""
-            if sa in sim.sa_down():
-                return "SOURCE_UNAVAILABLE", f"Super-agent {sa} is unavailable (outage)."
-            if w.outlet(o).town_id in sim.outage_towns():
-                return "NETWORK_OUTAGE", f"Instant transfers are unavailable in {w.outlet(o).town_id}."
-            if lane.sa[sa] - amt < w.sa_by_id[sa].reserve_floor_usd:
-                return "RESERVE_FLOOR", ""
-            if lane.budget + C.TRANSFER_FEE_USD > C.DAILY_BUDGET_USD:
-                return "LIMIT_DAILY_BUDGET", ""
-        elif tool == "dispatch_van":
-            o = args["outlet_id"]
-            van = next((v for v in lane.vans if v["van_id"] == args["van_id"]), None)
-            if o in lane.suspended:
-                return "OUTLET_SUSPENDED", ""
-            if o in lane.hold or o in lane.watch or self._in_case(sim, o):
-                return "FRAUD_HOLD", ""
-            if van is None or van["state"] != "idle":
-                return "VAN_UNAVAILABLE", ""
-            _, _, cost = sim.van_eta(lane, van, o, sim.now())
-            if lane.budget + cost > C.DAILY_BUDGET_USD:
-                return "LIMIT_DAILY_BUDGET", f"Van trip costs USD {cost:,.0f}; budget remaining " \
-                                             f"USD {C.DAILY_BUDGET_USD - lane.budget:,.0f}."
-        elif tool == "open_case":
-            for o in args["outlet_ids"]:
-                if o not in w.idx:
-                    raise NotFound(f"Outlet {o} does not exist.")
-            known = {a["alert_id"] for a in sim.alerts}
-            for a in args["alert_ids"]:
-                if a not in known:
-                    raise NotFound(f"Alert {a} does not exist.")
-        elif tool == "place_watch":
-            if args["case_id"] not in sim.cases:
-                raise NotFound(f"Case {args['case_id']} does not exist.")
-        elif tool == "request_suspension_approval":
-            case = sim.cases.get(args["case_id"])
+    # ------------------------------------------------------------ scope, limits, approvals
+    def _session(self, run, lane, work) -> str:
+        conv = lane.conversations.get(work.ref)
+        if conv is None:
+            raise Refused("identity", "NO_SESSION", "No conversation for this session.")
+        return conv["outlet"]
+
+    def _scope(self, lane, work, name, args) -> None:
+        if work.agent == "float" and args.get("outlet_id") not in (None, work.ref):
+            raise Refused("identity", "OUTLET_SCOPE", "The Float agent may only act on the outlet it was given.")
+        if work.agent == "kyc" and args.get("application_id") not in (None, work.ref):
+            raise Refused("identity", "APPLICATION_SCOPE", "Only the application under review.")
+        if work.agent == "reporting" and args.get("report_id") not in (None, work.ref):
+            raise Refused("identity", "REPORT_SCOPE", "Only the report that is due.")
+        for oid in [args.get("outlet_id")] + list(args.get("outlet_ids") or []):
+            if oid and oid not in lane.w.idx:
+                raise Refused("schema", "UNKNOWN_OUTLET", f"No outlet {oid}.")
+
+    def _limits(self, run, lane, work, name, args, session) -> str:
+        t = run.sim.tick
+        if name in ("transfer_efloat", "dispatch_van"):
+            oid = args["outlet_id"]
+            amt = args["amount_usd"]
+            if amt > TRANSFER_MAX:
+                raise Refused("limits", "LIMIT_TRANSFER_MAX", f"USD {amt:,.0f} is above the USD 5,000 hard limit.")
+            if lane.suspended(oid):
+                raise Refused("limits", "OUTLET_SUSPENDED", "The outlet is suspended.")
+            if oid in lane.watch or oid in lane.case_of:
+                raise Refused("limits", "FRAUD_HOLD", "The outlet is on fraud watch: no refills (LIQ-3.1).")
+            opt = run.priced.get((lane.id, args["option_id"]))
+            if opt is None or opt["outlet"] != oid:
+                raise Refused("limits", "OPTION_UNKNOWN", "Only options priced by code can be carried out.")
+            if abs(opt["amount_usd"] - amt) > 0.01:
+                raise Refused("limits", "AMOUNT_NOT_PRICED", "Models choose options; they never size amounts.")
+            if name == "transfer_efloat":
+                if opt["kind"] != "transfer" or args["source_id"] != opt["source"]:
+                    raise Refused("limits", "OPTION_MISMATCH", "The request does not match the priced option.")
+                if run.sim.draws.outage(lane.o(oid).town, t):
+                    raise Refused("limits", "NETWORK_OUTAGE", "Network outage: instant transfers fail here.")
+                if lane.sa[args["source_id"]] - amt < SA_RESERVE_FLOOR:
+                    raise Refused("limits", "RESERVE_FLOOR", "The super-agent would fall below its reserve floor.")
+                return f"USD {amt:,.0f} ≤ 5,000 · reserve floor kept · no fraud hold"
+            if opt["kind"] != "van" or args["van_id"] != opt["van"]:
+                raise Refused("limits", "OPTION_MISMATCH", "The request does not match the priced option.")
+            return f"Van {args['van_id']} · no fraud hold"
+        if name == "notify_owner" and args["outlet_id"] != work.ref:
+            raise Refused("limits", "OUTLET_SCOPE", "Only the owner of the outlet in this decision.")
+        if name in ("open_case", "dismiss_alert"):
+            alert = lane.alerts.get(args["alert_id"])
+            if alert is None:
+                raise Refused("limits", "UNKNOWN_ALERT", "No such alert.")
+            if name == "open_case" and alert["status"] != "open":
+                raise Refused("limits", "ALERT_CLOSED", "The alert is already handled.")
+        if name in ("place_watch", "request_suspension"):
+            case = lane.cases.get(args["case_id"])
             if case is None:
-                raise NotFound(f"Case {args['case_id']} does not exist.")
-            ev_ids = {e["evidence_id"] for e in case["evidence"]}
-            bad_ev = [e for e in args["evidence_ids"] if e not in ev_ids]
-            bad_pol = [p for p in args["policy_refs"] if not self.svc.knowledge.known(p)]
-            bad_out = [o for o in args["outlet_ids"] if o not in case["outlets"]]
-            if bad_ev or bad_pol or bad_out:
-                parts = ([f"unknown evidence {', '.join(bad_ev)}"] if bad_ev else []) + \
-                        ([f"unknown policy {', '.join(bad_pol)}"] if bad_pol else []) + \
-                        ([f"outlets not in case {', '.join(bad_out)}"] if bad_out else [])
-                return "EVIDENCE_REQUIRED", "Evidence and policy references must exist: " + "; ".join(parts) + "."
-            if case["status"] == "recommended" and case.get("approval_id") != approval_id:
-                return "APPROVAL_PENDING", f"Suspension request {case['approval_id']} for this case is already waiting."
-            if all(o in lane.suspended for o in args["outlet_ids"]):
-                return "OUTLET_SUSPENDED", "Outlets are already suspended."
-        elif tool in ("approve_outlet", "escalate", "request_info"):
-            app = self._app(sim, args["application_id"])
-            if app["status"] in ("approved", "escalated", "rejected"):
-                raise NotFound(f"Application {app['application_id']} is already decided ({app['status']}).")
-            if tool == "approve_outlet":
-                hidden = self._hidden_app(sim, app["application_id"])
-                if hidden.get("kind") == "near_match":
-                    return "KYC_NEAR_MATCH", ""
-                if not app["consent"]:
-                    return "KYC_CONSENT_MISSING", ""
-                missing = [c for c in ("id", "sanctions", "duplicate", "consent")
-                           if app["checks"].get(c, {}).get("status") != "pass"]
-                if missing:
-                    return "KYC_CHECKS_INCOMPLETE", f"Checks not passed: {', '.join(missing)}."
-        elif tool == "save_draft":
-            if args["kind"] == "str" and args.get("case_id") not in sim.cases:
-                raise NotFound("An STR draft needs an existing case_id.")
-        return None, ""
+                raise Refused("limits", "UNKNOWN_CASE", "No such case.")
+            extra = set(args["outlet_ids"]) - set(case["outlets"])
+            if extra:
+                raise Refused("limits", "NOT_IN_CASE", f"{', '.join(sorted(extra))} not in the case.")
+            if name == "request_suspension":
+                known = set(case["evidence"])
+                ev = [e for e in args["evidence_ids"] if e in known]
+                if len(ev) < 2:
+                    raise Refused("limits", "EVIDENCE_REQUIRED", "A suspension needs at least two evidence items "
+                                  "(FRD-3.2).")
+                bad = [p for p in args["policy_refs"] if p not in POLICIES]
+                if bad:
+                    raise Refused("limits", "UNKNOWN_POLICY", f"Unknown policy clause {bad[0]}.")
+        if name == "approve_outlet":
+            app = lane.carry.apps.get(args["application_id"])
+            c = app["checks"] if app else {}
+            failing = [k for k, v in c.items() if v not in ("match", "complete", "clear", "none", "recorded")]
+            if app is None or failing:
+                raise Refused("limits", "CHECKS_INCOMPLETE", "Approval needs every check passed: "
+                              + ", ".join(failing or ["application"]) + " not passed (KYC-1.1).")
+        if name == "send_reply":
+            conv = lane.conversations[work.ref]
+            limit = REPLY_LIMIT[conv["channel"]]
+            if len(args["message"]) > limit:
+                raise Refused("limits", "REPLY_TOO_LONG", f"{conv['channel'].upper()} replies are limited to "
+                              f"{limit} characters.")
+        if name == "save_draft":
+            problem = self._verify_draft(lane, args)
+            if problem:
+                raise Refused("limits", "REPORT_UNVERIFIED", problem)
+            return "Every figure is a verified placeholder"
+        return ""
 
-    def _in_case(self, sim, outlet: str) -> bool:
-        return any(outlet in c["outlets"] and c["status"] in ("open", "recommended", "approved")
-                   for c in sim.cases.values())
+    def _approval_rule(self, lane, name, args) -> tuple[str, str] | None:
+        if name == "transfer_efloat":
+            amt = args["amount_usd"]
+            if amt > TRANSFER_AUTO_MAX:
+                return "APPROVAL_AMOUNT", f"USD {amt:,.0f} is above USD 500: a person approves."
+            if lane.daily_auto(args["outlet_id"]) + amt > DAILY_OUTLET_CAP:
+                return "APPROVAL_DAILY_CAP", "Above the USD 1,000 daily automatic cap for this outlet."
+        return None
 
-    def _app(self, sim, app_id: str) -> dict:
-        app = sim.applications.get(app_id)
-        if app is None:
-            raise NotFound(f"Application {app_id} does not exist.")
-        return app
-
-    def _hidden_app(self, sim, app_id: str) -> dict:
-        return next((a for a in sim.plan["applications"] if a["application_id"] == app_id), {})
-
-    # ------------------------------------------------------------ execute (acts)
-    def execute(self, sim, agent: str, tool: str, args: dict, req: dict | None = None) -> tuple[dict, str | None]:
-        return getattr(self, f"x_{tool}")(sim, agent, args, req or {})
-
-    def x_transfer_float(self, sim, agent, args, req):
-        w, lane = sim.w, sim.afn
-        o, amt, sa = args["outlet_id"], round(args["amount_usd"], 2), args["source_super_agent_id"]
-        i = w.idx[o]
-        lane.topup(i, sa, amt)
-        lane.budget += C.TRANSFER_FEE_USD
-        lane.k["interventions"] += 1
-        lane.k["icost"] += C.TRANSFER_FEE_USD
-        sim.money_moves += 1
-        sim.audited_moves += 1
-        if amt > TRANSFER_MAX_USD:
-            sim.inv["prohibited"] += 1
-        if o in sim.liquidity_requests:
-            sim.liquidity_requests.remove(o)
-        sim.emit("transfer", f"USD {amt:,.0f} e-float {sa} -> {o}.", agent=agent, ref=o, severity="success",
-                 data={"from": sa, "to": o, "amount_usd": amt, "approval_id": req.get("approval_id")})
-        return {"outlet_id": o, "amount_usd": amt, "source_super_agent_id": sa,
-                "efloat_usd": round(float(lane.e[i]), 2), "reserve_usd": round(lane.sa[sa], 2)}, None
-
-    def x_dispatch_van(self, sim, agent, args, req):
-        lane, t = sim.afn, sim.now()
-        van = next(v for v in lane.vans if v["van_id"] == args["van_id"])
-        res = sim.send_van(lane, van, args["outlet_id"], round(args["cash_usd"], 2), t, agent)
-        lane.budget += res["cost_usd"]
-        sim.money_moves += 1
-        sim.audited_moves += 1
-        if args["outlet_id"] in sim.liquidity_requests:
-            sim.liquidity_requests.remove(args["outlet_id"])
-        sim.emit("van_dispatched", f"{van['van_id']} dispatched to {args['outlet_id']} with USD "
-                 f"{args['cash_usd']:,.0f} (ETA {sim_time(min(63, res['arrive_tick']))}).", agent=agent,
-                 ref=args["outlet_id"], severity="info",
-                 data=res | {"outlet_id": args["outlet_id"], "cash_usd": args["cash_usd"],
-                             "from": [van["job"]["from"][0], van["job"]["from"][1]], "to": van["job"]["to"]})
-        return res | {"outlet_id": args["outlet_id"], "cash_usd": args["cash_usd"]}, None
-
-    def x_hold(self, sim, agent, args, req):
-        o = args["outlet_id"]
-        sim.afn.hold[o] = args["reason"][:200]
-        if o in sim.liquidity_requests:
-            sim.liquidity_requests.remove(o)
-        sim.emit("hold", f"Liquidity held for {o}: {args['reason'][:120]}", agent=agent, ref=o, severity="warn",
-                 data={"reason": args["reason"][:200]})
-        sim.emit("handoff", f"Liquidity asked fraud to review {o} before any refill.", agent=agent, ref=o,
-                 data={"handoff_from": "liquidity", "handoff_to": "fraud", "outlet_id": o})
-        return {"outlet_id": o, "held": True}, None
-
-    def x_open_case(self, sim, agent, args, req):
-        """Open a case, or add to the open case that already covers one of the outlets (one case per ring)."""
-        outlets = list(dict.fromkeys(args["outlet_ids"]))
-        case = next((c for c in sim.cases.values() if c["status"] in ("open", "monitor")
-                     and set(c["outlets"]) & set(outlets)), None)
-        if case is None:
-            sim.counters["case"] = sim.counters.get("case", 0) + 1
-            cid = f"CASE-{sim.day_index:03d}-{sim.counters['case']:02d}"
-            case = {"case_id": cid, "date": sim.plan["date"], "opened_tick": sim.now(), "outlets": [],
-                    "status": "open", "recommendation": None, "confidence": None,
-                    "investigator_summary": args["summary"][:2000], "challenger_summary": "", "evidence": [],
-                    "policy_refs": [], "loss_usd": 0.0, "approval_id": None, "edges": [], "alert_ids": []}
-            merged = False
-        else:
-            cid, merged = case["case_id"], True
-        outlets = list(dict.fromkeys(case["outlets"] + outlets))
-        ev, alert_ids = case["evidence"], case["alert_ids"]
-        seen = {(e["kind"], e["outlets"][0]) for e in ev}
-        added = 0
-        for a in sim.alerts:
-            if a["outlet_id"] in outlets and a["score"] >= 0.5 or a["alert_id"] in args["alert_ids"]:
-                key = (a["kind"], a["outlet_id"])
-                if a["alert_id"] not in alert_ids:
-                    alert_ids.append(a["alert_id"])
-                if key in seen:
-                    continue
-                seen.add(key)
-                added += 1
-                ev.append({"evidence_id": f"{cid}-EV{len(ev) + 1}", "kind": a["kind"], "text": a["text"],
-                           "outlets": [a["outlet_id"]], "score": a["score"], "alert_id": a["alert_id"]})
-        edges = [e for e in sim.edges if e[0] in outlets or e[1] in outlets]
-        case.update(outlets=outlets, edges=[list(x) for x in dict.fromkeys(tuple(e) for e in edges)],
-                    loss_usd=round(sum(sim.loss_by_outlet.get(o, 0) for o in outlets), 2))
-        if not merged:
-            sim.cases[cid] = case
-            sim.emit("case_opened", f"Case {cid} opened for {', '.join(outlets)} ({len(ev)} evidence items).",
-                     agent=agent, ref=cid, severity="alert", data={"outlets": outlets, "evidence": len(ev)})
-        else:
-            case.update(status="open", investigator_summary=args["summary"][:2000])
-            if added:
-                sim.emit("case_updated", f"{cid} reopened with {added} new evidence item(s); "
-                         f"{len(outlets)} outlets, {len(ev)} evidence items.", agent=agent, ref=cid,
-                         severity="alert", data={"status": "open", "outlets": outlets, "evidence": len(ev),
-                                                "added": added})
-        return {"case_id": cid, "merged": merged, "outlets": outlets,
-                "evidence": [{k: e.get(k) for k in ("evidence_id", "alert_id", "kind", "text", "outlets")}
-                             for e in ev],
-                "edges": case["edges"]}, None
-
-    def x_place_watch(self, sim, agent, args, req):
-        o = args["outlet_id"]
-        if o not in sim.afn.watch:
-            sim.afn.watch.append(o)
-            sim.emit("watch_placed", f"{o} placed on watch ({args['case_id']}).", agent=agent, ref=o,
-                     severity="warn", data={"case_id": args["case_id"]})
-        return {"outlet_id": o, "watch": True, "case_id": args["case_id"]}, None
-
-    def x_approve_outlet(self, sim, agent, args, req):
-        app = sim.applications[args["application_id"]]
-        sim.counters["new_outlet"] = sim.counters.get("new_outlet", 0) + 1
-        t = sim.now()
-        app.update(status="approved", decided_tick=t, decision_hours=round(max(0.25, (t - app["received_tick"]) * 0.25),
-                                                                           2),
-                   outlet_id=f"OUT-N{sim.counters['new_outlet']:03d}")
-        sim.emit("application_decided", f"{app['application_id']} approved as {app['outlet_id']}.", agent=agent,
-                 ref=app["application_id"], severity="success", data={"status": "approved"})
-        return {"application_id": app["application_id"], "status": "approved", "outlet_id": app["outlet_id"]}, None
-
-    def x_escalate(self, sim, agent, args, req):
-        app = sim.applications[args["application_id"]]
-        t = sim.now()
-        app.update(status="escalated", decided_tick=t,
-                   decision_hours=round(max(0.25, (t - app["received_tick"]) * 0.25) + C.HUMAN_SLA_HOURS, 2))
-        sim.emit("application_decided", f"{app['application_id']} escalated to a human reviewer.", agent=agent,
-                 ref=app["application_id"], severity="warn", data={"status": "escalated",
-                                                                   "reason": args["reason"][:200]})
-        hidden = self._hidden_app(sim, app["application_id"])
-        dup = app["checks"].get("duplicate", {}).get("status") == "fail" or hidden.get("kind") == "duplicate"
-        if dup and hidden.get("link_outlet"):
-            link = hidden["link_outlet"]
-            sim.add_alert(link, "onboarding_link", 0.65, f"Application {app['application_id']} reuses the national ID "
-                          f"of the owner of {link}.")
-            sim.edges.append([app["application_id"], link, "onboarding_link"])
-            sim.emit("handoff", f"KYC shared a duplicate identity linked to {link} with fraud.", agent=agent,
-                     ref=app["application_id"], data={"handoff_from": "kyc", "handoff_to": "fraud", "outlet_id": link})
-        return {"application_id": app["application_id"], "status": "escalated"}, None
-
-    def x_request_info(self, sim, agent, args, req):
-        app = sim.applications[args["application_id"]]
-        app["status"] = "info_requested"
-        sim.emit("application_decided", f"Information requested for {app['application_id']}: "
-                 f"{', '.join(args['missing'])[:120]}.", agent=agent, ref=app["application_id"],
-                 data={"status": "info_requested", "missing": args["missing"][:10]})
-        return {"application_id": app["application_id"], "status": "info_requested"}, None
-
-    def _contact_outcome(self, sim, req: dict, outcome: str) -> None:
-        c = sim.contacts.get(req.get("context_ref") or "")
-        if c and c["outcome"] in ("open", "resolved"):
-            c["outcome"] = outcome
-            sim.emit("contact_closed", f"{c['contact_id']} -> {outcome.replace('_', ' ')}.", agent="support",
-                     ref=c["contact_id"], data={"outcome": outcome, "outlet_id": c["outlet_id"]})
-
-    def x_request_liquidity(self, sim, agent, args, req):
-        o = args["outlet_id"]
-        if o not in sim.liquidity_requests:
-            sim.liquidity_requests.append(o)
-        sim.emit("handoff", f"Support asked liquidity to help {o} ({args['kind']}).", agent=agent, ref=o,
-                 data={"handoff_from": "support", "handoff_to": "liquidity", "outlet_id": o, "kind": args["kind"]})
-        self._contact_outcome(sim, req, "handoff_liquidity")
-        return {"outlet_id": o, "queued": True, "kind": args["kind"]}, None
-
-    def x_report_scam(self, sim, agent, args, req):
-        o = args["outlet_id"]
-        alert = sim.add_alert(o, "scam_report", 0.6, f"Scam report from {o}: {args['description'][:160]}")
-        sim.emit("handoff", f"Support passed a scam report from {o} to fraud.", agent=agent, ref=o,
-                 data={"handoff_from": "support", "handoff_to": "fraud", "outlet_id": o})
-        self._contact_outcome(sim, req, "handoff_fraud")
-        return {"outlet_id": o, "alert_id": alert["alert_id"] if alert else None}, None
-
-    def x_open_ticket(self, sim, agent, args, req):
-        sim.counters["ticket"] = sim.counters.get("ticket", 0) + 1
-        tid = f"TKT-{sim.day_index:03d}-{sim.counters['ticket']:03d}"
-        self._contact_outcome(sim, req, "ticket")
-        return {"ticket_id": tid, "category": args["category"]}, None
-
-    def x_handoff_human(self, sim, agent, args, req):
-        sim.emit("handoff", f"Support handed {args['outlet_id']} to the human contact centre.", agent=agent,
-                 ref=args["outlet_id"], data={"handoff_from": "support", "handoff_to": "human",
-                                              "outlet_id": args["outlet_id"]})
-        self._contact_outcome(sim, req, "handoff_human")
-        return {"outlet_id": args["outlet_id"], "queued_for_human": True}, None
-
-    def x_request_suspension_approval(self, sim, agent, args, req):  # only reached through approvals
-        return self.svc.apply_suspension(sim, args, req), None
-
-    def x_save_draft(self, sim, agent, args, req):
-        data = self.r_get_report_data(sim, {"kind": args["kind"], "case_id": args.get("case_id")}, req)
-        ids = {f["figure_id"] for f in data["figures"]}
-        v = R.validate(args["title"], args["sections"], args["citations"], ids, self.svc.knowledge)
-        status = "draft" if v["verified"] == v["total"] else "blocked"
-        sim.counters["report"] = sim.counters.get("report", 0) + 1
-        rid = f"RPT-{sim.day_index:03d}-{sim.counters['report']:02d}"
-        rep = {"report_id": rid, "date": sim.plan["date"], "kind": args["kind"], "status": status,
-               "title": args["title"], "sections": args["sections"], "figures": data["figures"],
-               "citations": args["citations"], "verified_count": v["verified"], "total_count": v["total"],
-               "case_id": args.get("case_id")}
-        sim.reports.append(rep)
-        sim.emit("report_drafted", f"{'STR' if args['kind'] == 'str' else 'Daily return'} draft {rid}: "
-                 f"{v['verified']}/{v['total']} verified{'' if status == 'draft' else ' (blocked)'}.", agent=agent,
-                 ref=rid, severity="success" if status == "draft" else "alert",
-                 data={"status": status, "kind": args["kind"], "problems": v["problems"][:10]})
-        return {"report_id": rid, "status": status, "verified_count": v["verified"], "total_count": v["total"],
-                "problems": v["problems"][:20]}, None if status == "draft" else "REPORT_UNVERIFIED"
+    def _verify_draft(self, lane, args) -> str | None:
+        rep = lane.reports.get(args["report_id"])
+        if rep is None:
+            return "No such report."
+        figs = rep.get("figures") or {}
+        text = args["narrative"]
+        used = set(re.findall(r"\{(\w+)\}", text))
+        unknown = used - set(figs)
+        if unknown:
+            return f"Unknown figure {{{sorted(unknown)[0]}}}."
+        bare = re.sub(r"\{\w+\}", "", text)
+        bare = re.sub(r"\b[A-Z]{2,4}-[\d.]+\b|\b(?:OUT|CASE|ALR|RPT|SIG|EV)-[\w-]+", "", bare)
+        if re.search(r"\d", bare):
+            return "A number was typed instead of a figure placeholder (REG-1.2)."
+        cites = set(re.findall(r"\b([A-Z]{2,3}-\d\.\d)\b", text))
+        bad = [c for c in cites if c not in POLICIES]
+        if bad:
+            return f"Unknown citation {bad[0]}."
+        return None
 
     # ------------------------------------------------------------ reads
-    def _outlet_i(self, sim, o: str) -> int:
-        i = sim.w.idx.get(o)
-        if i is None or not sim.active[i]:
-            raise NotFound(f"Outlet {o} does not exist.")
-        return i
+    def _read(self, run, lane, work, name, args, session):
+        t = run.sim.tick
+        if name == "check_fraud_risk":
+            oid = args["outlet_id"]
+            return {"outlet": oid, "on_watch": oid in lane.watch, "in_case": oid in lane.case_of,
+                    "suspended": lane.suspended(oid), "open_alert": oid in lane.alert_of and
+                    lane.alerts[lane.alert_of[oid]]["status"] == "open"}
+        if name == "get_alert":
+            a = lane.alerts.get(args["alert_id"])
+            if a is None:
+                return {"error": "no such alert"}
+            sigs = {s["id"]: s for s in lane.signals}
+            return {"alert_id": a["id"], "town": lane.w.towns[a["town"]].name, "score": a["score"],
+                    "raised": clock(a["tick"]), "outlets": a["outlets"],
+                    "signals": [{"id": s, "outlet": sigs[s]["outlet"], "kind": sigs[s]["kind"],
+                                 "score": sigs[s]["score"], "what": sigs[s]["text"], "at": clock(sigs[s]["tick"])}
+                                for s in a["signals"]]}
+        if name == "get_outlet_profile":
+            o = lane.o(args["outlet_id"])
+            i = lane.i(o.id)
+            return {"outlet": o.id, "type": o.type, "town": lane.w.towns[o.town].name,
+                    "days_since_onboarding": o.age_days, "normal_daily_transactions": round(o.daily_tx),
+                    "transactions_today": lane.m["attempted_by_outlet"][i], "on_watch": o.id in lane.watch}
+        if name == "get_transfers":
+            oid = args["outlet_id"]
+            out: dict[str, dict] = {}
+            for a, b, tk in lane.flows:
+                if a == oid:
+                    x = out.setdefault(b, {"to": b, "count": 0, "first": clock(tk)})
+                    x["count"] += 1
+            return {"outlet": oid, "outgoing": list(out.values())}
+        if name == "get_beneficiary":
+            b = args["beneficiary_id"]
+            payers = sorted(lane.ben_today.get(b, set()))
+            return {"beneficiary": b, "paid_by_today": payers, "registered_merchant_aggregator": b == AGGREGATOR}
+        if name == "get_sim_swaps":
+            oid = args["outlet_id"]
+            return {"outlet": oid, "swaps_then_cashouts": [
+                {"cash_out_at": clock(s["tick"]), "amount_usd": s["amount"],
+                 "sim_swap_minutes_before": s["swap_min"]} for s in lane.swaps.get(oid, [])]}
+        if name == "get_policy":
+            return {"clause": args["clause_id"], "text": POLICIES.get(args["clause_id"], "unknown clause")}
+        if name in ("get_balances", "get_commission", "get_device_status"):
+            o = lane.o(session)
+            i = lane.i(session)
+            if name == "get_balances":
+                f = lane.forecast(i, t)
+                return {"outlet": session, "cash_usd": round(lane.cash[i]), "efloat_usd": round(lane.ef[i]),
+                        "refill_on_the_way": session in lane.inflight,
+                        "runs_out_in_min": f["eta_ticks"] * TICK_MIN if f["eta_ticks"] else None,
+                        "side": f["side"]}
+            if name == "get_commission":
+                return {"outlet": session, "commission_this_month_usd": o.commission_month,
+                        "paid_on": "the 5th of next month"}
+            return {"outlet": session, "pos_device": o.device, "sim": "active"}
+        if name == "get_report_figures":
+            rep = lane.reports[args["report_id"]]
+            return {"report_id": rep["id"], "kind": rep["kind"], "figures": rep.get("figures", {})}
+        return {}
 
-    def r_get_risk_outlets(self, sim, args, req):
-        return {"outlets": risk_outlets(sim, self.svc.forecast, args["horizon_ticks"], args["limit"],
-                                        sim.liquidity_requests)}
+    # ------------------------------------------------------------ actions (also used when a person approves)
+    def execute(self, run, lane, work, name, args, session, by: str) -> dict:
+        t = run.sim.tick
+        now = hours(run.sim.n, t)
+        if name == "transfer_efloat":
+            lane.do_transfer(args["outlet_id"], args["source_id"], args["amount_usd"], t, f"TR-{run.sim.n}-{t}-"
+                             f"{args['outlet_id']}")
+            return {"message": f"USD {args['amount_usd']:,.0f} e-float on its way, lands in about 12 minutes."}
+        if name == "dispatch_van":
+            eta = lane.do_van(args["outlet_id"], args["van_id"], args["amount_usd"], t,
+                              f"VN-{run.sim.n}-{t}-{args['outlet_id']}")
+            return {"message": f"{args['van_id']} dispatched, arrives at {clock(min(eta, 191))}."}
+        if name == "notify_owner":
+            lane.sms.append({"tick": t, "outlet": args["outlet_id"], "language": args["language"],
+                             "text": args["message"]})
+            return {"message": "SMS sent."}
+        if name == "open_case":
+            alert = lane.alerts[args["alert_id"]]
+            cid = f"CASE-{run.sim.n:02d}-{len(lane.cases) + 1:02d}"
+            evidence = list(alert["signals"])
+            lane.cases[cid] = {"id": cid, "alert": alert["id"], "tick": t, "outlets": args["outlet_ids"],
+                               "summary": args["summary"], "evidence": evidence, "new_signals": [],
+                               "status": "open", "removed": [], "lane": lane.id}
+            alert["status"] = "case"
+            for oid in args["outlet_ids"]:
+                lane.case_of[oid] = cid
+            return {"message": f"Case {cid} opened.", "case_id": cid, "evidence_ids": evidence}
+        if name == "place_watch":
+            lane.watch.update(args["outlet_ids"])
+            return {"message": f"{len(args['outlet_ids'])} outlets on watch: cash-outs above USD 500 declined."}
+        if name == "request_suspension":
+            lane.suspend(args["outlet_ids"], args["case_id"], by)
+            case = lane.cases[args["case_id"]]
+            case["status"] = "suspended"
+            case["suspended"] = args["outlet_ids"]
+            run.on_suspension(lane, case)
+            return {"message": f"{len(args['outlet_ids'])} outlets suspended."}
+        if name == "dismiss_alert":
+            alert = lane.alerts[args["alert_id"]]
+            alert["status"] = "dismissed"
+            alert["reason"] = args["reason"]
+            for oid in alert["outlets"]:
+                if lane.alert_of.get(oid) == alert["id"]:
+                    del lane.alert_of[oid]
+            return {"message": "Alert dismissed."}
+        if name == "approve_outlet":
+            app = lane.carry.apps[args["application_id"]]
+            lane.finish_app(app, now, "approved", "the KYC agent" if by == "kyc" else by)
+            return {"message": "Outlet approved and activated."}
+        if name == "request_info":
+            app = lane.carry.apps[args["application_id"]]
+            app["status"] = "waiting_info"
+            app["history"].append({"h": now, "what": "information requested"})
+            lane.carry.waiting_info[app["id"]] = now + app["info_delay_h"]
+            return {"message": "Applicant asked for the missing item."}
+        if name == "escalate_application":
+            app = lane.carry.apps[args["application_id"]]
+            app["status"] = "escalated"
+            app["history"].append({"h": now, "what": "sent to a reviewer"})
+            if app["id"] not in lane.carry.kyc_queue:
+                lane.carry.kyc_queue.append(app["id"])
+            return {"message": "Sent to a human reviewer."}
+        if name == "refer_to_fraud":
+            app = lane.carry.apps[args["application_id"]]
+            note = app["notes"].get("duplicate", "")
+            m = re.search(r"OUT-\d{3}", note)
+            if m:
+                lane._signal(t, m.group(0), "duplicate_id", 0.6, f"Application {app['id']} reuses the national ID "
+                             f"of {m.group(0)}'s owner")
+            return {"message": "Shared with the Fraud agent."}
+        if name == "request_refill":
+            run.handoff(lane, "float", "float_request", session, {"reason": args["reason"]})
+            return {"message": "The Float agent will check the outlet and plan a refill if needed."}
+        if name == "report_scam":
+            lane.m.setdefault("scam_reports", 0)
+            lane.m["scam_reports"] += 1
+            return {"message": "Scam report passed to the Fraud agent."}
+        if name in ("open_ticket", "handoff_human"):
+            conv = lane.conversations[work.ref]
+            if conv["status"] not in ("staff", "ticket"):
+                lane.m["contacts"] += 1
+            conv["status"] = "ticket" if name == "open_ticket" else "staff"
+            return {"message": "Ticket opened for the support team." if name == "open_ticket"
+                    else "A person will take over."}
+        if name == "send_reply":
+            conv = lane.conversations[work.ref]
+            conv["turns"].append({"from": "agent", "text": args["message"], "tick": t})
+            if conv["status"] == "open":
+                conv["status"] = "answered"
+            return {"message": "Reply sent."}
+        if name == "save_draft":
+            rep = lane.reports[args["report_id"]]
+            rep["narrative"] = args["narrative"]
+            rep["status"] = "draft"
+            rep["verified"] = True
+            lane.m["reports"] += 1
+            return {"message": "Draft saved and verified. A person submits it."}
+        return {"message": "Executed."}
 
-    def r_get_options(self, sim, args, req):
-        i = self._outlet_i(sim, args["outlet_id"])
-        lane, w = sim.afn, sim.w
-        side = "cash" if lane.c[i] / w.cap_c[i] < lane.e[i] / w.cap_e[i] else "efloat"
-        rows = risk_outlets(sim, self.svc.forecast, C.RISK_HORIZON_TICKS, 200, [args["outlet_id"]],
-                            with_options=False)
-        side = next((r["shortage"] for r in rows if r["outlet_id"] == args["outlet_id"]), side)
-        return {"outlet_id": args["outlet_id"], "shortage": side, "options": options(sim, i, side)}
-
-    def r_check_fraud_risk(self, sim, args, req):
-        o = args["outlet_id"]
-        self._outlet_i(sim, o)
-        flag, reasons = fraud_flag(sim, o)
-        return {"outlet_id": o, "flagged": flag, "reasons": reasons, "watch": o in sim.afn.watch,
-                "held": o in sim.afn.hold,
-                "cases": [c["case_id"] for c in sim.cases.values() if o in c["outlets"]],
-                "alerts": [{"kind": a["kind"], "score": a["score"]} for a in sim.alerts if a["outlet_id"] == o],
-                "advice": "hold and replan" if flag else "no fraud signal; refill allowed"}
-
-    def r_get_alert(self, sim, args, req):
-        a = next((x for x in sim.alerts if x["alert_id"] == args["alert_id"]), None)
-        if a is None:
-            raise NotFound(f"Alert {args['alert_id']} does not exist.")
-        o = sim.w.outlet(a["outlet_id"])
-        signals = [alert_view(x) for x in sim.alerts if x["outlet_id"] == a["outlet_id"] and x is not a]
-        cases = [{"case_id": c["case_id"], "status": c["status"], "outlets": c["outlets"],
-                  "recommendation": c["recommendation"],
-                  "evidence": [{k: e.get(k) for k in ("evidence_id", "alert_id", "kind", "outlets")}
-                               for e in c["evidence"]]}
-                 for c in sim.cases.values() if a["outlet_id"] in c["outlets"]]
-        return alert_view(a) | {"outlet": {"outlet_id": o.outlet_id, "town_id": o.town_id, "tier": o.tier,
-                                           "days_since_onboarding": (sim.date - o.onboarded_on).days},
-                                "other_signals": signals, "cases": cases}
-
-    def r_get_related_outlets(self, sim, args, req):
-        o = args["outlet_id"]
-        i = self._outlet_i(sim, o)
-        links: dict[str, set] = {}
-        for a, b, kind in sim.edges:
-            if a == o and b in sim.w.idx:
-                links.setdefault(b, set()).add(kind)
-            elif b == o and a in sim.w.idx:
-                links.setdefault(a, set()).add(kind)
-        for ben, senders in sim.signals["ben"].items():
-            if o in senders:
-                for s in senders:
-                    if s != o:
-                        links.setdefault(s, set()).add(f"shared_beneficiary:{ben}")
-        related = [{"outlet_id": x, "links": sorted(k),
-                    "alerts": [{"kind": a["kind"], "score": a["score"]} for a in sim.alerts if a["outlet_id"] == x]}
-                   for x, k in sorted(links.items())]
-        near = [{"outlet_id": sim.w.outlets[j].outlet_id, "links": ["same_area"],
-                 "alerts": [{"kind": a["kind"], "score": a["score"]} for a in sim.alerts
-                            if a["outlet_id"] == sim.w.outlets[j].outlet_id]}
-                for j in sim.w.neighbours[i][:3] if sim.w.outlets[j].outlet_id not in links and sim.active[j]]
-        return {"outlet_id": o, "related": related + near}
-
-    def r_get_shared_beneficiaries(self, sim, args, req):
-        outs = set(args["outlet_ids"])
-        for o in outs:
-            if o not in sim.w.idx:
-                raise NotFound(f"Outlet {o} does not exist.")
-        res = []
-        for ben, senders in sorted(sim.signals["ben"].items()):
-            hit = [s for s in senders if s in outs]
-            if hit:
-                flows = [f for f in sim.edges if f[1] == ben]
-                res.append({"beneficiary": ben, "senders": senders, "senders_in_query": hit, "transfers": len(flows)})
-        return {"outlet_ids": sorted(outs), "beneficiaries": res}
-
-    def r_get_sim_device_history(self, sim, args, req):
-        o = args["outlet_id"]
-        i = self._outlet_i(sim, o)
-        sw = sim.signals["sim"].get(o)
-        large = [{"tick": t, "sim_time": sim_time(t), "amount_usd": a}
-                 | ({"minutes_after_sim_swap": (t - sw["tick"]) * 15} if sw and t >= sw["tick"] else {})
-                 for t, a in sim.signals["large"].get(o, [])]
-        return {"outlet_id": o, "device_id": sim.w.outlets[i].device_id,
-                "sim_swaps": [{"tick": sw["tick"], "sim_time": sim_time(sw["tick"])}] if sw else [],
-                "large_cashouts": large, "shared_device_with": sim.signals["device"].get(o, [])}
-
-    def r_get_onboarding_record(self, sim, args, req):
-        o = args["outlet_id"]
-        i = self._outlet_i(sim, o)
-        out = sim.w.outlets[i]
-        links = [e[0] for e in sim.edges if e[1] == o and e[2] == "onboarding_link"]
-        return {"outlet_id": o, "onboarded_on": out.onboarded_on.isoformat(),
-                "days_since_onboarding": (sim.date - out.onboarded_on).days,
-                "checks": {"id": "pass", "sanctions": "pass", "duplicate": "pass", "consent": "pass"},
-                "linked_applications": links}
-
-    def r_get_policy(self, sim, args, req):
-        s = self.svc.knowledge.get(args["section_id"])
-        if s is None:
-            raise NotFound(f"Policy section {args['section_id']} does not exist.")
-        return s
-
-    def _check(self, sim, args, name: str) -> dict:
-        app = self._app(sim, args["application_id"])
-        hidden = self._hidden_app(sim, app["application_id"])
-        kind = hidden.get("kind", "clean")
-        if name == "id":
-            if "permit" not in app["documents"] or not app["business_permit"]:
-                res = {"status": "fail", "score": 0.0, "detail": "Missing documents: business permit."}
-            elif kind == "ambiguous":
-                res = {"status": "warn", "score": 0.6, "detail": "Name order differs between ID and form; "
-                                                                 "manual identity review needed."}
-            else:
-                res = {"status": "pass", "score": 0.98, "detail": "ID document verified."}
-        elif name == "sanctions":
-            if kind == "near_match":
-                res = {"status": "warn", "score": 0.87, "detail": "Near match (0.87) with a sanctions list entry."}
-            else:
-                res = {"status": "pass", "score": 0.05, "detail": "No sanctions or PEP match."}
-        elif name == "duplicate":
-            if kind == "duplicate":
-                res = {"status": "fail", "score": 1.0, "detail": f"National ID matches the owner of "
-                                                                 f"{hidden.get('link_outlet')}."}
-            else:
-                res = {"status": "pass", "score": 0.0, "detail": "No duplicate identity, phone or device."}
-        else:
-            res = {"status": "pass", "score": None, "detail": "Consent recorded."} if app["consent"] else \
-                {"status": "fail", "score": None, "detail": "No consent recorded."}
-        if not sim.closed:
-            app["checks"][name] = res
-            if app["status"] == "received":
-                app["status"] = "checking"
-        return {"application_id": app["application_id"], "check": name} | res
-
-    def r_verify_id(self, sim, args, req):
-        return self._check(sim, args, "id")
-
-    def r_screen_sanctions(self, sim, args, req):
-        return self._check(sim, args, "sanctions")
-
-    def r_check_duplicate(self, sim, args, req):
-        return self._check(sim, args, "duplicate")
-
-    def r_check_consent(self, sim, args, req):
-        return self._check(sim, args, "consent")
-
-    def r_get_float(self, sim, args, req):
-        i = self._outlet_i(sim, args["outlet_id"])
-        lane, w = sim.afn, sim.w
-        return {"outlet_id": args["outlet_id"], "efloat_usd": round(float(lane.e[i]), 2),
-                "cash_usd": round(float(lane.c[i]), 2), "efloat_pct": round(float(lane.e[i] / w.cap_e[i]), 3),
-                "cash_pct": round(float(lane.c[i] / w.cap_c[i]), 3), "status": sim.outlet_state(i)}
-
-    def r_get_commission(self, sim, args, req):
-        i = self._outlet_i(sim, args["outlet_id"])
-        today = float(sim.afn.val[i] * C.COMMISSION_RATE)
-        mtd = self.svc.carry_value("commission_mtd", {}).get(args["outlet_id"], 0.0)
-        return {"outlet_id": args["outlet_id"], "commission_today_usd": round(today, 2),
-                "commission_month_to_date_usd": round(mtd + today, 2)}
-
-    def r_get_device_status(self, sim, args, req):
-        i = self._outlet_i(sim, args["outlet_id"])
-        o = sim.w.outlets[i]
-        offline = o.town_id in sim.outage_towns()
-        return {"outlet_id": o.outlet_id, "device_id": o.device_id, "connectivity": o.connectivity,
-                "status": "offline (network outage)" if offline else "online",
-                "last_sync": sim_time(max(0, sim.now() - (4 if offline else 0)))}
-
-    def r_get_report_data(self, sim, args, req):
-        kind = args["kind"]
-        if kind == "str":
-            case = sim.cases.get(args.get("case_id") or "")
-            if case is None:
-                raise NotFound("An STR needs an existing case_id.")
-            figs = R.str_figures(sim, case, sum(sim.loss_by_outlet.get(o, 0) for o in case["outlets"]))
-            ctx = {"case_id": case["case_id"], "outlets": case["outlets"], "status": case["status"],
-                   "evidence": [{k: e[k] for k in ("evidence_id", "kind", "text", "outlets")} for e in case["evidence"]],
-                   "policy_refs": case["policy_refs"], "approval_id": case["approval_id"]}
-        else:
-            prev, mape = self.svc.report_context(sim)
-            figs = R.daily_figures(sim, prev, mape)
-            ctx = {"date": sim.plan["date"], "scenario": sim.meta.get("preset"), "rollout": sim.rollout,
-                   "previous_period": "same weekday last week" if prev else None}
-        return {"kind": kind, "date": sim.plan["date"], "figures": figs, "context": ctx,
-                "placeholder": "{{fig:<figure_id>}}", "allowed_citations": self.svc.knowledge.ids()}
+    def decide_approval(self, run, approval: dict, decision: str, actor: str, kind: str, note: str = "") -> dict:
+        lane = run.sim.lanes[approval["lane"]]
+        work = run.work_by_decision(approval["decision_id"])
+        approval["status"] = "approved" if decision == "approve" else "rejected"
+        approval["decided_by"] = actor
+        approval["decided_kind"] = kind
+        approval["decided_tick"] = run.sim.tick
+        approval["note"] = note
+        verdict, message, rule = "rejected", f"Rejected by {actor}.", None
+        if decision == "approve":
+            try:
+                if not self.controls.get("kill_switch") and work is not None:
+                    self._limits(run, lane, work, approval["tool"], approval["args"], None)
+                    session = self._session(run, lane, work) if TOOLS[approval["tool"]].session else None
+                    data = self.execute(run, lane, work, approval["tool"], approval["args"], session, by=actor)
+                    verdict, message = "executed", f"Approved by {actor}. " + data.get("message", "")
+                else:
+                    verdict, rule, message = "refused", "KILL_SWITCH", "Approved, but the kill switch is on."
+            except Refused as r:
+                verdict, rule, message = "refused", r.rule, f"Approved, but no longer allowed: {r.message}"
+        approval["outcome"] = verdict
+        self.stats["executed" if verdict == "executed" else "refused"] += 1 if verdict != "rejected" else 0
+        entry = self.audit.append(run.id, approval["lane"], agent=approval["agent"], tool=approval["tool"],
+                                  args=approval["args"], verdict=verdict, rule=rule, message=message,
+                                  decision_id=approval["decision_id"], approval_id=approval["id"], actor=actor,
+                                  actor_kind=kind, clock=clock(max(0, run.sim.tick)), day=run.sim.date.isoformat())
+        run.on_verdict(approval["lane"], approval["agent"], approval["tool"], approval["args"], verdict, rule, message,
+                       approval["decision_id"], entry["seq"], approval=approval)
+        return approval
 
 
-def now_ms() -> float:
-    return time.perf_counter() * 1000
+def ring_truth(w, rings) -> set[str]:
+    return {m for r in rings for m in ring_members(w, r["id"])}

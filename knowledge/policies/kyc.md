@@ -20,7 +20,7 @@ consent is requested.
 ## KYC-2.3 Sanctions near-match and duplicates
 
 A sanctions near-match always goes to a human reviewer. A national ID that matches an existing outlet owner is
-escalated and shared with the fraud function. Ambiguous names are escalated for manual identity review.
+escalated and shared with the Fraud agent. Ambiguous names are escalated for manual identity review.
 
 ## KYC-3.1 Service level
 

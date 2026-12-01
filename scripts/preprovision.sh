@@ -17,7 +17,7 @@ LOC="${AZURE_LOCATION:-swedencentral}"
 az account set --subscription "$SUB"
 
 for ns in Microsoft.App Microsoft.Sql Microsoft.Network Microsoft.CognitiveServices Microsoft.ContainerRegistry \
-  Microsoft.OperationalInsights Microsoft.Insights Microsoft.ManagedIdentity; do
+  Microsoft.OperationalInsights Microsoft.Insights Microsoft.ManagedIdentity Microsoft.Storage; do
   if [ "$(az provider show --namespace "$ns" --query registrationState -o tsv 2>/dev/null)" != "Registered" ]; then
     echo "Registering resource provider $ns (can take a few minutes)..."
     az provider register --namespace "$ns" --wait

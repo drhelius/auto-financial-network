@@ -20,15 +20,15 @@ outlets with legitimate large withdrawals must be distinguished from structuring
 ## FRD-3.1 Watch list
 
 An outlet under investigation may be placed on watch. Watch does not stop normal transactions: it lowers the
-outlet's single cash-out limit to USD 500 (the platform declines larger cash-outs) and flags the outlet to
-liquidity and support. Watch lapses at the end of the operating day; a case still open the next day needs a new
+outlet's single cash-out limit to USD 500 (the platform declines larger cash-outs) and flags the outlet to the
+Float and Support agents. Watch lapses at the end of the operating day; a case still open the next day needs a new
 watch.
 
 ## FRD-3.2 Collusion rings and suspension
 
 Several outlets linked by a shared beneficiary, circular transfers or shared devices, with structuring or account
 takeover signals, indicate a collusion ring. Suspension of an outlet is decided only by a compliance officer. The
-fraud function may only request it, with at least two evidence items and policy references.
+Fraud agent may only request it, with at least two evidence items and policy references.
 
 ## FRD-4.1 Human decision
 

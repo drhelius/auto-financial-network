@@ -14,7 +14,7 @@ for another outlet are refused politely.
 
 ## SUP-2.1 Handoffs
 
-Out-of-cash or out-of-float requests go to the liquidity function. Scam reports go to the fraud function. PIN resets
+Out-of-cash or out-of-float requests go to the Float agent. Scam reports go to the Fraud agent. PIN resets
 and reversals go to a human agent. Commission, device and other questions get a ticket when they cannot be answered.
 
 ## SUP-2.2 Confirmations

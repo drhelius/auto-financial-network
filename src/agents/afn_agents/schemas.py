@@ -1,75 +1,56 @@
-"""Structured outputs of the prompt agents (JSON schema in the agent definition; validated with pydantic)."""
+"""Structured outputs each prompt agent must return."""
 
-from typing import Any, Literal
+from typing import Literal
 
-from afn_shared.models import ScenarioSpec
 from pydantic import BaseModel, Field
 
 
-class LiquidityChoice(BaseModel):
-    option_id: str = Field(description="One option_id from the options list, or 'hold'")
-    rationale: str
-    citations: list[str] = Field(default_factory=list)
+class FloatChoice(BaseModel):
+    option_id: str = Field(description="The id of the chosen option, copied exactly")
+    reason: str = Field(description="One or two sentences: why this option, in plain words")
+    owner_message: str = Field(description="SMS to the owner in their language, under 160 characters; empty if none")
 
 
-class FraudFinding(BaseModel):
-    recommendation: Literal["suspend", "monitor", "dismiss"]
+class FraudCase(BaseModel):
+    recommendation: Literal["suspend", "watch", "dismiss"]
+    outlets: list[str] = Field(description="Outlets you believe are part of the scheme")
+    evidence_ids: list[str] = Field(description="Signal ids that support the case")
+    policy_refs: list[str] = Field(description="Policy clause ids, for example FRD-3.2")
+    summary: str = Field(description="Three sentences at most: what happened and why it looks like fraud")
     confidence: float = Field(ge=0, le=1)
-    outlet_ids: list[str] = Field(default_factory=list)
-    evidence_ids: list[str] = Field(default_factory=list)
-    policy_refs: list[str] = Field(default_factory=list)
-    summary: str
 
 
-class Challenge(BaseModel):
-    verdict: Literal["uphold", "weaken", "refute"]
-    weaknesses: list[str] = Field(default_factory=list)
-    decoy_explanation: str = ""
-    suggested_recommendation: Literal["suspend", "monitor", "dismiss"]
-    summary: str
+class Removal(BaseModel):
+    outlet: str
+    reason: str
+
+
+class FraudChallenge(BaseModel):
+    keep: list[str] = Field(description="Outlets for which the case still holds")
+    remove: list[Removal] = Field(description="Outlets with an innocent explanation, and the explanation")
+    counter_arguments: list[str] = Field(description="The strongest innocent explanations you considered")
 
 
 class KycDecision(BaseModel):
-    decision: Literal["approve", "escalate", "request_info"]
-    missing: list[str] = Field(default_factory=list)
-    rationale: str
-    citations: list[str] = Field(default_factory=list)
+    action: Literal["approve", "request_info", "escalate"]
+    refer_to_fraud: bool = False
+    reason: str
+    applicant_message: str = Field(default="", description="Only for request_info: what to send, in their language")
 
 
-class DraftSectionOut(BaseModel):
-    heading: str
-    text: str
+class SupportOutcome(BaseModel):
+    reply: str = Field(description="The reply to the owner, in their language, within the channel limit")
+    language: Literal["sw", "en", "sheng"]
+    intent: Literal["balance", "commission", "refill", "device", "scam", "pin_reset", "dispute", "greeting", "attack",
+                    "other"]
+    summary: str = Field(description="One line for the operator: what the owner wanted and what you did")
 
 
 class ReportDraft(BaseModel):
-    title: str
-    sections: list[DraftSectionOut] = Field(min_length=1)
-    citations: list[str] = Field(default_factory=list)
+    narrative: str = Field(description="The report text, with {placeholders} for every number")
 
 
-OUTPUTS: dict[str, type[BaseModel] | None] = {
-    "liquidity": LiquidityChoice,
-    "fraud_investigator": FraudFinding,
-    "fraud_challenger": Challenge,
-    "kyc": KycDecision,
-    "support": None,
-    "reporting": ReportDraft,
-    "scenario_builder": ScenarioSpec,
+OUTPUTS: dict[str, type[BaseModel]] = {
+    "float": FloatChoice, "fraud_investigator": FraudCase, "fraud_challenger": FraudChallenge, "kyc": KycDecision,
+    "support": SupportOutcome, "reporting": ReportDraft,
 }
-
-
-def inline_schema(model: type[BaseModel]) -> dict[str, Any]:
-    """JSON schema with $defs inlined (portable across function tools and response formats)."""
-    schema = model.model_json_schema()
-    defs = schema.pop("$defs", {})
-
-    def resolve(node: Any) -> Any:
-        if isinstance(node, dict):
-            if "$ref" in node:
-                return resolve(dict(defs[node["$ref"].split("/")[-1]]))
-            return {k: resolve(v) for k, v in node.items()}
-        if isinstance(node, list):
-            return [resolve(v) for v in node]
-        return node
-
-    return resolve(schema)

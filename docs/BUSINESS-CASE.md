@@ -80,7 +80,7 @@ the targets; a missed target is shown as missed.
 | **Total run cost (used for ROI)** | **USD 3.0M a year** | Prudent |
 
 Production volumes assumed: 15M transactions a day; 600,000 outlet contacts a month (60% handled by AI); 20,000
-liquidity decisions a day (10% needing a model); 500 investigations a day; 5,000 KYC applications a month. Model cost
+float decisions a day (10% needing a model); 500 investigations a day; 5,000 KYC applications a month. Model cost
 about USD 11k a month; platform (event streaming, database, containers, monitoring) about USD 25-45k a month. **The AI
 and cloud bill is about 2% of the value at stake; the real costs are integration, people and change.**
 
@@ -110,7 +110,7 @@ in months 7-9 and 100% from month 10.
 |---|---|---|---|
 | Support contact | About USD 0.006 (text) | About USD 1.15 per human-handled contact | USD 0.0005 per resolved contact (gpt-6-luna) |
 | Fraud case ready for review | About USD 0.055 + officer minutes | Hours of manual analysis | USD 0.022 per decided case (gpt-6.1-sol, investigator + challenger) |
-| Liquidity intervention | About USD 0.006 + logistics | A float-out and a lost customer | USD 0.0002 per avoided float-out (gpt-6.1-sol, only for exceptions) |
+| Float intervention | About USD 0.006 + logistics | A float-out and a lost customer | USD 0.0002 per avoided float-out (gpt-6.1-sol, only for exceptions) |
 | Onboarding decision | Cents + reviewer time for escalations | Weeks of manual checks | USD 0.0003 per decision (gpt-6-luna) |
 
 ## 8. Adoption roadmap
@@ -119,7 +119,7 @@ in months 7-9 and 100% from month 10.
 |---|---|---|---|
 | 0. Twin (this repository) | Synthetic network | All levels, demo | Mechanism shown; evaluations pass |
 | 1. Shadow | 1 county, real data read-only | L0: decisions logged, not executed | Decision quality vs officers; fairness check |
-| 2. Pilot | About 5,000 outlets vs control counties | Liquidity L1 then L3 within limits; fraud L2; KYC L2; support L3 | Difference-in-differences on float-outs and fraud |
+| 2. Pilot | About 5,000 outlets vs control counties | Float L1 then L3 within limits; fraud L2; KYC L2; support L3 | Difference-in-differences on float-outs and fraud |
 | 3. Kenya rollout | National | Brief levels, limits tuned from the pilot | Benefits register on track |
 | 4. Expansion | Tanzania, Uganda, Ethiopia | Per-country policies and data residency | Local compliance sign-off |
 
